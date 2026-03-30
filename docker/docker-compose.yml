@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  # NestJS CRM Application Service
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: kp-crm-app
+    restart: unless-stopped
+    environment:
+      # Database Configuration
+      PGHOST: postgres
+      PGPORT: 5432
+      PGUSER: kp_crm_user
+      PGPASSWORD: kp_crm_password_2024
+      PGDATABASE: kp_crm_db
+      
+      # Application Configuration
+      NODE_ENV: production
+      PORT: 3000
+      API_PREFIX: api/v1
+      
+      # CORS Configuration
+      ALLOWED_ORIGINS: http://localhost:3003,http://localhost:3000,http://your-frontend-domain.com
+      
+      # Additional Rocky Linux specific configurations
+      TZ: America/La_Paz
+    ports:
+      - "3000:3000"
+    networks:
+      - kp-crm-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    volumes:
+      # Mount logs directory for persistence
+      - app_logs:/app/logs
+
+  # Nginx Reverse Proxy (Optional - for production deployment)
+  nginx:
+    image: nginx:alpine
+    container_name: kp-crm-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ../nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../nginx/ssl:/etc/nginx/ssl:ro
+      - nginx_logs:/var/log/nginx
+    networks:
+      - kp-crm-network
+    depends_on:
+      - app
+    profiles:
+      - production
+
+# Named Volumes for Data Persistence
+volumes:
+  app_logs:
+    driver: local
+  nginx_logs:
+    driver: local
+
+# Custom Network
+networks:
+  kp-crm-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

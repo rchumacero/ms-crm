@@ -1,0 +1,34 @@
+import { CrudRepository } from '../personal_data/index'; // Will fix if needed
+import { Campaign } from '../../../domain/entities/commercial/campaign.entity';
+import { CommercialProduct } from '../../../domain/entities/commercial/commercial-product.entity';
+import { Contract } from '../../../domain/entities/commercial/contract.entity';
+import { CustomerTicket } from '../../../domain/entities/commercial/customer-ticket.entity';
+import { PosTicket } from '../../../domain/entities/commercial/pos-ticket.entity';
+import { Collaborator } from '../../../domain/entities/commercial/collaborator.entity';
+import { Promo } from '../../../domain/entities/commercial/promo.entity';
+import { CampaignProduct } from '../../../domain/entities/commercial/campaign-product.entity';
+import { ProductCustomVariable } from '../../../domain/entities/commercial/product-custom-variable.entity';
+import { CommercialProductPrice } from '../../../domain/entities/commercial/commercial-product-price.entity';
+import { AttentionCharge } from '../../../domain/entities/commercial/attention-charge.entity';
+import { Schedule } from '../../../domain/entities/commercial/schedule.entity';
+import { Picture } from '../../../domain/entities/commercial/picture.entity';
+import { ShoppingCart } from '../../../domain/entities/commercial/shopping-cart.entity';
+import { ShoppingCartDetail } from '../../../domain/entities/commercial/shopping-cart-detail.entity';
+import { ScheduleCollaborator } from '../../../domain/entities/commercial/schedule-collaborator.entity';
+
+export interface CampaignRepository extends CrudRepository<Campaign> {}
+export interface CommercialProductRepository extends CrudRepository<CommercialProduct> {}
+export interface ContractRepository extends CrudRepository<Contract> {}
+export interface CustomerTicketRepository extends CrudRepository<CustomerTicket> {}
+export interface PosTicketRepository extends CrudRepository<PosTicket> {}
+export interface CollaboratorRepository extends CrudRepository<Collaborator> {}
+export interface PromoRepository extends CrudRepository<Promo> {}
+export interface CampaignProductRepository extends CrudRepository<CampaignProduct> {}
+export interface ProductCustomVariableRepository extends CrudRepository<ProductCustomVariable> {}
+export interface CommercialProductPriceRepository extends CrudRepository<CommercialProductPrice> {}
+export interface AttentionChargeRepository extends CrudRepository<AttentionCharge> {}
+export interface ScheduleRepository extends CrudRepository<Schedule> {}
+export interface PictureRepository extends CrudRepository<Picture> {}
+export interface ShoppingCartRepository extends CrudRepository<ShoppingCart> {}
+export interface ShoppingCartDetailRepository extends CrudRepository<ShoppingCartDetail> {}
+export interface ScheduleCollaboratorRepository extends CrudRepository<ScheduleCollaborator> {}

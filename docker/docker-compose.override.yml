@@ -1,0 +1,37 @@
+# Docker Compose Override for Development
+# This file is automatically loaded by docker-compose
+# Use this for development-specific configurations
+
+version: '3.8'
+
+services:
+  app:
+    environment:
+      # Development overrides
+      NODE_ENV: development
+      LOG_LEVEL: debug
+    volumes:
+      # Mount source code for hot reload in development
+      - ../src:/app/src:ro
+      - ../package.json:/app/package.json:ro
+    ports:
+      # Expose additional ports for debugging
+      - "9229:9229"  # Node.js debugger
+    command: ["npm", "run", "start:dev"]
+
+  postgres:
+    environment:
+      # Development database settings
+      POSTGRES_DB: kp_crm_dev
+    ports:
+      # Expose PostgreSQL port for external connections
+      - "5432:5432"
+
+  # Remove nginx and redis for development
+  nginx:
+    profiles:
+      - production
+      
+  redis:
+    profiles:
+      - production

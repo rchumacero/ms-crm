@@ -1,0 +1,4022 @@
+{
+    "info": {
+        "name": "KP MS CRM API (Modularized)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000"
+        }
+    ],
+    "item": [
+        {
+            "name": "Personal Data",
+            "item": [
+                {
+                    "name": "CommunicationChannels",
+                    "item": [
+                        {
+                            "name": "Get all CommunicationChannels",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/communication-channels",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "communication-channels"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get CommunicationChannel",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/communication-channels/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "communication-channels",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create CommunicationChannel",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"type\": \"sample_type\",\n    \"contactData\": \"sample_contactData\",\n    \"priority\": 1,\n    \"kind\": \"sample_kind\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/communication-channels",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "communication-channels"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update CommunicationChannel",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"type\": \"sample_type\",\n    \"contactData\": \"sample_contactData\",\n    \"priority\": 1,\n    \"kind\": \"sample_kind\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/communication-channels/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "communication-channels",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete CommunicationChannel",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/communication-channels/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "communication-channels",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Contacts",
+                    "item": [
+                        {
+                            "name": "Get all Contacts",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/contacts",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "contacts"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Contact",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/contacts/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "contacts",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Contact",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"personCompId\": 1,\n    \"type\": \"sample_type\",\n    \"relationDescription\": \"sample_relationDescription\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/contacts",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "contacts"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Contact",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"personCompId\": 1,\n    \"type\": \"sample_type\",\n    \"relationDescription\": \"sample_relationDescription\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/contacts/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "contacts",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Contact",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/contacts/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "contacts",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "EconomicActivitys",
+                    "item": [
+                        {
+                            "name": "Get all EconomicActivitys",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/economic-activities",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "economic-activities"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get EconomicActivity",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/economic-activities/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "economic-activities",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create EconomicActivity",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"paramEconomicActCode\": \"sample_paramEconomicActCode\",\n    \"type\": \"sample_type\",\n    \"priority\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/economic-activities",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "economic-activities"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update EconomicActivity",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"paramEconomicActCode\": \"sample_paramEconomicActCode\",\n    \"type\": \"sample_type\",\n    \"priority\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/economic-activities/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "economic-activities",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete EconomicActivity",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/economic-activities/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "economic-activities",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Identifications",
+                    "item": [
+                        {
+                            "name": "Get all Identifications",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/identifications",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "identifications"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Identification",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/identifications/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "identifications",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Identification",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"type\": \"sample_type\",\n    \"numberIdent\": \"sample_numberIdent\",\n    \"prefix\": \"sample_prefix\",\n    \"sufix\": \"sample_sufix\",\n    \"priority\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/identifications",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "identifications"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Identification",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"type\": \"sample_type\",\n    \"numberIdent\": \"sample_numberIdent\",\n    \"prefix\": \"sample_prefix\",\n    \"sufix\": \"sample_sufix\",\n    \"priority\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/identifications/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "identifications",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Identification",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/identifications/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "identifications",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Members",
+                    "item": [
+                        {
+                            "name": "Get all Members",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/members",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "members"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Member",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/members/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "members",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Member",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"organizationProductServiceId\": 1,\n    \"personId\": 1,\n    \"type\": \"sample_type\",\n    \"status\": \"sample_status\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/members",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "members"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Member",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"organizationProductServiceId\": 1,\n    \"personId\": 1,\n    \"type\": \"sample_type\",\n    \"status\": \"sample_status\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/members/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "members",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Member",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/members/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "members",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Organizations",
+                    "item": [
+                        {
+                            "name": "Get all Organizations",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/organizations",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "organizations"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Organization",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/organizations/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "organizations",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Organization",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"code\": \"sample_code\",\n    \"name\": \"sample_name\",\n    \"address\": \"sample_address\",\n    \"organizationId\": 1,\n    \"maxAttentionSchedule\": 1,\n    \"ticketMethodCode\": \"sample_ticketMethodCode\",\n    \"ticketCounter\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/organizations",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "organizations"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Organization",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"code\": \"sample_code\",\n    \"name\": \"sample_name\",\n    \"address\": \"sample_address\",\n    \"organizationId\": 1,\n    \"maxAttentionSchedule\": 1,\n    \"ticketMethodCode\": \"sample_ticketMethodCode\",\n    \"ticketCounter\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/organizations/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "organizations",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Organization",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/organizations/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "organizations",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "PaymentMethods",
+                    "item": [
+                        {
+                            "name": "Get all PaymentMethods",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/payment-methods",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "payment-methods"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get PaymentMethod",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/payment-methods/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "payment-methods",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create PaymentMethod",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"name\": \"sample_name\",\n    \"paymentData\": \"sample_paymentData\",\n    \"type\": \"sample_type\",\n    \"priority\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/payment-methods",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "payment-methods"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update PaymentMethod",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"name\": \"sample_name\",\n    \"paymentData\": \"sample_paymentData\",\n    \"type\": \"sample_type\",\n    \"priority\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/payment-methods/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "payment-methods",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete PaymentMethod",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/payment-methods/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "payment-methods",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Persons",
+                    "item": [
+                        {
+                            "name": "Get all Persons",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/persons",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "persons"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Person",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/persons/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "persons",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Person",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"code\": \"sample_code\",\n    \"name1\": \"sample_name1\",\n    \"name2\": \"sample_name2\",\n    \"name3\": \"sample_name3\",\n    \"surname1\": \"sample_surname1\",\n    \"surname2\": \"sample_surname2\",\n    \"surname3\": \"sample_surname3\",\n    \"birthdate\": \"2024-01-01T00:00:00.000Z\",\n    \"gender\": \"sample_gender\",\n    \"type\": \"sample_type\",\n    \"cityOrigin\": \"sample_cityOrigin\",\n    \"completeName\": \"sample_completeName\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/persons",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "persons"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Person",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"code\": \"sample_code\",\n    \"name1\": \"sample_name1\",\n    \"name2\": \"sample_name2\",\n    \"name3\": \"sample_name3\",\n    \"surname1\": \"sample_surname1\",\n    \"surname2\": \"sample_surname2\",\n    \"surname3\": \"sample_surname3\",\n    \"birthdate\": \"2024-01-01T00:00:00.000Z\",\n    \"gender\": \"sample_gender\",\n    \"type\": \"sample_type\",\n    \"cityOrigin\": \"sample_cityOrigin\",\n    \"completeName\": \"sample_completeName\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/persons/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "persons",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Person",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/persons/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "persons",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "PersonDigitalContents",
+                    "item": [
+                        {
+                            "name": "Get all PersonDigitalContents",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/person-digital-contents",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "person-digital-contents"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get PersonDigitalContent",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/person-digital-contents/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "person-digital-contents",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create PersonDigitalContent",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"digitalContentCode\": \"sample_digitalContentCode\",\n    \"priority\": 1,\n    \"type\": \"sample_type\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/person-digital-contents",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "person-digital-contents"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update PersonDigitalContent",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"digitalContentCode\": \"sample_digitalContentCode\",\n    \"priority\": 1,\n    \"type\": \"sample_type\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/person-digital-contents/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "person-digital-contents",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete PersonDigitalContent",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/person-digital-contents/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "person-digital-contents",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "ProductServices",
+                    "item": [
+                        {
+                            "name": "Get all ProductServices",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-services",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-services"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get ProductService",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-services/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-services",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create ProductService",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"productServiceCode\": \"sample_productServiceCode\",\n    \"fromDate\": \"2024-01-01T00:00:00.000Z\",\n    \"toDate\": \"2024-01-01T00:00:00.000Z\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-services",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-services"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update ProductService",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"productServiceCode\": \"sample_productServiceCode\",\n    \"fromDate\": \"2024-01-01T00:00:00.000Z\",\n    \"toDate\": \"2024-01-01T00:00:00.000Z\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-services/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-services",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete ProductService",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-services/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-services",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "ProductServiceSpecialitys",
+                    "item": [
+                        {
+                            "name": "Get all ProductServiceSpecialitys",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-service-specialities",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-service-specialities"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get ProductServiceSpeciality",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-service-specialities/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-service-specialities",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create ProductServiceSpeciality",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"productServiceId\": 1,\n    \"economicActivityId\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-service-specialities",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-service-specialities"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update ProductServiceSpeciality",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"productServiceId\": 1,\n    \"economicActivityId\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-service-specialities/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-service-specialities",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete ProductServiceSpeciality",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-service-specialities/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-service-specialities",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Schedules",
+                    "item": [
+                        {
+                            "name": "Get all Schedules",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedules",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedules"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Schedule",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedules/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedules",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Schedule",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"memberId\": 1,\n    \"dayCode\": \"sample_dayCode\",\n    \"fromHour\": \"sample_fromHour\",\n    \"toHour\": \"sample_toHour\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedules",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedules"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Schedule",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"memberId\": 1,\n    \"dayCode\": \"sample_dayCode\",\n    \"fromHour\": \"sample_fromHour\",\n    \"toHour\": \"sample_toHour\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedules/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedules",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Schedule",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedules/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedules",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "WorkExperiences",
+                    "item": [
+                        {
+                            "name": "Get all WorkExperiences",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/work-experiences",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "work-experiences"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get WorkExperience",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/work-experiences/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "work-experiences",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create WorkExperience",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"name\": \"sample_name\",\n    \"positionCode\": \"sample_positionCode\",\n    \"description\": \"sample_description\",\n    \"fromDate\": \"2024-01-01T00:00:00.000Z\",\n    \"toDate\": \"2024-01-01T00:00:00.000Z\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/work-experiences",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "work-experiences"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update WorkExperience",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"name\": \"sample_name\",\n    \"positionCode\": \"sample_positionCode\",\n    \"description\": \"sample_description\",\n    \"fromDate\": \"2024-01-01T00:00:00.000Z\",\n    \"toDate\": \"2024-01-01T00:00:00.000Z\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/work-experiences/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "work-experiences",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete WorkExperience",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/work-experiences/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "work-experiences",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Commercial",
+            "item": [
+                {
+                    "name": "AttentionCharges",
+                    "item": [
+                        {
+                            "name": "Get all AttentionCharges",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/attention-charges",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "attention-charges"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get AttentionCharge",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/attention-charges/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "attention-charges",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create AttentionCharge",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"chargeCode\": \"sample_chargeCode\",\n    \"chargeAmount\": 1,\n    \"spreadPercent\": 1,\n    \"optional\": true\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/attention-charges",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "attention-charges"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update AttentionCharge",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"chargeCode\": \"sample_chargeCode\",\n    \"chargeAmount\": 1,\n    \"spreadPercent\": 1,\n    \"optional\": true\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/attention-charges/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "attention-charges",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete AttentionCharge",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/attention-charges/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "attention-charges",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Campaigns",
+                    "item": [
+                        {
+                            "name": "Get all Campaigns",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/campaigns",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "campaigns"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Campaign",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/campaigns/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "campaigns",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Campaign",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"vendorId\": 1,\n    \"code\": \"sample_code\",\n    \"name\": \"sample_name\",\n    \"fromDate\": \"2024-01-01T00:00:00.000Z\",\n    \"toDate\": \"2024-01-01T00:00:00.000Z\",\n    \"currencyCode\": \"sample_currencyCode\",\n    \"defaultSpreadPercent\": 1,\n    \"status\": \"sample_status\",\n    \"priority\": 1,\n    \"personId\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/campaigns",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "campaigns"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Campaign",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"vendorId\": 1,\n    \"code\": \"sample_code\",\n    \"name\": \"sample_name\",\n    \"fromDate\": \"2024-01-01T00:00:00.000Z\",\n    \"toDate\": \"2024-01-01T00:00:00.000Z\",\n    \"currencyCode\": \"sample_currencyCode\",\n    \"defaultSpreadPercent\": 1,\n    \"status\": \"sample_status\",\n    \"priority\": 1,\n    \"personId\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/campaigns/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "campaigns",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Campaign",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/campaigns/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "campaigns",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "CampaignProducts",
+                    "item": [
+                        {
+                            "name": "Get all CampaignProducts",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/campaign-products",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "campaign-products"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get CampaignProduct",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/campaign-products/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "campaign-products",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create CampaignProduct",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"productCode\": \"sample_productCode\",\n    \"cost\": 1,\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\",\n    \"configurationCode\": \"sample_configurationCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/campaign-products",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "campaign-products"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update CampaignProduct",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"productCode\": \"sample_productCode\",\n    \"cost\": 1,\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\",\n    \"configurationCode\": \"sample_configurationCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/campaign-products/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "campaign-products",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete CampaignProduct",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/campaign-products/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "campaign-products",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Collaborators",
+                    "item": [
+                        {
+                            "name": "Get all Collaborators",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/collaborators",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "collaborators"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Collaborator",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/collaborators/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "collaborators",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Collaborator",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"employeeId\": 1,\n    \"type\": \"sample_type\",\n    \"status\": \"sample_status\",\n    \"feeAmount\": 1,\n    \"currencyCode\": \"sample_currencyCode\",\n    \"appointmentTime\": \"sample_appointmentTime\",\n    \"unitMeasureCode\": \"sample_unitMeasureCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/collaborators",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "collaborators"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Collaborator",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"employeeId\": 1,\n    \"type\": \"sample_type\",\n    \"status\": \"sample_status\",\n    \"feeAmount\": 1,\n    \"currencyCode\": \"sample_currencyCode\",\n    \"appointmentTime\": \"sample_appointmentTime\",\n    \"unitMeasureCode\": \"sample_unitMeasureCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/collaborators/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "collaborators",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Collaborator",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/collaborators/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "collaborators",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "CommercialProducts",
+                    "item": [
+                        {
+                            "name": "Get all CommercialProducts",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/commercial-products",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "commercial-products"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get CommercialProduct",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/commercial-products/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "commercial-products",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create CommercialProduct",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"campaignId\": 1,\n    \"code\": \"sample_code\",\n    \"name\": \"sample_name\",\n    \"description\": \"sample_description\",\n    \"priceType\": \"sample_priceType\",\n    \"totalCost\": 1,\n    \"attentionGroupCode\": \"sample_attentionGroupCode\",\n    \"channelCode\": \"sample_channelCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/commercial-products",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "commercial-products"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update CommercialProduct",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"campaignId\": 1,\n    \"code\": \"sample_code\",\n    \"name\": \"sample_name\",\n    \"description\": \"sample_description\",\n    \"priceType\": \"sample_priceType\",\n    \"totalCost\": 1,\n    \"attentionGroupCode\": \"sample_attentionGroupCode\",\n    \"channelCode\": \"sample_channelCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/commercial-products/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "commercial-products",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete CommercialProduct",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/commercial-products/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "commercial-products",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "CommercialProductPrices",
+                    "item": [
+                        {
+                            "name": "Get all CommercialProductPrices",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/commercial-product-prices",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "commercial-product-prices"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get CommercialProductPrice",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/commercial-product-prices/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "commercial-product-prices",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create CommercialProductPrice",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"minQuantity\": 1,\n    \"maxQuantity\": 1,\n    \"spread\": 1,\n    \"revenueAmount\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/commercial-product-prices",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "commercial-product-prices"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update CommercialProductPrice",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"minQuantity\": 1,\n    \"maxQuantity\": 1,\n    \"spread\": 1,\n    \"revenueAmount\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/commercial-product-prices/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "commercial-product-prices",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete CommercialProductPrice",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/commercial-product-prices/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "commercial-product-prices",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Contracts",
+                    "item": [
+                        {
+                            "name": "Get all Contracts",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/contracts",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "contracts"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Contract",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/contracts/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "contracts",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Contract",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"campaignId\": 1,\n    \"customerId\": 1,\n    \"digitalContentCode\": \"sample_digitalContentCode\",\n    \"order\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/contracts",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "contracts"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Contract",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"campaignId\": 1,\n    \"customerId\": 1,\n    \"digitalContentCode\": \"sample_digitalContentCode\",\n    \"order\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/contracts/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "contracts",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Contract",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/contracts/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "contracts",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "CustomerTickets",
+                    "item": [
+                        {
+                            "name": "Get all CustomerTickets",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/customer-tickets",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "customer-tickets"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get CustomerTicket",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/customer-tickets/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "customer-tickets",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create CustomerTicket",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"customerId\": 1,\n    \"ticketDate\": \"2024-01-01T00:00:00.000Z\",\n    \"ticketNumber\": \"sample_ticketNumber\",\n    \"status\": \"sample_status\",\n    \"priorityCode\": \"sample_priorityCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/customer-tickets",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "customer-tickets"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update CustomerTicket",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"customerId\": 1,\n    \"ticketDate\": \"2024-01-01T00:00:00.000Z\",\n    \"ticketNumber\": \"sample_ticketNumber\",\n    \"status\": \"sample_status\",\n    \"priorityCode\": \"sample_priorityCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/customer-tickets/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "customer-tickets",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete CustomerTicket",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/customer-tickets/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "customer-tickets",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Pictures",
+                    "item": [
+                        {
+                            "name": "Get all Pictures",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/pictures",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pictures"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Picture",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/pictures/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pictures",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Picture",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"digitalContentCode\": \"sample_digitalContentCode\",\n    \"order\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/pictures",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pictures"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Picture",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"digitalContentCode\": \"sample_digitalContentCode\",\n    \"order\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/pictures/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pictures",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Picture",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/pictures/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pictures",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "PosTickets",
+                    "item": [
+                        {
+                            "name": "Get all PosTickets",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/pos-tickets",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pos-tickets"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get PosTicket",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/pos-tickets/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pos-tickets",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create PosTicket",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"organizationId\": 1,\n    \"customerTicketId\": 1,\n    \"status\": \"sample_status\",\n    \"attentionDate\": \"2024-01-01T00:00:00.000Z\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/pos-tickets",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pos-tickets"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update PosTicket",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"organizationId\": 1,\n    \"customerTicketId\": 1,\n    \"status\": \"sample_status\",\n    \"attentionDate\": \"2024-01-01T00:00:00.000Z\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/pos-tickets/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pos-tickets",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete PosTicket",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/pos-tickets/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "pos-tickets",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "ProductCustomVariables",
+                    "item": [
+                        {
+                            "name": "Get all ProductCustomVariables",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-custom-variables",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-custom-variables"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get ProductCustomVariable",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-custom-variables/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-custom-variables",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create ProductCustomVariable",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"campaignProductId\": 1,\n    \"name\": \"sample_name\",\n    \"value\": \"sample_value\",\n    \"order\": 1,\n    \"type\": \"sample_type\",\n    \"parameterCode\": \"sample_parameterCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-custom-variables",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-custom-variables"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update ProductCustomVariable",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"campaignProductId\": 1,\n    \"name\": \"sample_name\",\n    \"value\": \"sample_value\",\n    \"order\": 1,\n    \"type\": \"sample_type\",\n    \"parameterCode\": \"sample_parameterCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-custom-variables/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-custom-variables",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete ProductCustomVariable",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/product-custom-variables/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "product-custom-variables",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Promos",
+                    "item": [
+                        {
+                            "name": "Get all Promos",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/promos",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "promos"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Promo",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/promos/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "promos",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Promo",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"code\": \"sample_code\",\n    \"fromDate\": \"2024-01-01T00:00:00.000Z\",\n    \"toDate\": \"2024-01-01T00:00:00.000Z\",\n    \"status\": \"sample_status\",\n    \"discountAmount\": 1,\n    \"discountPercent\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/promos",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "promos"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Promo",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"code\": \"sample_code\",\n    \"fromDate\": \"2024-01-01T00:00:00.000Z\",\n    \"toDate\": \"2024-01-01T00:00:00.000Z\",\n    \"status\": \"sample_status\",\n    \"discountAmount\": 1,\n    \"discountPercent\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/promos/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "promos",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Promo",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/promos/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "promos",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Schedules",
+                    "item": [
+                        {
+                            "name": "Get all Schedules",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedules",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedules"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Schedule",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedules/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedules",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Schedule",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"organizationId\": 1,\n    \"collaboratorId\": 1,\n    \"dayCode\": \"sample_dayCode\",\n    \"fromTime\": \"sample_fromTime\",\n    \"toTime\": \"sample_toTime\",\n    \"status\": \"sample_status\",\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedules",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedules"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Schedule",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"organizationId\": 1,\n    \"collaboratorId\": 1,\n    \"dayCode\": \"sample_dayCode\",\n    \"fromTime\": \"sample_fromTime\",\n    \"toTime\": \"sample_toTime\",\n    \"status\": \"sample_status\",\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedules/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedules",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Schedule",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedules/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedules",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "ScheduleCollaborators",
+                    "item": [
+                        {
+                            "name": "Get all ScheduleCollaborators",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedule-collaborators",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedule-collaborators"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get ScheduleCollaborator",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedule-collaborators/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedule-collaborators",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create ScheduleCollaborator",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"organizationProductServiceId\": 1,\n    \"collaboratorId\": 1,\n    \"status\": \"sample_status\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedule-collaborators",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedule-collaborators"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update ScheduleCollaborator",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"organizationProductServiceId\": 1,\n    \"collaboratorId\": 1,\n    \"status\": \"sample_status\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedule-collaborators/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedule-collaborators",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete ScheduleCollaborator",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/schedule-collaborators/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "schedule-collaborators",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "ShoppingCarts",
+                    "item": [
+                        {
+                            "name": "Get all ShoppingCarts",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/shopping-carts",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "shopping-carts"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get ShoppingCart",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/shopping-carts/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "shopping-carts",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create ShoppingCart",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"vendorId\": 1,\n    \"customerId\": 1,\n    \"shoppingDate\": \"2024-01-01T00:00:00.000Z\",\n    \"status\": \"sample_status\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/shopping-carts",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "shopping-carts"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update ShoppingCart",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"vendorId\": 1,\n    \"customerId\": 1,\n    \"shoppingDate\": \"2024-01-01T00:00:00.000Z\",\n    \"status\": \"sample_status\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/shopping-carts/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "shopping-carts",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete ShoppingCart",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/shopping-carts/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "shopping-carts",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "ShoppingCartDetails",
+                    "item": [
+                        {
+                            "name": "Get all ShoppingCartDetails",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/shopping-cart-details",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "shopping-cart-details"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get ShoppingCartDetail",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/shopping-cart-details/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "shopping-cart-details",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create ShoppingCartDetail",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"shoppingCartId\": 1,\n    \"commercialProductId\": 1,\n    \"scheduleId\": 1,\n    \"dateShopping\": \"2024-01-01T00:00:00.000Z\",\n    \"status\": \"sample_status\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/shopping-cart-details",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "shopping-cart-details"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update ShoppingCartDetail",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"shoppingCartId\": 1,\n    \"commercialProductId\": 1,\n    \"scheduleId\": 1,\n    \"dateShopping\": \"2024-01-01T00:00:00.000Z\",\n    \"status\": \"sample_status\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/shopping-cart-details/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "shopping-cart-details",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete ShoppingCartDetail",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/shopping-cart-details/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "shopping-cart-details",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Sales",
+            "item": [
+                {
+                    "name": "Payments",
+                    "item": [
+                        {
+                            "name": "Get all Payments",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/payments",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "payments"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Payment",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/payments/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "payments",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Payment",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"saleId\": 1,\n    \"paymentDate\": \"2024-01-01T00:00:00.000Z\",\n    \"order\": 1,\n    \"priceAmount\": 1,\n    \"interestAmount\": 1,\n    \"status\": \"sample_status\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/payments",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "payments"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Payment",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"saleId\": 1,\n    \"paymentDate\": \"2024-01-01T00:00:00.000Z\",\n    \"order\": 1,\n    \"priceAmount\": 1,\n    \"interestAmount\": 1,\n    \"status\": \"sample_status\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/payments/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "payments",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Payment",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/payments/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "payments",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Sales",
+                    "item": [
+                        {
+                            "name": "Get all Sales",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/sales",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sales"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get Sale",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/sales/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sales",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Sale",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"customerId\": 1,\n    \"saleDate\": \"2024-01-01T00:00:00.000Z\",\n    \"customerName\": \"sample_customerName\",\n    \"customerDocumentNumber\": \"sample_customerDocumentNumber\",\n    \"status\": \"sample_status\",\n    \"paymentMethodCode\": \"sample_paymentMethodCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/sales",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sales"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update Sale",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": 1,\n    \"customerId\": 1,\n    \"saleDate\": \"2024-01-01T00:00:00.000Z\",\n    \"customerName\": \"sample_customerName\",\n    \"customerDocumentNumber\": \"sample_customerDocumentNumber\",\n    \"status\": \"sample_status\",\n    \"paymentMethodCode\": \"sample_paymentMethodCode\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/sales/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sales",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Sale",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/sales/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sales",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "SaleAttentionCharges",
+                    "item": [
+                        {
+                            "name": "Get all SaleAttentionCharges",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/sale-attention-charges",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sale-attention-charges"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get SaleAttentionCharge",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/sale-attention-charges/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sale-attention-charges",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create SaleAttentionCharge",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"saleId\": 1,\n    \"attentionChargeId\": 1,\n    \"chargeAmount\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/sale-attention-charges",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sale-attention-charges"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update SaleAttentionCharge",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"saleId\": 1,\n    \"attentionChargeId\": 1,\n    \"chargeAmount\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/sale-attention-charges/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sale-attention-charges",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete SaleAttentionCharge",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/sale-attention-charges/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sale-attention-charges",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "SaleDetails",
+                    "item": [
+                        {
+                            "name": "Get all SaleDetails",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/sale-details",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sale-details"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Get SaleDetail",
+                            "request": {
+                                "method": "GET",
+                                "url": {
+                                    "raw": "{{baseUrl}}/sale-details/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sale-details",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create SaleDetail",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"saleId\": 1,\n    \"shoppingCartDetailId\": 1,\n    \"description\": \"sample_description\",\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\",\n    \"costAmount\": 1,\n    \"revenueAmount\": 1,\n    \"discountAmount\": 1,\n    \"priceAmount\": 1,\n    \"status\": \"sample_status\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/sale-details",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sale-details"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Update SaleDetail",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"saleId\": 1,\n    \"shoppingCartDetailId\": 1,\n    \"description\": \"sample_description\",\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\",\n    \"costAmount\": 1,\n    \"revenueAmount\": 1,\n    \"discountAmount\": 1,\n    \"priceAmount\": 1,\n    \"status\": \"sample_status\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/sale-details/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sale-details",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete SaleDetail",
+                            "request": {
+                                "method": "DELETE",
+                                "url": {
+                                    "raw": "{{baseUrl}}/sale-details/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "sale-details",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
