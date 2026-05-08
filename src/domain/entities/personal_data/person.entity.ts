@@ -1,7 +1,7 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
 export class Person extends BaseAuditableEntity {
-  id!: number;
+  id!: string;
   code!: string | null;
   name1!: string | null;
   name2!: string | null;
@@ -13,6 +13,7 @@ export class Person extends BaseAuditableEntity {
   gender!: string | null;
   type!: 'person' | 'company';
   cityOrigin!: string | null;
+  vendorId?: string | null;
 }
 
 

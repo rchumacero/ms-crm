@@ -1,16 +1,18 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 import { PersonOrm } from './person.orm-entity';
 
 @Entity({ name: 'tperson_field' })
 export class PersonFieldOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'person_id' })
-  personId!: number;
+  @Column({ name: 'person_id', type: 'uuid' })
+  personId!: string;
 
   @ManyToOne(() => PersonOrm)
+  @JoinColumn({ name: 'person_id' })
   person!: PersonOrm;
 
   @Column({ name: 'field_code', type: 'varchar' })
@@ -19,7 +21,7 @@ export class PersonFieldOrm extends BaseAuditColumns {
   @Column({ name: 'field_group', type: 'varchar' })
   group!: string;
 
-  @Column({ name: 'field_order', type: 'int' })
+   @Column({ name: 'field_order', type: 'int' })
   order!: number;
 
   @Column({ type: 'text' })

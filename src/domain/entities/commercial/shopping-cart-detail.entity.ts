@@ -1,10 +1,10 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
 export class ShoppingCartDetail extends BaseAuditableEntity {
-  id!: number;
-  shoppingCartId!: number;
-  commercialProductId!: number;
-  scheduleId?: number | null;
+  id!: string;
+  shoppingCartId!: string;
+  commercialProductId!: string;
+  scheduleId?: string | null;
   dateShopping!: Date;
   status!: string;
 }

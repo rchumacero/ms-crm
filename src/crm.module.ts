@@ -4,12 +4,15 @@ import {
   SaleAttentionChargeController,
   PaymentController
 } from './presentation/controllers/sales';
+import { DashboardController } from './presentation/controllers/dashboard';
 import {
   SaleService,
   SaleDetailService,
   SaleAttentionChargeService,
   PaymentService
 } from './app/services/sales';
+import { DashboardService } from './app/services/dashboard';
+import { DashboardRepositoryImpl } from './infrastructure/persistence/typeorm/repositories/dashboard';
 import { buildSalesRepositories } from './infrastructure/persistence/typeorm/repositories/sales';
 import {
   CampaignController,
@@ -64,6 +67,8 @@ import {
   PersonSkillController,
   MemberController,
   CatalogController,
+  VendorProfileController,
+  InvitationController,
 } from './presentation/controllers/personal_data';
 import {
   CrudService,
@@ -81,6 +86,8 @@ import {
   PersonSkillService,
   MemberService,
   CatalogService,
+  VendorProfileService,
+  InvitationService,
 } from './app/services/personal_data';
 import { appDataSource } from './infrastructure/persistence/typeorm/typeorm.config';
 import { buildRepositories } from './infrastructure/persistence/typeorm/repositories/personal_data';
@@ -90,15 +97,12 @@ const dataSourceProvider: Provider = {
   useFactory: async () => {
     if (!appDataSource.isInitialized) {
       const options = appDataSource.options as any;
-      console.log('🔄 Initializing database connection...');
-      console.log(`   Host: ${options.host}, Port: ${options.port}, Database: ${options.database}, User: ${options.username}`);
       try {
         await appDataSource.initialize();
 
         // Verify connection by running a test query
         try {
           await appDataSource.query('SELECT 1');
-          console.log('✓ Database connection established and verified');
         } catch (verifyError: any) {
           console.error('✗ Database connection verification failed:', verifyError?.message || verifyError);
           throw verifyError;
@@ -106,9 +110,7 @@ const dataSourceProvider: Provider = {
 
         // Force synchronization to ensure tables are created
         if (options.synchronize) {
-          console.log('🔄 Synchronizing database schema...');
           await appDataSource.synchronize(false); // false = don't drop existing tables
-          console.log('✓ Database schema synchronized');
         }
       } catch (error: any) {
         console.error('✗ Database initialization error:', error?.message || error);
@@ -124,7 +126,12 @@ const dataSourceProvider: Provider = {
 
 const repositoriesProvider: Provider = {
   provide: 'REPOSITORIES',
-  useFactory: (ds: any) => ({ ...buildRepositories(ds), ...buildCommercialRepositories(ds), ...buildSalesRepositories(ds) }),
+  useFactory: (ds: any) => ({ 
+    ...buildRepositories(ds), 
+    ...buildCommercialRepositories(ds), 
+    ...buildSalesRepositories(ds),
+    dashboardRepository: new DashboardRepositoryImpl(ds)
+  }),
   inject: ['DATA_SOURCE'],
 };
 
@@ -136,7 +143,7 @@ const makeService = (selector: (r: ReturnType<typeof buildRepositories>) => any,
 
 const personServiceProvider: Provider = {
   provide: 'PERSON_SERVICE',
-  useFactory: (repos: ReturnType<typeof buildRepositories>) => new PersonService(repos.personRepository),
+  useFactory: (repos: ReturnType<typeof buildRepositories>) => new PersonService(repos.personRepository, repos.invitationRepository),
   inject: ['REPOSITORIES'],
 };
 
@@ -216,7 +223,7 @@ const memberServiceProvider: Provider = {
 
 const catalogServiceProvider: Provider = {
   provide: 'CATALOG_SERVICE',
-  useFactory: (repos: ReturnType<typeof buildRepositories>) => new CatalogService(repos.personRepository, (repos as any).productServiceRepository),
+  useFactory: (repos: ReturnType<typeof buildRepositories>) => new CatalogService((repos as any).productServiceRepository),
   inject: ['REPOSITORIES'],
 };
 
@@ -341,6 +348,24 @@ const paymentServiceProvider: Provider = {
   inject: ['REPOSITORIES'],
 };
 
+const dashboardServiceProvider: Provider = {
+  provide: 'DASHBOARD_SERVICE',
+  useFactory: (repos: any) => new DashboardService(repos.dashboardRepository),
+  inject: ['REPOSITORIES'],
+};
+
+const profileServiceProvider: Provider = {
+  provide: 'VENDOR_PROFILE_SERVICE',
+  useFactory: (repos: any) => new VendorProfileService(repos.vendorProfileRepository),
+  inject: ['REPOSITORIES'],
+};
+
+const invitationServiceProvider: Provider = {
+  provide: 'INVITATION_SERVICE',
+  useFactory: (repos: any) => new InvitationService(repos.invitationRepository),
+  inject: ['REPOSITORIES'],
+};
+
 @Module({
   controllers: [
     PersonController,
@@ -377,6 +402,9 @@ const paymentServiceProvider: Provider = {
     SaleDetailController,
     SaleAttentionChargeController,
     PaymentController,
+    DashboardController,
+    VendorProfileController,
+    InvitationController,
   ],
   providers: [
     dataSourceProvider,
@@ -415,6 +443,9 @@ const paymentServiceProvider: Provider = {
     saleDetailServiceProvider,
     saleAttentionChargeServiceProvider,
     paymentServiceProvider,
+    dashboardServiceProvider,
+    profileServiceProvider,
+    invitationServiceProvider,
   ],
 })
 export class CrmModule { }

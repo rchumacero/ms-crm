@@ -1,16 +1,17 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 
 @Entity({ name: 'tcustomer_ticket' })
 export class CustomerTicketOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'commercial_product_id', type: 'int' })
-  commercialProductId!: number;
+  @Column({ name: 'commercial_product_id', type: 'uuid' })
+  commercialProductId!: string;
 
-  @Column({ name: 'customer_id', type: 'int', nullable: true })
-  customerId?: number | null;
+  @Column({ name: 'customer_id', nullable: true, type: 'uuid' })
+  customerId?: string | null;
 
   @Column({ name: 'ticket_date', type: 'timestamp' })
   ticketDate!: Date;
@@ -21,7 +22,7 @@ export class CustomerTicketOrm extends BaseAuditColumns {
   @Column({ name: 'status', type: 'varchar' })
   status!: string;
 
-  @Column({ name: 'priority_code', type: 'varchar', nullable: true })
+  @Column({ name: 'priority_code', nullable: true, type: 'varchar' })
   priorityCode?: string | null;
 
 }

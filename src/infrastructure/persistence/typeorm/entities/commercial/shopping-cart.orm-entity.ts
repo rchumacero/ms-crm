@@ -1,16 +1,17 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 
 @Entity({ name: 'tshopping_cart' })
 export class ShoppingCartOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'vendor_id', type: 'int' })
-  vendorId!: number;
+  @Column({ name: 'vendor_id', type: 'uuid' })
+  vendorId!: string;
 
-  @Column({ name: 'customer_id', type: 'int' })
-  customerId!: number;
+  @Column({ name: 'customer_id', type: 'uuid' })
+  customerId!: string;
 
   @Column({ name: 'shopping_date', type: 'timestamp' })
   shoppingDate!: Date;

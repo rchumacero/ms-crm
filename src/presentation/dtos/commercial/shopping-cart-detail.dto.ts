@@ -1,14 +1,14 @@
-import { IsString, IsNumber, IsBoolean, IsDate, IsOptional } from 'class-validator';
+import { IsString, IsNumber, IsBoolean, IsDate, IsOptional, IsUUID } from 'class-validator';
 import { AuditDto } from '../base.dto';
 
 export class CreateShoppingCartDetailDto extends AuditDto {
-  @IsNumber()
-  shoppingCartId!: number;
-  @IsNumber()
-  commercialProductId!: number;
+  @IsUUID()
+  shoppingCartId!: string;
+  @IsUUID()
+  commercialProductId!: string;
   @IsOptional()
-  @IsNumber()
-  scheduleId?: number | null;
+  @IsUUID()
+  scheduleId?: string | null;
   @IsDate()
   dateShopping!: Date;
   @IsString()

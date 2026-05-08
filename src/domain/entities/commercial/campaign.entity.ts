@@ -1,8 +1,8 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
 export class Campaign extends BaseAuditableEntity {
-  id!: number;
-  vendorId!: number;
+  id!: string;
+  vendorId!: string;
   code!: string;
   name!: string;
   fromDate!: Date;
@@ -11,5 +11,5 @@ export class Campaign extends BaseAuditableEntity {
   defaultSpreadPercent?: number | null;
   status!: string;
   priority?: number | null;
-  personId?: number | null;
+  personId?: string | null;
 }

@@ -1,9 +1,9 @@
-import { IsInt, IsOptional, IsString, IsDateString } from 'class-validator';
+import { IsInt, IsOptional, IsString, IsDateString, IsUUID } from 'class-validator';
 import { AuditDto } from '../base.dto';
 
 export class CreateProductServiceDto extends AuditDto {
-  @IsInt()
-  personId!: number; // person/organization offering the service
+  @IsUUID()
+  personId!: string; // person/organization offering the service
 
   @IsString()
   productServiceCode!: string;

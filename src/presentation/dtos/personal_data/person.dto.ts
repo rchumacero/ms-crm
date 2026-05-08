@@ -1,4 +1,4 @@
-import { IsEnum, IsInt, IsOptional, IsString, IsDateString } from 'class-validator';
+import { IsEnum, IsInt, IsOptional, IsString, IsDateString, IsUUID } from 'class-validator';
 import { AuditDto } from '../base.dto';
 
 export class CreatePersonDto extends AuditDto {
@@ -44,6 +44,10 @@ export class CreatePersonDto extends AuditDto {
   @IsOptional()
   @IsString()
   cityOrigin?: string | null;
+
+  @IsOptional()
+  @IsUUID()
+  vendorId?: string | null;
 }
 
 export class UpdatePersonDto extends CreatePersonDto {}

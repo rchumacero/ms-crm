@@ -1,4 +1,4 @@
-import { DataSource } from 'typeorm';
+import { DataSource, Like, ILike, Brackets } from 'typeorm';
 import {
   CommunicationChannelRepository,
   ContactRepository,
@@ -13,6 +13,8 @@ import {
   PersonDigitalContentRepository,
   PersonRepository,
   WorkExperienceRepository,
+  VendorProfileRepository,
+  InvitationRepository,
 } from '../../../../../domain/repositories/personal_data';
 import { GenericRepository } from '../generic.repository';
 import { PersonOrm } from '../../entities/personal_data/person.orm-entity';
@@ -28,55 +30,71 @@ import { ExtraDataOrm } from '../../entities/personal_data/extra-data.orm-entity
 import { PersonFieldOrm } from '../../entities/personal_data/person-field.orm-entity';
 import { PersonSkillOrm } from '../../entities/personal_data/person-skill.orm-entity';
 import { MemberOrm } from '../../entities/personal_data/member.orm-entity';
+import { VendorProfileOrm } from '../../entities/personal_data/vendor-profile.orm-entity';
+import { InvitationOrm } from '../../entities/personal_data/invitation.orm-entity';
 
 class CommunicationChannelRepositoryImpl extends GenericRepository<CommunicationChannelOrm> implements CommunicationChannelRepository {
-  async findByPersonId(personId: number): Promise<CommunicationChannelOrm[]> {
+  async findByPersonId(personId: string): Promise<CommunicationChannelOrm[]> {
     return this.repo.find({ where: { personId } as any });
   }
 }
 
 class IdentificationRepositoryImpl extends GenericRepository<IdentificationOrm> implements IdentificationRepository {
-  async findByPersonId(personId: number): Promise<IdentificationOrm[]> {
+  async findByPersonId(personId: string): Promise<IdentificationOrm[]> {
     return this.repo.find({ where: { personId } as any });
   }
 }
 
 class PersonDigitalContentRepositoryImpl extends GenericRepository<PersonDigitalContentOrm> implements PersonDigitalContentRepository {
-  async findByPersonId(personId: number): Promise<PersonDigitalContentOrm[]> {
+  async findByPersonId(personId: string): Promise<PersonDigitalContentOrm[]> {
     return this.repo.find({ where: { personId } as any });
   }
 }
 
 class ContactRepositoryImpl extends GenericRepository<ContactOrm> implements ContactRepository {
-  async findByPersonId(personId: number): Promise<ContactOrm[]> {
-    return this.repo.find({ where: { personId } as any });
+  async findByPersonId(personId: string, type?: string): Promise<ContactOrm[]> {
+    const where: any = { personId };
+    if (type) where.type = type;
+    return this.repo.find({ 
+      where,
+      relations: ['personComp']
+    });
+  }
+
+  async findByPersonCompId(personCompId: string, type?: string): Promise<ContactOrm[]> {
+    const where: any = { personCompId };
+    if (type) where.type = type;
+    return this.repo.find({ 
+      where,
+      relations: ['person']
+    });
   }
 }
 
 class WorkExperienceRepositoryImpl extends GenericRepository<WorkExperienceOrm> implements WorkExperienceRepository {
-  async findByPersonId(personId: number): Promise<WorkExperienceOrm[]> {
+  async findByPersonId(personId: string): Promise<WorkExperienceOrm[]> {
     return this.repo.find({ where: { personId } as any });
   }
 }
 
 class EconomicActivityRepositoryImpl extends GenericRepository<EconomicActivityOrm> implements EconomicActivityRepository {
-  async findByPersonId(personId: number): Promise<EconomicActivityOrm[]> {
+  async findByPersonId(personId: string): Promise<EconomicActivityOrm[]> {
     return this.repo.find({ where: { personId } as any });
   }
 }
 
 class PaymentMethodRepositoryImpl extends GenericRepository<PaymentMethodOrm> implements PaymentMethodRepository {
-  async findByPersonId(personId: number): Promise<PaymentMethodOrm[]> {
+  async findByPersonId(personId: string): Promise<PaymentMethodOrm[]> {
     return this.repo.find({ where: { personId } as any });
   }
 }
 
 class OrganizationRepositoryImpl extends GenericRepository<OrganizationOrm> implements OrganizationRepository {
-  async findByPersonId(personId: number): Promise<OrganizationOrm[]> {
+  async findByPersonId(personId: string): Promise<OrganizationOrm[]> {
     return this.repo.find({ where: { personId } as any });
   }
 
-  async findByOrganizationId(organizationId: number): Promise<OrganizationOrm[]> {
+  async findByOrganizationId(organizationId: string): Promise<OrganizationOrm[]> {
     // Buscar organizaciones hijas (donde organizationId apunta al padre)
     return this.repo.find({
       where: { organizationId } as any,
@@ -87,29 +105,52 @@ class OrganizationRepositoryImpl extends GenericRepository<OrganizationOrm> impl
 
 
 class MemberRepositoryImpl extends GenericRepository<MemberOrm> implements MemberRepository {
-  async findByPersonId(personId: number): Promise<MemberOrm[]> {
+  async findByPersonId(personId: string): Promise<MemberOrm[]> {
     return this.repo.find({ where: { personId } as any });
   }
 }
 
 class ExtraDataRepositoryImpl extends GenericRepository<ExtraDataOrm> implements ExtraDataRepository {
-  async findByPersonFieldId(personFieldId: number): Promise<ExtraDataOrm[]> {
+  async findByPersonFieldId(personFieldId: string): Promise<ExtraDataOrm[]> {
     return this.repo.find({ where: { personFieldId } as any });
   }
 }
 
 class PersonFieldRepositoryImpl extends GenericRepository<PersonFieldOrm> implements PersonFieldRepository {
-  async findByPersonId(personId: number): Promise<PersonFieldOrm[]> {
+  async findByPersonId(personId: string): Promise<PersonFieldOrm[]> {
     return this.repo.find({ where: { personId } as any });
   }
 }
 
 class PersonSkillRepositoryImpl extends GenericRepository<PersonSkillOrm> implements PersonSkillRepository {
-  async findByPersonId(personId: number): Promise<PersonSkillOrm[]> {
+  async findByPersonId(personId: string): Promise<PersonSkillOrm[]> {
     return this.repo.find({ where: { personId } as any });
   }
-  async findSkillsByPersonId(personId: number): Promise<PersonSkillOrm[]> {
+}
+
+class VendorProfileRepositoryImpl extends GenericRepository<VendorProfileOrm> implements VendorProfileRepository {
+  async findByPersonId(personId: string): Promise<VendorProfileOrm[]> {
     return this.repo.find({ where: { personId } as any });
+  }
+
+  async findByVendorId(vendorId: string): Promise<VendorProfileOrm[]> {
+    return this.repo.createQueryBuilder('vp')
+      .innerJoin('vp.person', 'p')
+      .where('p.vendorId = :vendorId', { vendorId })
+      .getMany();
+  }
+}
+
+class InvitationRepositoryImpl extends GenericRepository<InvitationOrm> implements InvitationRepository {
+  async findByPersonId(personId: string): Promise<InvitationOrm[]> {
+    return this.repo.find({ where: { personId } as any });
+  }
+
+  async findByVendorId(vendorId: string): Promise<InvitationOrm[]> {
+    return this.repo.createQueryBuilder('i')
+      .innerJoin('i.person', 'p')
+      .where('p.vendorId = :vendorId', { vendorId })
+      .getMany();
   }
 }
 
@@ -118,6 +159,55 @@ class PersonRepositoryImpl extends GenericRepository<PersonOrm> implements Perso
   async findByCode(code: string): Promise<PersonOrm | null> {
     const found = await this.repo.findOne({ where: { code } as any });
     return found ?? null;
+  }
+
+  async findByVendorId(vendorId: string): Promise<PersonOrm[]> {
+    return this.repo.find({ where: { vendorId } as any });
+  }
+
+  async findPaginated(page?: number, size?: number, filter?: string): Promise<{ data: PersonOrm[], total: number }> {
+    const finalPage = page && page > 0 ? page : 1;
+    const finalSize = size && size > 0 ? size : 20;
+    
+    const skip = (finalPage - 1) * finalSize;
+    const take = finalSize;
+
+    const query = this.repo.createQueryBuilder('p')
+       .leftJoinAndSelect('p.digitalContents', 'pdc', 'pdc.type = :type AND pdc.priority = :priority AND pdc.deleted_at IS NULL', { type: 'IMG', priority: 1 })
+       .orderBy('p.id', 'DESC')
+       .skip(skip)
+       .take(take);
+
+    if (filter) {
+      query.where(new Brackets(qb => {
+        qb.where('p.code ILIKE :filter', { filter: `%${filter}%` })
+          .orWhere('p.name1 ILIKE :filter', { filter: `%${filter}%` })
+          .orWhere('p.name2 ILIKE :filter', { filter: `%${filter}%` })
+          .orWhere('p.surname1 ILIKE :filter', { filter: `%${filter}%` })
+          .orWhere('p.surname2 ILIKE :filter', { filter: `%${filter}%` });
+      }));
+    }
+
+    const [data, total] = await query.getManyAndCount();
+    return { data, total };
+  }
+
+  async findByCreator(creator: string, page?: number, size?: number): Promise<{ data: PersonOrm[], total: number }> {
+    const finalPage = page && page > 0 ? page : 1;
+    const finalSize = size && size > 0 ? size : 20;
+    
+    const skip = (finalPage - 1) * finalSize;
+    const take = finalSize;
+
+    const query = this.repo.createQueryBuilder('p')
+      .leftJoinAndSelect('p.digitalContents', 'pdc', 'pdc.type = :type AND pdc.priority = :priority AND pdc.deleted_at IS NULL', { type: 'IMG', priority: 1 })
+      .where('p.createdBy = :creator', { creator })
+      .orderBy('p.id', 'DESC')
+      .skip(skip)
+      .take(take);
+
+    const [data, total] = await query.getManyAndCount();
+    return { data, total };
   }
 }
 
@@ -135,6 +225,8 @@ export const buildRepositories = (ds: DataSource) => ({
   personFieldRepository: new PersonFieldRepositoryImpl(ds.getRepository(PersonFieldOrm)) as unknown as PersonFieldRepository,
   personSkillRepository: new PersonSkillRepositoryImpl(ds.getRepository(PersonSkillOrm)) as unknown as PersonSkillRepository,
   memberRepository: new MemberRepositoryImpl(ds.getRepository(MemberOrm)) as unknown as MemberRepository,
+  vendorProfileRepository: new VendorProfileRepositoryImpl(ds.getRepository(VendorProfileOrm)) as unknown as VendorProfileRepository,
+  invitationRepository: new InvitationRepositoryImpl(ds.getRepository(InvitationOrm)) as unknown as InvitationRepository,
 });
 
 

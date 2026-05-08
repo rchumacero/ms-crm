@@ -1,19 +1,20 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 
-@Entity({ name: 'tschedule' })
+@Entity({ name: 'tcommercial_schedule' })
 export class ScheduleOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'commercial_product_id', type: 'int' })
-  commercialProductId!: number;
+  @Column({ name: 'commercial_product_id', type: 'uuid' })
+  commercialProductId!: string;
 
-  @Column({ name: 'organization_id', type: 'int' })
-  organizationId!: number;
+  @Column({ name: 'organization_id', type: 'uuid' })
+  organizationId!: string;
 
-  @Column({ name: 'collaborator_id', type: 'int', nullable: true })
-  collaboratorId?: number | null;
+  @Column({ name: 'collaborator_id', nullable: true, type: 'uuid' })
+  collaboratorId?: string | null;
 
   @Column({ name: 'day_code', type: 'varchar' })
   dayCode!: string;
@@ -27,10 +28,10 @@ export class ScheduleOrm extends BaseAuditColumns {
   @Column({ name: 'status', type: 'varchar' })
   status!: string;
 
-  @Column({ name: 'quantity', type: 'int', nullable: true })
+  @Column({ name: 'quantity', nullable: true, type: 'int' })
   quantity?: number | null;
 
-  @Column({ name: 'unit_measure_code', type: 'varchar', nullable: true })
+  @Column({ name: 'unit_measure_code', nullable: true, type: 'varchar' })
   unitMeasureCode?: string | null;
 
 }

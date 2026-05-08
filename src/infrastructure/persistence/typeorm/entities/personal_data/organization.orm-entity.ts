@@ -1,17 +1,19 @@
-import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, JoinColumn, ManyToOne, OneToMany, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 import { PersonOrm } from './person.orm-entity';
 // import { OrganizationProductServiceOrm } from './organization-product-service.orm-entity';
 
 @Entity({ name: 'torganization' })
 export class OrganizationOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'person_id' })
-  personId!: number; // links to person of type 'company'
+  @Column({ name: 'person_id', type: 'uuid' })
+  personId!: string; // links to person of type 'company'
 
   @ManyToOne(() => PersonOrm, (p) => p.organizations)
+  @JoinColumn({ name: 'person_id' })
   person!: PersonOrm;
 
   @Column({ type: 'varchar' })
@@ -20,11 +22,11 @@ export class OrganizationOrm extends BaseAuditColumns {
   @Column({ type: 'varchar' })
   name!: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ nullable: true, type: 'text' })
   address!: string | null; // JSON: avenue, street, number, position coordinates
 
-  @Column({ name: 'organization_id', nullable: true })
-  organizationId!: number | null; // self-referencing for hierarchical structures
+  @Column({ name: 'organization_id', nullable: true, type: 'uuid' })
+  organizationId!: string | null; // self-referencing for hierarchical structures
 
   @ManyToOne(() => OrganizationOrm, (o) => o.children, { nullable: true })
   parent!: OrganizationOrm | null;
@@ -32,13 +34,13 @@ export class OrganizationOrm extends BaseAuditColumns {
   @OneToMany(() => OrganizationOrm, (o) => o.parent)
   children!: OrganizationOrm[];
 
-  @Column({ name: 'max_attention_schedule', type: 'integer', nullable: true })
+  @Column({ name: 'max_attention_schedule', nullable: true, type: 'int' })
   maxAttentionSchedule!: number | null;
 
-  @Column({ name: 'ticket_method_code', type: 'varchar', nullable: true })
+  @Column({ name: 'ticket_method_code', nullable: true, type: 'varchar' })
   ticketMethodCode!: string | null;
 
-  @Column({ name: 'ticket_counter', type: 'integer', nullable: true })
+  @Column({ name: 'ticket_counter', nullable: true, type: 'int' })
   ticketCounter!: number | null;
 
   // @OneToMany(() => OrganizationProductServiceOrm, (ops) => ops.organization)

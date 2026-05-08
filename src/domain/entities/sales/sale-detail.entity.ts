@@ -1,9 +1,9 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
 export class SaleDetail extends BaseAuditableEntity {
-  id!: number;
-  saleId!: number;
-  shoppingCartDetailId!: number;
+  id!: string;
+  saleId!: string;
+  shoppingCartDetailId!: string;
   description?: string | null;
   quantity!: number;
   unitMeasureCode!: string;

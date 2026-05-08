@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import { CrudService } from '../crud.service';
 import {
   CommunicationChannelRepository,
@@ -13,6 +14,8 @@ import {
   PersonDigitalContentRepository,
   PersonRepository,
   WorkExperienceRepository,
+  VendorProfileRepository,
+  InvitationRepository,
 } from '../../../domain/repositories/personal_data';
 import { CommunicationChannel } from '../../../domain/entities/personal_data/communication-channel.entity';
 import { Identification } from '../../../domain/entities/personal_data/identification.entity';
@@ -27,27 +30,151 @@ import { ExtraData } from '../../../domain/entities/personal_data/extra-data.ent
 import { PersonField } from '../../../domain/entities/personal_data/person-field.entity';
 import { PersonSkill } from '../../../domain/entities/personal_data/person-skill.entity';
 import { Person } from '../../../domain/entities/personal_data/person.entity';
+import { VendorProfile } from '../../../domain/entities/personal_data/vendor-profile.entity';
+import { Invitation } from '../../../domain/entities/personal_data/invitation.entity';
+
+const mapPersonResponse = (person: any) => {
+  if (!person) return null;
+  const parts = [
+    person.surname1,
+    person.surname2,
+    person.name1,
+    person.name2,
+  ].filter((part) => part != null && part.trim() !== '');
+
+  const digitalContentCode = person.digitalContents && person.digitalContents.length > 0
+    ? person.digitalContents[0].digitalContentCode
+    : null;
+
+  const { digitalContents, ...rest } = person;
+  return {
+    ...rest,
+    completeName: parts.join(' ').trim() || null,
+    digitalContentCode,
+  };
+};
 
 class PersonService extends CrudService<Person> {
-  constructor(private readonly personRepository: PersonRepository) {
+  constructor(
+    private readonly personRepository: PersonRepository,
+    private readonly invitationRepository: InvitationRepository,
+  ) {
     super(personRepository);
   }
 
-  async findAll() {
-    const persons = await this.personRepository.findAll();
-    return persons.map((person) => {
-      const parts = [
-        person.surname1,
-        person.surname2,
-        person.name1,
-        person.name2,
-      ].filter((part) => part != null && part.trim() !== '');
-
+  async findAll(options?: { page?: number; size?: number; filter?: string }) {
+    const persons = await this.personRepository.findAll(options);
+    
+    if (Array.isArray(persons)) {
+      return persons.map(mapPersonResponse);
+    } else {
       return {
-        ...person,
-        completeName: parts.join(' ').trim() || null,
+        ...persons,
+        data: persons.data.map(mapPersonResponse)
       };
-    });
+    }
+  }
+
+  findByCode(code: string) {
+    return this.personRepository.findByCode(code);
+  }
+
+  async findByVendorId(vendorId: string) {
+    const persons = await this.personRepository.findByVendorId(vendorId);
+    return persons.map((person: any) => mapPersonResponse(person));
+  }
+
+  async findPaginated(page?: number, size?: number, filter?: string) {
+    const response = await this.personRepository.findPaginated(page, size, filter);
+    return {
+      ...response,
+      data: response.data.map((person: any) => mapPersonResponse(person))
+    };
+  }
+
+  async findByCreator(creator: string, page?: number, size?: number) {
+    const response = await this.personRepository.findByCreator(creator, page, size);
+    return {
+      ...response,
+      data: response.data.map((person: any) => mapPersonResponse(person))
+    };
+  }
+
+  async create(payload: Person, userId?: string, vendorId?: string): Promise<Person> {
+    const finalVendorId = vendorId || payload.vendorId || (payload as any).vendor_id;
+    console.log('ESTE ES create - payload:', JSON.stringify(payload));
+    console.log('ESTE ES create - vendorId arg:', vendorId);
+    console.log('ESTE ES create - finalVendorId:', finalVendorId);
+
+    if (!finalVendorId && (payload as any).invitationId) {
+      return this.createByInvitation((payload as any).invitationId, payload, userId);
+    }
+
+    if (finalVendorId && finalVendorId.toString().trim() !== '') {
+      return this.personRepository.create({ ...payload, vendorId: finalVendorId }, userId);
+    }
+
+    const created = await this.personRepository.create(
+      { ...payload, vendorId: null },
+      userId,
+    );
+
+    const updated = await this.personRepository.update(
+      created.id,
+      { vendorId: created.id } as Partial<Person>,
+      userId,
+    );
+
+    return updated;
+  }
+
+
+  async createByInvitation(invitationId: string, payload: Person, userId?: string): Promise<Person> {
+    const invitation = await this.invitationRepository.findById(invitationId);
+    console.log('ESTE ES invitationId:', invitationId);
+    console.log('ESTE ES invitation data:', JSON.stringify(invitation));
+    if (!invitation) {
+      throw new Error(`Invitation with ID ${invitationId} not found`);
+    }
+
+    const invPersonId = invitation.personId || (invitation as any).person_id;
+
+    if (!invPersonId) {
+      throw new Error('Invitation data is invalid: missing personId');
+    }
+
+    const person = await this.create(payload, userId, invPersonId);
+
+    // Call external service to create user profiles via Gateway
+    const gatewayUrl = process.env.GATEWAY_URL || 'http://localhost:8787';
+    const profileUrl = `${gatewayUrl}/access/api/v1/user-profiles/create-by-array`;
+
+    try {
+      console.log('Calling access service via Gateway:', profileUrl);
+      const response = await fetch(profileUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          userCode: invitation.to,
+          profiles: invitation.profiles,
+          validFrom: invitation.fromDate instanceof Date ? invitation.fromDate.toISOString().split('T')[0] : invitation.fromDate,
+          validTo: invitation.toDate instanceof Date ? invitation.toDate.toISOString().split('T')[0] : invitation.toDate,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`Error calling access service: ${response.status} ${errorText}`);
+      } else {
+        console.log('User profiles created successfully via Gateway');
+      }
+    } catch (error) {
+      console.error('Failed to call access service via Gateway:', error);
+    }
+
+    return person;
   }
 }
 
@@ -56,7 +183,7 @@ class CommunicationChannelService extends CrudService<CommunicationChannel> {
     super(communicationChannelRepository);
   }
 
-  findByPersonId(personId: number) {
+  findByPersonId(personId: string) {
     return this.communicationChannelRepository.findByPersonId(personId);
   }
 }
@@ -66,7 +193,7 @@ class IdentificationService extends CrudService<Identification> {
     super(identificationRepository);
   }
 
-  findByPersonId(personId: number) {
+  findByPersonId(personId: string) {
     return this.identificationRepository.findByPersonId(personId);
   }
 }
@@ -76,7 +203,7 @@ class PersonDigitalContentService extends CrudService<PersonDigitalContent> {
     super(personDigitalContentRepository);
   }
 
-  findByPersonId(personId: number) {
+  findByPersonId(personId: string) {
     return this.personDigitalContentRepository.findByPersonId(personId);
   }
 }
@@ -86,8 +213,20 @@ class ContactService extends CrudService<Contact> {
     super(contactRepository);
   }
 
-  findByPersonId(personId: number) {
-    return this.contactRepository.findByPersonId(personId);
+  async findByPersonId(personId: string, type?: string) {
+    const contacts = await this.contactRepository.findByPersonId(personId, type);
+    return contacts.map((contact: any) => ({
+      ...contact,
+      personComp: mapPersonResponse(contact.personComp),
+    }));
+  }
+
+  async findByPersonCompId(personCompId: string, type?: string) {
+    const contacts = await this.contactRepository.findByPersonCompId(personCompId, type);
+    return contacts.map((contact: any) => ({
+      ...contact,
+      person: mapPersonResponse(contact.person),
+    }));
   }
 }
 
@@ -96,7 +235,7 @@ class WorkExperienceService extends CrudService<WorkExperience> {
     super(workExperienceRepository);
   }
 
-  findByPersonId(personId: number) {
+  findByPersonId(personId: string) {
     return this.workExperienceRepository.findByPersonId(personId);
   }
 }
@@ -106,7 +245,7 @@ class EconomicActivityService extends CrudService<EconomicActivity> {
     super(economicActivityRepository);
   }
 
-  findByPersonId(personId: number) {
+  findByPersonId(personId: string) {
     return this.economicActivityRepository.findByPersonId(personId);
   }
 }
@@ -116,7 +255,7 @@ class PaymentMethodService extends CrudService<PaymentMethod> {
     super(paymentMethodRepository);
   }
 
-  findByPersonId(personId: number) {
+  findByPersonId(personId: string) {
     return this.paymentMethodRepository.findByPersonId(personId);
   }
 }
@@ -126,11 +265,11 @@ class OrganizationService extends CrudService<Organization> {
     super(organizationRepository);
   }
 
-  findByPersonId(personId: number) {
+  findByPersonId(personId: string) {
     return this.organizationRepository.findByPersonId(personId);
   }
 
-  findByOrganizationId(organizationId: number) {
+  findByOrganizationId(organizationId: string) {
     return this.organizationRepository.findByOrganizationId(organizationId);
   }
 }
@@ -140,7 +279,7 @@ class MemberService extends CrudService<Member> {
     super(memberRepository);
   }
 
-  findByPersonId(personId: number) {
+  findByPersonId(personId: string) {
     return this.memberRepository.findByPersonId(personId);
   }
 }
@@ -150,7 +289,7 @@ class ExtraDataService extends CrudService<ExtraData> {
     super(extraDataRepository);
   }
 
-  findByPersonFieldId(personFieldId: number) {
+  findByPersonFieldId(personFieldId: string) {
     return this.extraDataRepository.findByPersonFieldId(personFieldId);
   }
 }
@@ -160,7 +299,7 @@ class PersonFieldService extends CrudService<PersonField> {
     super(personFieldRepository);
   }
 
-  findByPersonId(personId: number) {
+  findByPersonId(personId: string) {
     return this.personFieldRepository.findByPersonId(personId);
   }
 }
@@ -170,32 +309,57 @@ class PersonSkillService extends CrudService<PersonSkill> {
     super(personSkillRepository);
   }
 
-  findByPersonId(personId: number) {
+  findByPersonId(personId: string) {
     return this.personSkillRepository.findByPersonId(personId);
   }
+}
 
-  findSkillsByPersonId(personId: number) {
-    return this.personSkillRepository.findSkillsByPersonId(personId);
+class VendorProfileService extends CrudService<VendorProfile> {
+  constructor(private readonly vendorProfileRepository: VendorProfileRepository) {
+    super(vendorProfileRepository);
   }
 
+  findByPersonId(personId: string) {
+    return this.vendorProfileRepository.findByPersonId(personId);
+  }
+
+  findByVendorId(vendorId: string) {
+    return this.vendorProfileRepository.findByVendorId(vendorId);
+  }
+}
+
+class InvitationService extends CrudService<Invitation> {
+  constructor(private readonly invitationRepository: InvitationRepository) {
+    super(invitationRepository);
+  }
+
+  findByPersonId(personId: string) {
+    return this.invitationRepository.findByPersonId(personId);
+  }
+
+  findByVendorId(vendorId: string) {
+    return this.invitationRepository.findByVendorId(vendorId);
+  }
+
+  async create(payload: Invitation, userId?: string): Promise<Invitation> {
+    const created = await super.create(payload, userId);
+    // Use the record's own ID as the UUID for the URL
+    const uuid = created.id;
+    const currentUrl = created.url || '';
+    const updatedUrl = `${currentUrl}${currentUrl.includes('?') ? '&' : '?'}${uuid}`;
+
+    return this.update(created.id, { url: updatedUrl } as Partial<Invitation>, userId);
+  }
 }
 
 class CatalogService {
   constructor(
-    private readonly personRepository: PersonRepository,
     private readonly productServiceRepository: any,
   ) { }
 
-  async searchByVendorCode(vendorCode: string) {
-    // Buscar la persona por su código (vendorCode)
-    const person = await this.personRepository.findByCode(vendorCode);
-
-    if (!person) {
-      return [];
-    }
-
-    // Buscar productos/servicios asociados a esta persona
-    const productServices = await this.productServiceRepository.findByPersonId(person.id);
+  async searchByVendorId(vendorId: string) {
+    // Buscar productos/servicios asociados al vendor (vendorId)
+    const productServices = await this.productServiceRepository.findByPersonId(vendorId);
 
     return productServices;
   }
@@ -216,6 +380,8 @@ export { PersonFieldService };
 export { PersonSkillService };
 export { MemberService };
 export { CatalogService };
+export { VendorProfileService };
+export { InvitationService };
 
 
 

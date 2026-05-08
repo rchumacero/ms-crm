@@ -1,8 +1,8 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
 export class Picture extends BaseAuditableEntity {
-  id!: number;
-  commercialProductId!: number;
+  id!: string;
+  commercialProductId!: string;
   digitalContentCode!: string;
   order?: number | null;
 }

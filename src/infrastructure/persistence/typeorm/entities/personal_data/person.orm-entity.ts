@@ -1,4 +1,4 @@
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, OneToMany, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 import { CommunicationChannelOrm } from './communication-channel.orm-entity';
 import { IdentificationOrm } from './identification.orm-entity';
@@ -11,41 +11,45 @@ import { OrganizationOrm } from './organization.orm-entity';
 
 @Entity({ name: 'tperson' })
 export class PersonOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ type: 'varchar', length: 50, nullable: true })
+  @Column({ length: 50, nullable: true, type: 'varchar' })
   code!: string | null;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ nullable: true, type: 'varchar' })
   name1!: string | null;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ nullable: true, type: 'varchar' })
   name2!: string | null;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ nullable: true, type: 'varchar' })
   name3!: string | null;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ nullable: true, type: 'varchar' })
   surname1!: string | null;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ nullable: true, type: 'varchar' })
   surname2!: string | null;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ nullable: true, type: 'varchar' })
   surname3!: string | null;
 
-  @Column({ type: 'date', nullable: true })
+  @Column({ nullable: true, type: 'date' })
   birthdate!: Date | null;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ nullable: true, type: 'varchar' })
   gender!: string | null;
 
   @Column({ type: 'varchar' })
   type!: 'person' | 'company';
 
-  @Column({ name: 'city_origin', type: 'varchar', nullable: true })
+  @Column({ name: 'city_origin', nullable: true, type: 'varchar' })
   cityOrigin!: string | null;
+
+  @Column({ name: 'vendor_id', nullable: true, type: 'uuid' })
+  vendorId?: string | null;
 
   @OneToMany(() => CommunicationChannelOrm, (cc) => cc.person)
   communicationChannels!: CommunicationChannelOrm[];

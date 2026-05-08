@@ -1,8 +1,8 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
 export class Promo extends BaseAuditableEntity {
-  id!: number;
-  commercialProductId!: number;
+  id!: string;
+  commercialProductId!: string;
   code!: string;
   fromDate!: Date;
   toDate?: Date | null;

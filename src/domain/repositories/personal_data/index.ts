@@ -11,67 +11,82 @@ import { Member } from '../../entities/personal_data/member.entity';
 import { ExtraData } from '../../entities/personal_data/extra-data.entity';
 import { PersonField } from '../../entities/personal_data/person-field.entity';
 import { PersonSkill } from '../../entities/personal_data/person-skill.entity';
+import { VendorProfile } from '../../entities/personal_data/vendor-profile.entity';
+import { Invitation } from '../../entities/personal_data/invitation.entity';
 
 export interface CrudRepository<T> {
-  findAll(): Promise<T[]>;
-  findById(id: number): Promise<T | null>;
-  create(entity: T): Promise<T>;
-  update(id: number, entity: Partial<T>): Promise<T>;
-  delete(id: number): Promise<void>;
+  findAll(options?: { page?: number; size?: number; filter?: string }): Promise<T[] | { data: T[]; total: number }>;
+  findById(id: string): Promise<T | null>;
+  create(entity: T, userId?: string): Promise<T>;
+  update(id: string, entity: Partial<T>, userId?: string): Promise<T>;
+  delete(id: string, userId?: string): Promise<void>;
 }
 
 export interface PersonRepository extends CrudRepository<Person> {
   findByCode(code: string): Promise<Person | null>;
+  findPaginated(page?: number, size?: number, filter?: string): Promise<{ data: Person[], total: number }>;
+  findByCreator(creator: string, page?: number, size?: number): Promise<{ data: Person[], total: number }>;
+  findByVendorId(vendorId: string): Promise<Person[]>;
 }
 
 // Custom repository interfaces with additional methods
 export interface CommunicationChannelRepository extends CrudRepository<CommunicationChannel> {
-  findByPersonId(personId: number): Promise<CommunicationChannel[]>;
+  findByPersonId(personId: string): Promise<CommunicationChannel[]>;
 }
 
 export interface IdentificationRepository extends CrudRepository<Identification> {
-  findByPersonId(personId: number): Promise<Identification[]>;
+  findByPersonId(personId: string): Promise<Identification[]>;
 }
 
 export interface PersonDigitalContentRepository extends CrudRepository<PersonDigitalContent> {
-  findByPersonId(personId: number): Promise<PersonDigitalContent[]>;
+  findByPersonId(personId: string): Promise<PersonDigitalContent[]>;
 }
 
 export interface ContactRepository extends CrudRepository<Contact> {
-  findByPersonId(personId: number): Promise<Contact[]>;
+  findByPersonId(personId: string, type?: string): Promise<Contact[]>;
+  findByPersonCompId(personCompId: string, type?: string): Promise<Contact[]>;
 }
 
 export interface WorkExperienceRepository extends CrudRepository<WorkExperience> {
-  findByPersonId(personId: number): Promise<WorkExperience[]>;
+  findByPersonId(personId: string): Promise<WorkExperience[]>;
 }
 
 export interface EconomicActivityRepository extends CrudRepository<EconomicActivity> {
-  findByPersonId(personId: number): Promise<EconomicActivity[]>;
+  findByPersonId(personId: string): Promise<EconomicActivity[]>;
 }
 
 export interface PaymentMethodRepository extends CrudRepository<PaymentMethod> {
-  findByPersonId(personId: number): Promise<PaymentMethod[]>;
+  findByPersonId(personId: string): Promise<PaymentMethod[]>;
 }
 
 export interface OrganizationRepository extends CrudRepository<Organization> {
-  findByPersonId(personId: number): Promise<Organization[]>;
-  findByOrganizationId(organizationId: number): Promise<Organization[]>;
+  findByPersonId(personId: string): Promise<Organization[]>;
+  findByOrganizationId(organizationId: string): Promise<Organization[]>;
 }
 
 export interface MemberRepository extends CrudRepository<Member> {
-  findByPersonId(personId: number): Promise<Member[]>;
+  findByPersonId(personId: string): Promise<Member[]>;
 }
 
 export interface ExtraDataRepository extends CrudRepository<ExtraData> {
-  findByPersonFieldId(personFieldId: number): Promise<ExtraData[]>;
+  findByPersonFieldId(personFieldId: string): Promise<ExtraData[]>;
 }
 
 export interface PersonFieldRepository extends CrudRepository<PersonField> {
-  findByPersonId(personId: number): Promise<PersonField[]>;
+  findByPersonId(personId: string): Promise<PersonField[]>;
 }
 
 export interface PersonSkillRepository extends CrudRepository<PersonSkill> {
-  findByPersonId(personId: number): Promise<PersonSkill[]>;
-  findSkillsByPersonId(personId: number): Promise<PersonSkill[]>;
+  findByPersonId(personId: string): Promise<PersonSkill[]>;
+}
+
+export interface VendorProfileRepository extends CrudRepository<VendorProfile> {
+  findByPersonId(personId: string): Promise<VendorProfile[]>;
+  findByVendorId(vendorId: string): Promise<VendorProfile[]>;
+}
+
+export interface InvitationRepository extends CrudRepository<Invitation> {
+  findByPersonId(personId: string): Promise<Invitation[]>;
+  findByVendorId(vendorId: string): Promise<Invitation[]>;
 }
 

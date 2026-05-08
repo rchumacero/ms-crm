@@ -1,11 +1,11 @@
-import { IsString, IsNumber, IsBoolean, IsDate, IsOptional } from 'class-validator';
+import { IsString, IsNumber, IsBoolean, IsDate, IsOptional, IsUUID } from 'class-validator';
 import { AuditDto } from '../base.dto';
 
 export class CreateScheduleDto extends AuditDto {
-  @IsNumber()
-  commercialProductId!: number;
-  @IsNumber()
-  organizationId!: number;
+  @IsUUID()
+  commercialProductId!: string;
+  @IsUUID()
+  organizationId!: string;
   @IsOptional()
   @IsNumber()
   collaboratorId?: number | null;

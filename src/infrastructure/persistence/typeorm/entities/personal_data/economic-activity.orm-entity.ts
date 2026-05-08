@@ -1,25 +1,27 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 import { PersonOrm } from './person.orm-entity';
 
 @Entity({ name: 'teconomic_activity' })
 export class EconomicActivityOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'person_id' })
-  personId!: number;
+  @Column({ name: 'person_id', type: 'uuid' })
+  personId!: string;
 
   @ManyToOne(() => PersonOrm, (p) => p.economicActivities)
+  @JoinColumn({ name: 'person_id' })
   person!: PersonOrm;
 
   @Column({ name: 'param_economic_act_cod', type: 'varchar' })
   paramEconomicActCode!: string;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ nullable: true, type: 'varchar' })
   type!: string | null;
 
-  @Column({ type: 'integer', nullable: true })
+  @Column({ nullable: true, type: 'int' })
   priority!: number | null;
 }
 

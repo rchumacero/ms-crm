@@ -1,9 +1,9 @@
-import { IsInt, IsOptional, IsString, IsDateString } from 'class-validator';
+import { IsInt, IsOptional, IsString, IsDateString, IsUUID } from 'class-validator';
 import { AuditDto } from '../base.dto';
 
 export class CreateWorkExperienceDto extends AuditDto {
-  @IsInt()
-  personId!: number;
+  @IsUUID()
+  personId!: string;
 
   @IsString()
   name!: string;

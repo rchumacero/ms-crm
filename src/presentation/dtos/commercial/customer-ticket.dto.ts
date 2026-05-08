@@ -1,12 +1,12 @@
-import { IsString, IsNumber, IsBoolean, IsDate, IsOptional } from 'class-validator';
+import { IsString, IsNumber, IsBoolean, IsDate, IsOptional, IsUUID } from 'class-validator';
 import { AuditDto } from '../base.dto';
 
 export class CreateCustomerTicketDto extends AuditDto {
-  @IsNumber()
-  commercialProductId!: number;
+  @IsUUID()
+  commercialProductId!: string;
   @IsOptional()
-  @IsNumber()
-  customerId?: number | null;
+  @IsUUID()
+  customerId?: string | null;
   @IsDate()
   ticketDate!: Date;
   @IsString()

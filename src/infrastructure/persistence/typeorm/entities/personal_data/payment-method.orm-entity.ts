@@ -1,16 +1,18 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 import { PersonOrm } from './person.orm-entity';
 
 @Entity({ name: 'tpayment_method' })
 export class PaymentMethodOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'person_id' })
-  personId!: number;
+  @Column({ name: 'person_id', type: 'uuid' })
+  personId!: string;
 
   @ManyToOne(() => PersonOrm, (p) => p.paymentMethods)
+  @JoinColumn({ name: 'person_id' })
   person!: PersonOrm;
 
   @Column({ type: 'varchar' })
@@ -19,10 +21,10 @@ export class PaymentMethodOrm extends BaseAuditColumns {
   @Column({ name: 'payment_data', type: 'text' })
   paymentData!: string; // JSON structure
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ nullable: true, type: 'varchar' })
   type!: string | null;
 
-  @Column({ type: 'integer', nullable: true })
+  @Column({ nullable: true, type: 'int' })
   priority!: number | null;
 }
 

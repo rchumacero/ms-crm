@@ -1,25 +1,27 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 import { MemberOrm } from './member.orm-entity';
 
 @Entity({ name: 'tschedule' })
 export class ScheduleOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'member_id' })
-  memberId!: number;
+  @Column({ name: 'member_id', type: 'uuid' })
+  memberId!: string;
 
   @ManyToOne(() => MemberOrm, (m) => m.schedules)
+  @JoinColumn({ name: 'member_id' })
   member!: MemberOrm;
 
   @Column({ name: 'day_code', type: 'varchar' })
   dayCode!: string;
 
-  @Column({ name: 'from_hour', type: 'varchar', nullable: true })
+  @Column({ name: 'from_hour', nullable: true, type: 'varchar' })
   fromHour!: string | null;
 
-  @Column({ name: 'to_hour', type: 'varchar', nullable: true })
+  @Column({ name: 'to_hour', nullable: true, type: 'varchar' })
   toHour!: string | null;
 }
 

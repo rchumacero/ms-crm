@@ -1,8 +1,8 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
 export class CommercialProduct extends BaseAuditableEntity {
-  id!: number;
-  campaignId!: number;
+  id!: string;
+  campaignId!: string;
   code!: string;
   name!: string;
   description?: string | null;

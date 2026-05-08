@@ -1,12 +1,12 @@
-import { IsInt, IsOptional, IsString } from 'class-validator';
+import { IsInt, IsOptional, IsString, IsUUID } from 'class-validator';
 import { AuditDto } from '../base.dto';
 
 export class CreateContactDto extends AuditDto {
-  @IsInt()
-  personId!: number; // primary person
+  @IsUUID()
+  personId!: string; // primary person
 
-  @IsInt()
-  personCompId!: number; // related person/company
+  @IsUUID()
+  personCompId!: string; // related person/company
 
   @IsString()
   type!: string; // relative, partner, etc.

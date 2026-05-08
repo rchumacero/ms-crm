@@ -1,9 +1,9 @@
-import { IsInt, IsOptional, IsString } from 'class-validator';
+import { IsInt, IsOptional, IsString, IsUUID } from 'class-validator';
 import { AuditDto } from '../base.dto';
 
 export class CreateScheduleDto extends AuditDto {
-  @IsInt()
-  memberId!: number;
+  @IsUUID()
+  memberId!: string;
 
   @IsString()
   dayCode!: string;

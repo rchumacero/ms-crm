@@ -1,4 +1,5 @@
-import { Controller, Get, Inject, Param, Query, Post, Body } from '@nestjs/common';
+import { Controller, Get, Inject, Param, Query, Post, Body, ParseUUIDPipe, Headers } from '@nestjs/common';
+import { isUUID } from 'class-validator';
 import { CrudController } from '../crud.controller';
 import {
   CrudService,
@@ -15,7 +16,11 @@ import {
   PersonSkillService,
   MemberService,
   CatalogService,
+  PersonService,
+  VendorProfileService,
+  InvitationService,
 } from '../../../app/services/personal_data';
+import { PaginationDto } from '../../dtos/personal_data/pagination.dto';
 import { CatalogSearchDto } from '../../dtos/personal_data/catalog-search.dto';
 
 @Controller('persons')
@@ -30,48 +35,133 @@ export class PersonController extends CrudController<any> {
     @Inject('ECONOMIC_ACTIVITY_SERVICE') private readonly economicActivityService: EconomicActivityService,
     @Inject('PAYMENT_METHOD_SERVICE') private readonly paymentMethodService: PaymentMethodService,
     @Inject('ORGANIZATION_SERVICE') private readonly organizationService: OrganizationService,
+    @Inject('PERSON_SKILL_SERVICE') private readonly personSkillService: PersonSkillService,
+    @Inject('INVITATION_SERVICE') private readonly invitationService: InvitationService,
   ) {
     super(service);
   }
 
+  @Post()
+  create(
+    @Body() dto: any, 
+    @Query('invitationId') queryInvitationId?: string,
+    @Headers('x-user-id') userId?: string, 
+    @Headers('X-Vendor-Id') vendorId?: string,
+    @Headers('x-invitation-id') invitationId?: string,
+  ) {
+    const finalInvitationId = invitationId || queryInvitationId || dto.invitationId || dto.invitation_id;
+    console.log('ESTE ES controller - body:', JSON.stringify(dto));
+    console.log('ESTE ES controller - headers:', { userId, vendorId, invitationId });
+    console.log('ESTE ES controller - query:', { queryInvitationId });
+    console.log('ESTE ES controller - finalInvitationId:', finalInvitationId);
+
+    if (finalInvitationId) {
+      return (this.service as PersonService).createByInvitation(finalInvitationId, dto, userId);
+    }
+    return (this.service as PersonService).create(dto, userId, vendorId);
+  }
+
+  @Post('invitation/:invitationId')
+  createByInvitation(
+    @Param('invitationId') invitationId: string,
+    @Body() dto: any,
+    @Headers('x-user-id') userId?: string,
+  ) {
+    console.log('ESTE ES controller invitationId:', invitationId);
+    console.log('ESTE ES controller body:', JSON.stringify(dto));
+    return (this.service as PersonService).createByInvitation(invitationId, dto, userId);
+  }
+
   @Get(':id/communication-channels')
-  findCommunicationChannelsByPersonId(@Param('id') id: string) {
-    return this.communicationChannelService.findByPersonId(Number(id));
+  async findCommunicationChannelsByPersonId(@Param('id') id: string) {
+    const personId = await this.resolvePersonId(id);
+    return personId ? this.communicationChannelService.findByPersonId(personId) : [];
+  }
+
+  @Get('by-code/:code')
+  findByCode(@Param('code') code: string) {
+    return (this.service as PersonService).findByCode(code);
+  }
+
+  @Get('by-vendor-id/:vendorId')
+  findByVendorId(@Param('vendorId') vendorId: string) {
+    return (this.service as PersonService).findByVendorId(vendorId);
+  }
+
+  @Get('by-creator/:creator')
+  findByCreator(
+    @Param('creator') creator: string,
+    @Query() pagination: PaginationDto
+  ) {
+    return (this.service as PersonService).findByCreator(creator, pagination.page, pagination.size);
   }
 
   @Get(':id/identifications')
-  findIdentificationsByPersonId(@Param('id') id: string) {
-    return this.identificationService.findByPersonId(Number(id));
+  async findIdentificationsByPersonId(@Param('id') id: string) {
+    const personId = await this.resolvePersonId(id);
+    return personId ? this.identificationService.findByPersonId(personId) : [];
   }
 
   @Get(':id/digital-contents')
-  findDigitalContentsByPersonId(@Param('id') id: string) {
-    return this.personDigitalContentService.findByPersonId(Number(id));
+  async findDigitalContentsByPersonId(@Param('id') id: string) {
+    const personId = await this.resolvePersonId(id);
+    return personId ? this.personDigitalContentService.findByPersonId(personId) : [];
   }
 
   @Get(':id/contacts')
-  findContactsByPersonId(@Param('id') id: string) {
-    return this.contactService.findByPersonId(Number(id));
+  async findContactsByPersonId(@Param('id') id: string, @Query('type') type?: string) {
+    const personId = await this.resolvePersonId(id);
+    return personId ? this.contactService.findByPersonId(personId, type) : [];
+  }
+
+  @Get(':id/contacts-as-comp')
+  async findContactsByPersonCompId(@Param('id') id: string, @Query('type') type?: string) {
+    const personId = await this.resolvePersonId(id);
+    return personId ? this.contactService.findByPersonCompId(personId, type) : [];
   }
 
   @Get(':id/work-experiences')
-  findWorkExperiencesByPersonId(@Param('id') id: string) {
-    return this.workExperienceService.findByPersonId(Number(id));
+  async findWorkExperiencesByPersonId(@Param('id') id: string) {
+    const personId = await this.resolvePersonId(id);
+    return personId ? this.workExperienceService.findByPersonId(personId) : [];
   }
 
   @Get(':id/economic-activities')
-  findEconomicActivitiesByPersonId(@Param('id') id: string) {
-    return this.economicActivityService.findByPersonId(Number(id));
+  async findEconomicActivitiesByPersonId(@Param('id') id: string) {
+    const personId = await this.resolvePersonId(id);
+    return personId ? this.economicActivityService.findByPersonId(personId) : [];
   }
 
   @Get(':id/payment-methods')
-  findPaymentMethodsByPersonId(@Param('id') id: string) {
-    return this.paymentMethodService.findByPersonId(Number(id));
+  async findPaymentMethodsByPersonId(@Param('id') id: string) {
+    const personId = await this.resolvePersonId(id);
+    return personId ? this.paymentMethodService.findByPersonId(personId) : [];
   }
 
   @Get(':id/organizations')
-  findOrganizationsByPersonId(@Param('id') id: string) {
-    return this.organizationService.findByPersonId(Number(id));
+  async findOrganizationsByPersonId(@Param('id') id: string) {
+    const personId = await this.resolvePersonId(id);
+    return personId ? this.organizationService.findByPersonId(personId) : [];
+  }
+
+  @Get(':id/skills')
+  async findSkillsByPersonId(@Param('id') id: string) {
+    const personId = await this.resolvePersonId(id);
+    return personId ? this.personSkillService.findByPersonId(personId) : [];
+  }
+
+  @Get(':id/invitations')
+  async findInvitationsByPersonId(@Param('id') id: string) {
+    const personId = await this.resolvePersonId(id);
+    return personId ? this.invitationService.findByPersonId(personId) : [];
+  }
+
+  private async resolvePersonId(idOrCode: string): Promise<string | null> {
+    if (isUUID(idOrCode)) {
+      return idOrCode;
+    }
+    const person = await (this.service as PersonService).findByCode(idOrCode);
+    return person ? person.id : null;
   }
 
 }
@@ -135,7 +225,7 @@ export class OrganizationController extends CrudController<any> {
 
   @Get(':id/children')
   findChildrenByOrganizationId(@Param('id') id: string) {
-    return (this.service as OrganizationService).findByOrganizationId(Number(id));
+    return (this.service as OrganizationService).findByOrganizationId(id);
   }
 }
 
@@ -168,11 +258,6 @@ export class PersonSkillController extends CrudController<any> {
   constructor(@Inject('PERSON_SKILL_SERVICE') service: PersonSkillService) {
     super(service);
   }
-
-  @Get(':id/person')
-  findSkillsByPersonId(@Param('id') id: string) {
-    return (this.service as PersonSkillService).findByPersonId(Number(id));
-  }
 }
 
 
@@ -184,7 +269,41 @@ export class CatalogController {
 
   @Post('search')
   search(@Body() searchDto: CatalogSearchDto) {
-    return this.catalogService.searchByVendorCode(searchDto.vendorCode);
+    return this.catalogService.searchByVendorId(searchDto.vendorId);
+  }
+}
+
+@Controller('vendor-profiles')
+export class VendorProfileController extends CrudController<any> {
+  constructor(@Inject('VENDOR_PROFILE_SERVICE') service: VendorProfileService) {
+    super(service);
+  }
+
+  @Get('person/:personId')
+  findByPersonId(@Param('personId') personId: string) {
+    return (this.service as VendorProfileService).findByPersonId(personId);
+  }
+
+  @Get('vendor/:vendorId')
+  findByVendorId(@Param('vendorId') vendorId: string) {
+    return (this.service as VendorProfileService).findByVendorId(vendorId);
+  }
+}
+
+@Controller('invitations')
+export class InvitationController extends CrudController<any> {
+  constructor(@Inject('INVITATION_SERVICE') service: InvitationService) {
+    super(service);
+  }
+
+  @Get('person/:personId')
+  findByPersonId(@Param('personId') personId: string) {
+    return (this.service as InvitationService).findByPersonId(personId);
+  }
+
+  @Get('vendor/:vendorId')
+  findByVendorId(@Param('vendorId') vendorId: string) {
+    return (this.service as InvitationService).findByVendorId(vendorId);
   }
 }
 

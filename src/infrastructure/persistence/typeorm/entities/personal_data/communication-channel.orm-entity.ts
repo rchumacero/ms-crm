@@ -1,16 +1,18 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 import { PersonOrm } from './person.orm-entity';
 
 @Entity({ name: 'tcommunication_channel' })
 export class CommunicationChannelOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'person_id' })
-  personId!: number;
+  @Column({ name: 'person_id', type: 'uuid' })
+  personId!: string;
 
   @ManyToOne(() => PersonOrm, (p) => p.communicationChannels)
+  @JoinColumn({ name: 'person_id' })
   person!: PersonOrm;
 
   @Column({ type: 'varchar' })
@@ -19,10 +21,10 @@ export class CommunicationChannelOrm extends BaseAuditColumns {
   @Column({ name: 'contact_data', type: 'text' })
   contactData!: string; // JSON structure
 
-  @Column({ type: 'integer', nullable: true })
+  @Column({ nullable: true, type: 'int' })
   priority!: number | null;
 
-  @Column({ type: 'varchar', nullable: true })
+  @Column({ nullable: true, type: 'varchar' })
   kind!: string | null;
 }
 

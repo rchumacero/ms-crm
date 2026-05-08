@@ -1,8 +1,8 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
 export class WorkExperience extends BaseAuditableEntity {
-  id!: number;
-  personId!: number;
+  id!: string;
+  personId!: string;
   name!: string;
   positionCode!: string | null;
   description!: string | null;

@@ -1,13 +1,14 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 
 @Entity({ name: 'tcampaign' })
 export class CampaignOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'vendor_id', type: 'int' })
-  vendorId!: number;
+  @Column({ name: 'vendor_id', type: 'uuid' })
+  vendorId!: string;
 
   @Column({ name: 'code', type: 'varchar' })
   code!: string;
@@ -18,22 +19,22 @@ export class CampaignOrm extends BaseAuditColumns {
   @Column({ name: 'from_date', type: 'timestamp' })
   fromDate!: Date;
 
-  @Column({ name: 'to_date', type: 'timestamp', nullable: true })
+  @Column({ name: 'to_date', nullable: true, type: 'timestamp' })
   toDate?: Date | null;
 
-  @Column({ name: 'currency_code', type: 'varchar', nullable: true })
+  @Column({ name: 'currency_code', nullable: true, type: 'varchar' })
   currencyCode?: string | null;
 
-  @Column({ name: 'default_spread_percent', type: 'decimal', nullable: true })
+  @Column({ name: 'default_spread_percent', nullable: true, type: 'decimal' })
   defaultSpreadPercent?: number | null;
 
   @Column({ name: 'status', type: 'varchar' })
   status!: string;
 
-  @Column({ name: 'priority', type: 'int', nullable: true })
+   @Column({ name: 'priority', nullable: true, type: 'int' })
   priority?: number | null;
 
-  @Column({ name: 'person_id', type: 'int', nullable: true })
-  personId?: number | null;
+  @Column({ name: 'person_id', nullable: true, type: 'uuid' })
+  personId?: string | null;
 
 }

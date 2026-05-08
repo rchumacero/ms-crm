@@ -1,18 +1,19 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 
 @Entity({ name: 'tsale_detail' })
 export class SaleDetailOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'sale_id', type: 'int' })
-  saleId!: number;
+  @Column({ name: 'sale_id', type: 'uuid' })
+  saleId!: string;
 
-  @Column({ name: 'shopping_cart_detail_id', type: 'int' })
-  shoppingCartDetailId!: number;
+  @Column({ name: 'shopping_cart_detail_id', type: 'uuid' })
+  shoppingCartDetailId!: string;
 
-  @Column({ name: 'description', type: 'varchar', nullable: true })
+  @Column({ name: 'description', nullable: true, type: 'varchar' })
   description?: string | null;
 
   @Column({ name: 'quantity', type: 'int' })

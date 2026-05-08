@@ -1,13 +1,14 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 
 @Entity({ name: 'tproduct_custom_variable' })
 export class ProductCustomVariableOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'campaign_product_id', type: 'int' })
-  campaignProductId!: number;
+  @Column({ name: 'campaign_product_id', type: 'uuid' })
+  campaignProductId!: string;
 
   @Column({ name: 'name', type: 'varchar' })
   name!: string;
@@ -15,13 +16,13 @@ export class ProductCustomVariableOrm extends BaseAuditColumns {
   @Column({ name: 'value', type: 'varchar' })
   value!: string;
 
-  @Column({ name: 'order', type: 'int', nullable: true })
+   @Column({ name: 'order', nullable: true, type: 'int' })
   order?: number | null;
 
   @Column({ name: 'type', type: 'varchar' })
   type!: string;
 
-  @Column({ name: 'parameter_code', type: 'varchar', nullable: true })
+  @Column({ name: 'parameter_code', nullable: true, type: 'varchar' })
   parameterCode?: string | null;
 
 }

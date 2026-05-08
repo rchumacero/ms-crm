@@ -1,9 +1,9 @@
-import { IsInt, IsOptional, IsString, IsNumber } from 'class-validator';
+import { IsInt, IsOptional, IsString, IsNumber, IsUUID } from 'class-validator';
 import { AuditDto } from '../base.dto';
 
 export class CreateCommunicationChannelDto extends AuditDto {
-  @IsInt()
-  personId!: number;
+  @IsUUID()
+  personId!: string;
 
   @IsString()
   type!: string;

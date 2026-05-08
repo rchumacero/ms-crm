@@ -1,8 +1,8 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
 export class PersonField extends BaseAuditableEntity {
-  id!: number;
-  personId!: number;
+  id!: string;
+  personId!: string;
   fieldCode!: string;
   group!: string;
   order!: number;

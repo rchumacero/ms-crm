@@ -1,8 +1,8 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
 export class CommercialProductPrice extends BaseAuditableEntity {
-  id!: number;
-  commercialProductId!: number;
+  id!: string;
+  commercialProductId!: string;
   minQuantity?: number | null;
   maxQuantity?: number | null;
   spread?: number | null;

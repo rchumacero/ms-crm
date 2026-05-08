@@ -1,9 +1,9 @@
-import { IsString, IsNumber, IsBoolean, IsDate, IsOptional } from 'class-validator';
+import { IsString, IsNumber, IsBoolean, IsDate, IsOptional, IsUUID } from 'class-validator';
 import { AuditDto } from '../base.dto';
 
 export class CreateCommercialProductDto extends AuditDto {
-  @IsNumber()
-  campaignId!: number;
+  @IsUUID()
+  campaignId!: string;
   @IsString()
   code!: string;
   @IsString()

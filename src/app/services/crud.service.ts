@@ -3,24 +3,24 @@ import { CrudRepository } from '../../domain/repositories/personal_data';
 export class CrudService<T> {
   constructor(private readonly repository: CrudRepository<T>) {}
 
-  findAll() {
-    return this.repository.findAll();
+  findAll(options?: { page?: number; size?: number; filter?: string }) {
+    return this.repository.findAll(options);
   }
 
-  findById(id: number) {
+  findById(id: string) {
     return this.repository.findById(id);
   }
 
-  create(payload: T) {
-    return this.repository.create(payload);
+  create(payload: T, userId?: string) {
+    return this.repository.create(payload, userId);
   }
 
-  update(id: number, payload: Partial<T>) {
-    return this.repository.update(id, payload);
+  update(id: string, payload: Partial<T>, userId?: string) {
+    return this.repository.update(id, payload, userId);
   }
 
-  delete(id: number) {
-    return this.repository.delete(id);
+  delete(id: string, userId?: string) {
+    return this.repository.delete(id, userId);
   }
 }
 

@@ -1,10 +1,10 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
 export class Schedule extends BaseAuditableEntity {
-  id!: number;
-  commercialProductId!: number;
-  organizationId!: number;
-  collaboratorId?: number | null;
+  id!: string;
+  commercialProductId!: string;
+  organizationId!: string;
+  collaboratorId?: string | null;
   dayCode!: string;
   fromTime!: string;
   toTime!: string;

@@ -1,9 +1,9 @@
-import { IsInt, IsOptional, IsString } from 'class-validator';
+import { IsInt, IsOptional, IsString, IsUUID } from 'class-validator';
 import { AuditDto } from '../base.dto';
 
 export class CreateOrganizationDto extends AuditDto {
-  @IsInt()
-  personId!: number; // links to person of type 'company'
+  @IsUUID()
+  personId!: string; // links to person of type 'company'
 
   @IsString()
   code!: string;
@@ -16,8 +16,8 @@ export class CreateOrganizationDto extends AuditDto {
   address?: string | null; // JSON: avenue, street, number, position coordinates
 
   @IsOptional()
-  @IsInt()
-  organizationId?: number | null; // self-referencing for hierarchical structures
+  @IsUUID()
+  organizationId?: string | null; // self-referencing for hierarchical structures
 
   @IsOptional()
   @IsInt()

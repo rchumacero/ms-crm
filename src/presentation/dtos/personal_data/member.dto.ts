@@ -1,12 +1,12 @@
-import { IsInt, IsOptional, IsString } from 'class-validator';
+import { IsInt, IsOptional, IsString, IsUUID } from 'class-validator';
 import { AuditDto } from '../base.dto';
 
 export class CreateMemberDto extends AuditDto {
   @IsInt()
   organizationProductServiceId!: number;
 
-  @IsInt()
-  personId!: number; // the member
+  @IsUUID()
+  personId!: string; // the member
 
   @IsOptional()
   @IsString()

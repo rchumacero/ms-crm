@@ -1,22 +1,24 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 import { PersonOrm } from './person.orm-entity';
 
 @Entity({ name: 'tperson_digital_content' })
 export class PersonDigitalContentOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'person_id' })
-  personId!: number;
+  @Column({ name: 'person_id', type: 'uuid' })
+  personId!: string;
 
   @ManyToOne(() => PersonOrm, (p) => p.digitalContents)
+  @JoinColumn({ name: 'person_id' })
   person!: PersonOrm;
 
   @Column({ name: 'digital_content_code', type: 'varchar' })
   digitalContentCode!: string;
 
-  @Column({ type: 'integer', nullable: true })
+  @Column({ nullable: true, type: 'int' })
   priority!: number | null;
 
   @Column({ type: 'varchar' })

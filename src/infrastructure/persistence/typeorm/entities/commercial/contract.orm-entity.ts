@@ -1,21 +1,22 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 
 @Entity({ name: 'tcontract' })
 export class ContractOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'campaign_id', type: 'int' })
-  campaignId!: number;
+  @Column({ name: 'campaign_id', type: 'uuid' })
+  campaignId!: string;
 
-  @Column({ name: 'customer_id', type: 'int' })
-  customerId!: number;
+  @Column({ name: 'customer_id', type: 'uuid' })
+  customerId!: string;
 
-  @Column({ name: 'digital_content_code', type: 'varchar', nullable: true })
+  @Column({ name: 'digital_content_code', nullable: true, type: 'varchar' })
   digitalContentCode?: string | null;
 
-  @Column({ name: 'order', type: 'int', nullable: true })
+   @Column({ name: 'order', nullable: true, type: 'int' })
   order?: number | null;
 
 }

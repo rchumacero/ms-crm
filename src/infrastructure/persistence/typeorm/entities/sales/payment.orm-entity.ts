@@ -1,18 +1,19 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
 
 @Entity({ name: 'tpayment' })
 export class PaymentOrm extends BaseAuditColumns {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryColumn({ type: 'uuid' })
+  @Generated('uuid')
+  id!: string;
 
-  @Column({ name: 'sale_id', type: 'int' })
-  saleId!: number;
+  @Column({ name: 'sale_id', type: 'uuid' })
+  saleId!: string;
 
   @Column({ name: 'payment_date', type: 'timestamp' })
   paymentDate!: Date;
 
-  @Column({ name: 'order', type: 'int' })
+   @Column({ name: 'order', type: 'int' })
   order!: number;
 
   @Column({ name: 'price_amount', type: 'decimal' })

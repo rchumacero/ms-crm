@@ -1,9 +1,9 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
 export class Collaborator extends BaseAuditableEntity {
-  id!: number;
-  commercialProductId!: number;
-  employeeId!: number;
+  id!: string;
+  commercialProductId!: string;
+  employeeId!: string;
   type?: string | null;
   status!: string;
   feeAmount?: number | null;
