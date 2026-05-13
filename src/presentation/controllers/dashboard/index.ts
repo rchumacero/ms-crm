@@ -6,19 +6,19 @@ export class DashboardController {
   constructor(@Inject('DASHBOARD_SERVICE') private readonly dashboardService: DashboardService) {}
 
   @Get('summary-by-type')
-  async getSummaryByType(@Headers('X-Vendor-Id') vendorId?: string) {
+  async getSummaryByType(@Headers('x-vendor-id') vendorId?: string) {
     this.validateVendorId(vendorId);
     return this.dashboardService.getSummaryByType(vendorId!);
   }
 
   @Get('age-distribution-natural')
-  async getAgeDistributionNatural(@Headers('X-Vendor-Id') vendorId?: string) {
+  async getAgeDistributionNatural(@Headers('x-vendor-id') vendorId?: string) {
     this.validateVendorId(vendorId);
     return this.dashboardService.getAgeDistributionNatural(vendorId!);
   }
 
   @Get('seniority-distribution-legal')
-  async getSeniorityDistributionLegal(@Headers('X-Vendor-Id') vendorId?: string) {
+  async getSeniorityDistributionLegal(@Headers('x-vendor-id') vendorId?: string) {
     this.validateVendorId(vendorId);
     return this.dashboardService.getSeniorityDistributionLegal(vendorId!);
   }

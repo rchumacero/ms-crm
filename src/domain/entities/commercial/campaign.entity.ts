@@ -12,4 +12,5 @@ export class Campaign extends BaseAuditableEntity {
   status!: string;
   priority?: number | null;
   personId?: string | null;
+  personName?: string | null;
 }

@@ -1,4 +1,4 @@
-import { DataSource } from 'typeorm';
+import { DataSource, Not, IsNull } from 'typeorm';
 import { GenericRepository } from '../generic.repository';
 import {
   CampaignRepository,
@@ -17,6 +17,12 @@ import {
   ShoppingCartRepository,
   ShoppingCartDetailRepository,
   ScheduleCollaboratorRepository,
+  AttentionRepository,
+  TaskRepository,
+  ExpenseRepository,
+  FormDataRepository,
+  ForwardRepository,
+  TaskDigitalContentRepository,
 } from '../../../../../domain/repositories/commercial';
 import { CampaignOrm } from '../../entities/commercial/campaign.orm-entity';
 import { Campaign } from '../../../../../domain/entities/commercial/campaign.entity';
@@ -50,17 +56,52 @@ import { ShoppingCartDetailOrm } from '../../entities/commercial/shopping-cart-d
 import { ShoppingCartDetail } from '../../../../../domain/entities/commercial/shopping-cart-detail.entity';
 import { ScheduleCollaboratorOrm } from '../../entities/commercial/schedule-collaborator.orm-entity';
 import { ScheduleCollaborator } from '../../../../../domain/entities/commercial/schedule-collaborator.entity';
+import { AttentionOrm } from '../../entities/commercial/attention.orm-entity';
+import { TaskOrm } from '../../entities/commercial/task.orm-entity';
+import { ExpenseOrm } from '../../entities/commercial/expense.orm-entity';
+import { FormDataOrm } from '../../entities/commercial/form-data.orm-entity';
+import { ForwardOrm } from '../../entities/commercial/forward.orm-entity';
+import { TaskDigitalContentOrm } from '../../entities/commercial/task-digital-content.orm-entity';
 
 class CampaignRepositoryImpl extends GenericRepository<CampaignOrm> implements CampaignRepository {
   override async findAll(): Promise<Campaign[]> {
     const r = await super.findAll();
     return r as unknown as Campaign[];
   }
+
+  async findByVendorId(vendorId: string): Promise<Campaign[]> {
+    const r = await this.repo.find({ where: { vendorId } as any });
+    return r as unknown as Campaign[];
+  }
+
+  async findGeneral(vendorId: string): Promise<Campaign[]> {
+    const r = await this.repo.find({ where: { vendorId, personId: IsNull() } as any });
+    return r as unknown as Campaign[];
+  }
+
+  async findCustom(vendorId: string): Promise<Campaign[]> {
+    const r = await this.repo.find({ 
+      where: { vendorId, personId: Not(IsNull()) } as any,
+      relations: ['person']
+    });
+    
+    return r.map(campaign => ({
+      ...campaign,
+      personName: campaign.person 
+        ? `${campaign.person.name1 || ''} ${campaign.person.surname1 || ''}`.trim() 
+        : null
+    })) as unknown as Campaign[];
+  }
 }
 
 class CommercialProductRepositoryImpl extends GenericRepository<CommercialProductOrm> implements CommercialProductRepository {
   override async findAll(): Promise<CommercialProduct[]> {
     const r = await super.findAll();
+    return r as unknown as CommercialProduct[];
+  }
+
+  async findByCampaignId(campaignId: string): Promise<CommercialProduct[]> {
+    const r = await this.repo.find({ where: { campaignId } as any });
     return r as unknown as CommercialProduct[];
   }
 }
@@ -133,6 +174,11 @@ class ScheduleRepositoryImpl extends GenericRepository<ScheduleOrm> implements S
     const r = await super.findAll();
     return r as unknown as Schedule[];
   }
+
+  async findByCommercialProductId(commercialProductId: string): Promise<Schedule[]> {
+    const r = await this.repo.find({ where: { commercialProductId } as any });
+    return r as unknown as Schedule[];
+  }
 }
 
 class PictureRepositoryImpl extends GenericRepository<PictureOrm> implements PictureRepository {
@@ -163,6 +209,46 @@ class ScheduleCollaboratorRepositoryImpl extends GenericRepository<ScheduleColla
   }
 }
 
+class AttentionRepositoryImpl extends GenericRepository<AttentionOrm> implements AttentionRepository {
+  async findByScheduleId(scheduleId: string): Promise<AttentionOrm[]> {
+    return this.repo.find({ where: { scheduleId } as any });
+  }
+}
+
+class TaskRepositoryImpl extends GenericRepository<TaskOrm> implements TaskRepository {
+  async findByAttentionId(attentionId: string): Promise<TaskOrm[]> {
+    return this.repo.find({ where: { attentionId } as any });
+  }
+
+  async findByParentTaskId(parentTaskId: string): Promise<TaskOrm[]> {
+    return this.repo.find({ where: { taskId: parentTaskId } as any });
+  }
+}
+
+class ExpenseRepositoryImpl extends GenericRepository<ExpenseOrm> implements ExpenseRepository {
+  async findByCaseId(caseId: string): Promise<ExpenseOrm[]> {
+    return this.repo.find({ where: { caseId } as any });
+  }
+}
+
+class FormDataRepositoryImpl extends GenericRepository<FormDataOrm> implements FormDataRepository {
+  async findByTaskId(taskId: string): Promise<FormDataOrm[]> {
+    return this.repo.find({ where: { taskId } as any });
+  }
+}
+
+class ForwardRepositoryImpl extends GenericRepository<ForwardOrm> implements ForwardRepository {
+  async findByTaskId(taskId: string): Promise<ForwardOrm[]> {
+    return this.repo.find({ where: { taskId } as any });
+  }
+}
+
+class TaskDigitalContentRepositoryImpl extends GenericRepository<TaskDigitalContentOrm> implements TaskDigitalContentRepository {
+  async findByTaskId(taskId: string): Promise<TaskDigitalContentOrm[]> {
+    return this.repo.find({ where: { taskId } as any });
+  }
+}
+
 export const buildCommercialRepositories = (ds: DataSource) => ({
   campaignRepository: new CampaignRepositoryImpl(ds.getRepository(CampaignOrm)) as unknown as CampaignRepository,
   commercialProductRepository: new CommercialProductRepositoryImpl(ds.getRepository(CommercialProductOrm)) as unknown as CommercialProductRepository,
@@ -180,4 +266,10 @@ export const buildCommercialRepositories = (ds: DataSource) => ({
   shoppingCartRepository: new ShoppingCartRepositoryImpl(ds.getRepository(ShoppingCartOrm)) as unknown as ShoppingCartRepository,
   shoppingCartDetailRepository: new ShoppingCartDetailRepositoryImpl(ds.getRepository(ShoppingCartDetailOrm)) as unknown as ShoppingCartDetailRepository,
   scheduleCollaboratorRepository: new ScheduleCollaboratorRepositoryImpl(ds.getRepository(ScheduleCollaboratorOrm)) as unknown as ScheduleCollaboratorRepository,
+  attentionRepository: new AttentionRepositoryImpl(ds.getRepository(AttentionOrm)) as unknown as AttentionRepository,
+  taskRepository: new TaskRepositoryImpl(ds.getRepository(TaskOrm)) as unknown as TaskRepository,
+  expenseRepository: new ExpenseRepositoryImpl(ds.getRepository(ExpenseOrm)) as unknown as ExpenseRepository,
+  formDataRepository: new FormDataRepositoryImpl(ds.getRepository(FormDataOrm)) as unknown as FormDataRepository,
+  forwardRepository: new ForwardRepositoryImpl(ds.getRepository(ForwardOrm)) as unknown as ForwardRepository,
+  taskDigitalContentRepository: new TaskDigitalContentRepositoryImpl(ds.getRepository(TaskDigitalContentOrm)) as unknown as TaskDigitalContentRepository,
 });

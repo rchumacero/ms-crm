@@ -1,5 +1,6 @@
-import { Column, Entity, Generated, PrimaryColumn } from 'typeorm';
+import { Column, Entity, Generated, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
 import { BaseAuditColumns } from '../base-audit.columns';
+import { PersonOrm } from '../personal_data/person.orm-entity';
 
 @Entity({ name: 'tcampaign' })
 export class CampaignOrm extends BaseAuditColumns {
@@ -37,4 +38,7 @@ export class CampaignOrm extends BaseAuditColumns {
   @Column({ name: 'person_id', nullable: true, type: 'uuid' })
   personId?: string | null;
 
+  @ManyToOne(() => PersonOrm)
+  @JoinColumn({ name: 'person_id' })
+  person?: PersonOrm;
 }

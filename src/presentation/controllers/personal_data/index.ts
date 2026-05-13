@@ -46,7 +46,7 @@ export class PersonController extends CrudController<any> {
     @Body() dto: any, 
     @Query('invitationId') queryInvitationId?: string,
     @Headers('x-user-id') userId?: string, 
-    @Headers('X-Vendor-Id') vendorId?: string,
+    @Headers('x-vendor-id') vendorId?: string,
     @Headers('x-invitation-id') invitationId?: string,
   ) {
     const finalInvitationId = invitationId || queryInvitationId || dto.invitationId || dto.invitation_id;
@@ -221,6 +221,14 @@ export class OrganizationController extends CrudController<any> {
     @Inject('ORGANIZATION_SERVICE') service: OrganizationService,
   ) {
     super(service);
+  }
+
+  @Post()
+  async create(@Body() dto: any, @Headers('x-user-id') userId?: string) {
+    if (dto.organizationId === "") {
+      dto.organizationId = null;
+    }
+    return super.create(dto, userId);
   }
 
   @Get(':id/children')

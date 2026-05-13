@@ -30,7 +30,13 @@ import {
   PictureController,
   ShoppingCartController,
   ShoppingCartDetailController,
-  ScheduleCollaboratorController
+  ScheduleCollaboratorController,
+  AttentionController,
+  TaskController,
+  ExpenseController,
+  FormDataController,
+  ForwardController,
+  TaskDigitalContentController
 } from './presentation/controllers/commercial';
 import {
   CampaignService,
@@ -48,7 +54,13 @@ import {
   PictureService,
   ShoppingCartService,
   ShoppingCartDetailService,
-  ScheduleCollaboratorService
+  ScheduleCollaboratorService,
+  AttentionService,
+  TaskService,
+  ExpenseService,
+  FormDataService,
+  ForwardService,
+  TaskDigitalContentService
 } from './app/services/commercial';
 import { buildCommercialRepositories } from './infrastructure/persistence/typeorm/repositories/commercial';
 import { Module, Provider } from '@nestjs/common';
@@ -366,6 +378,42 @@ const invitationServiceProvider: Provider = {
   inject: ['REPOSITORIES'],
 };
 
+const attentionServiceProvider: Provider = {
+  provide: 'ATTENTION_SERVICE',
+  useFactory: (repos: any) => new AttentionService(repos.attentionRepository),
+  inject: ['REPOSITORIES'],
+};
+
+const taskServiceProvider: Provider = {
+  provide: 'TASK_SERVICE',
+  useFactory: (repos: any) => new TaskService(repos.taskRepository),
+  inject: ['REPOSITORIES'],
+};
+
+const expenseServiceProvider: Provider = {
+  provide: 'EXPENSE_SERVICE',
+  useFactory: (repos: any) => new ExpenseService(repos.expenseRepository),
+  inject: ['REPOSITORIES'],
+};
+
+const formDataServiceProvider: Provider = {
+  provide: 'FORM_DATA_SERVICE',
+  useFactory: (repos: any) => new FormDataService(repos.formDataRepository),
+  inject: ['REPOSITORIES'],
+};
+
+const forwardServiceProvider: Provider = {
+  provide: 'FORWARD_SERVICE',
+  useFactory: (repos: any) => new ForwardService(repos.forwardRepository),
+  inject: ['REPOSITORIES'],
+};
+
+const taskDigitalContentServiceProvider: Provider = {
+  provide: 'TASK_DIGITAL_CONTENT_SERVICE',
+  useFactory: (repos: any) => new TaskDigitalContentService(repos.taskDigitalContentRepository),
+  inject: ['REPOSITORIES'],
+};
+
 @Module({
   controllers: [
     PersonController,
@@ -405,6 +453,12 @@ const invitationServiceProvider: Provider = {
     DashboardController,
     VendorProfileController,
     InvitationController,
+    AttentionController,
+    TaskController,
+    ExpenseController,
+    FormDataController,
+    ForwardController,
+    TaskDigitalContentController,
   ],
   providers: [
     dataSourceProvider,
@@ -423,7 +477,7 @@ const invitationServiceProvider: Provider = {
     personSkillServiceProvider,
     memberServiceProvider,
     catalogServiceProvider,
-      campaignServiceProvider,
+    campaignServiceProvider,
     commercialProductServiceProvider,
     contractServiceProvider,
     customerTicketServiceProvider,
@@ -444,6 +498,12 @@ const invitationServiceProvider: Provider = {
     saleAttentionChargeServiceProvider,
     paymentServiceProvider,
     dashboardServiceProvider,
+    attentionServiceProvider,
+    taskServiceProvider,
+    expenseServiceProvider,
+    formDataServiceProvider,
+    forwardServiceProvider,
+    taskDigitalContentServiceProvider,
     profileServiceProvider,
     invitationServiceProvider,
   ],

@@ -1,7 +1,7 @@
 import { CrudRepository } from '../../domain/repositories/personal_data';
 
 export class CrudService<T> {
-  constructor(private readonly repository: CrudRepository<T>) {}
+  constructor(protected readonly repository: CrudRepository<T>) {}
 
   findAll(options?: { page?: number; size?: number; filter?: string }) {
     return this.repository.findAll(options);
@@ -23,11 +23,3 @@ export class CrudService<T> {
     return this.repository.delete(id, userId);
   }
 }
-
-
-
-
-
-
-
-

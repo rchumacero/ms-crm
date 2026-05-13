@@ -1,4 +1,4 @@
-import { CrudRepository } from '../personal_data/index'; // Will fix if needed
+import { CrudRepository } from '../personal_data/index';
 import { Campaign } from '../../../domain/entities/commercial/campaign.entity';
 import { CommercialProduct } from '../../../domain/entities/commercial/commercial-product.entity';
 import { Contract } from '../../../domain/entities/commercial/contract.entity';
@@ -15,9 +15,21 @@ import { Picture } from '../../../domain/entities/commercial/picture.entity';
 import { ShoppingCart } from '../../../domain/entities/commercial/shopping-cart.entity';
 import { ShoppingCartDetail } from '../../../domain/entities/commercial/shopping-cart-detail.entity';
 import { ScheduleCollaborator } from '../../../domain/entities/commercial/schedule-collaborator.entity';
+import { Attention } from '../../../domain/entities/commercial/attention.entity';
+import { Task } from '../../../domain/entities/commercial/task.entity';
+import { Expense } from '../../../domain/entities/commercial/expense.entity';
+import { FormData } from '../../../domain/entities/commercial/form-data.entity';
+import { Forward } from '../../../domain/entities/commercial/forward.entity';
+import { TaskDigitalContent } from '../../../domain/entities/commercial/task-digital-content.entity';
 
-export interface CampaignRepository extends CrudRepository<Campaign> {}
-export interface CommercialProductRepository extends CrudRepository<CommercialProduct> {}
+export interface CampaignRepository extends CrudRepository<Campaign> {
+  findByVendorId(vendorId: string): Promise<Campaign[]>;
+  findGeneral(vendorId: string): Promise<Campaign[]>;
+  findCustom(vendorId: string): Promise<Campaign[]>;
+}
+export interface CommercialProductRepository extends CrudRepository<CommercialProduct> {
+  findByCampaignId(campaignId: string): Promise<CommercialProduct[]>;
+}
 export interface ContractRepository extends CrudRepository<Contract> {}
 export interface CustomerTicketRepository extends CrudRepository<CustomerTicket> {}
 export interface PosTicketRepository extends CrudRepository<PosTicket> {}
@@ -27,8 +39,35 @@ export interface CampaignProductRepository extends CrudRepository<CampaignProduc
 export interface ProductCustomVariableRepository extends CrudRepository<ProductCustomVariable> {}
 export interface CommercialProductPriceRepository extends CrudRepository<CommercialProductPrice> {}
 export interface AttentionChargeRepository extends CrudRepository<AttentionCharge> {}
-export interface ScheduleRepository extends CrudRepository<Schedule> {}
+export interface ScheduleRepository extends CrudRepository<Schedule> {
+  findByCommercialProductId(commercialProductId: string): Promise<Schedule[]>;
+}
 export interface PictureRepository extends CrudRepository<Picture> {}
 export interface ShoppingCartRepository extends CrudRepository<ShoppingCart> {}
 export interface ShoppingCartDetailRepository extends CrudRepository<ShoppingCartDetail> {}
 export interface ScheduleCollaboratorRepository extends CrudRepository<ScheduleCollaborator> {}
+
+export interface AttentionRepository extends CrudRepository<Attention> {
+  findByScheduleId(scheduleId: string): Promise<Attention[]>;
+}
+
+export interface TaskRepository extends CrudRepository<Task> {
+  findByAttentionId(attentionId: string): Promise<Task[]>;
+  findByParentTaskId(parentTaskId: string): Promise<Task[]>;
+}
+
+export interface ExpenseRepository extends CrudRepository<Expense> {
+  findByCaseId(caseId: string): Promise<Expense[]>;
+}
+
+export interface FormDataRepository extends CrudRepository<FormData> {
+  findByTaskId(taskId: string): Promise<FormData[]>;
+}
+
+export interface ForwardRepository extends CrudRepository<Forward> {
+  findByTaskId(taskId: string): Promise<Forward[]>;
+}
+
+export interface TaskDigitalContentRepository extends CrudRepository<TaskDigitalContent> {
+  findByTaskId(taskId: string): Promise<TaskDigitalContent[]>;
+}
