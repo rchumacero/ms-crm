@@ -1,4 +1,3 @@
-import { randomUUID } from 'crypto';
 import { CrudService } from '../crud.service';
 import {
   CommunicationChannelRepository,
@@ -32,6 +31,33 @@ import { PersonSkill } from '../../../domain/entities/personal_data/person-skill
 import { Person } from '../../../domain/entities/personal_data/person.entity';
 import { VendorProfile } from '../../../domain/entities/personal_data/vendor-profile.entity';
 import { Invitation } from '../../../domain/entities/personal_data/invitation.entity';
+
+function normalizeProfiles(profiles: unknown): string[] {
+  if (Array.isArray(profiles)) {
+    return profiles.map(String).map((p) => p.trim()).filter(Boolean);
+  }
+  if (typeof profiles === 'string' && profiles.trim() !== '') {
+    return profiles.split(',').map((p) => p.trim()).filter(Boolean);
+  }
+  return [];
+}
+
+function toDateOnly(value: unknown): string | null {
+  if (value == null || value === '') return null;
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString().slice(0, 10);
+  }
+  const raw = String(value);
+  const match = raw.match(/^(\d{4}-\d{2}-\d{2})/);
+  return match ? match[1] : null;
+}
+
+function normalizeInvitationProfiles(payload: Invitation): Invitation {
+  return {
+    ...payload,
+    profiles: normalizeProfiles(payload.profiles),
+  };
+}
 
 const mapPersonResponse = (person: any) => {
   if (!person) return null;
@@ -145,22 +171,43 @@ class PersonService extends CrudService<Person> {
 
     const person = await this.create(payload, userId, invPersonId);
 
+    // Prefer the authenticated user's code (preferred_username), not invitation email.
+    const userCode = (payload as any).code || (payload as any).userCode || invitation.to;
+    const profiles = normalizeProfiles(invitation.profiles);
+    const validFrom = toDateOnly(invitation.fromDate);
+    const validTo = toDateOnly(invitation.toDate);
+
+    if (!userCode) {
+      console.error('Skipping access profile creation: missing userCode');
+      return person;
+    }
+
+    if (profiles.length === 0) {
+      console.warn('Skipping access profile creation: invitation has no profiles');
+      return person;
+    }
+
+    if (!validFrom) {
+      console.error('Skipping access profile creation: missing validFrom');
+      return person;
+    }
+
     // Call external service to create user profiles via Gateway
     const gatewayUrl = process.env.GATEWAY_URL || 'http://localhost:8787';
     const profileUrl = `${gatewayUrl}/access/api/v1/user-profiles/create-by-array`;
 
     try {
-      console.log('Calling access service via Gateway:', profileUrl);
+      console.log('Calling access service via Gateway:', profileUrl, { userCode, profiles });
       const response = await fetch(profileUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          userCode: invitation.to,
-          profiles: invitation.profiles,
-          validFrom: invitation.fromDate instanceof Date ? invitation.fromDate.toISOString().split('T')[0] : invitation.fromDate,
-          validTo: invitation.toDate instanceof Date ? invitation.toDate.toISOString().split('T')[0] : invitation.toDate,
+          userCode,
+          profiles,
+          validFrom,
+          validTo,
         }),
       });
 
@@ -342,13 +389,21 @@ class InvitationService extends CrudService<Invitation> {
   }
 
   async create(payload: Invitation, userId?: string): Promise<Invitation> {
-    const created = await super.create(payload, userId);
-    // Use the record's own ID as the UUID for the URL
+    const created = await super.create(normalizeInvitationProfiles(payload), userId);
+    // Use the record's own ID as invitationId query param
     const uuid = created.id;
-    const currentUrl = created.url || '';
-    const updatedUrl = `${currentUrl}${currentUrl.includes('?') ? '&' : '?'}${uuid}`;
+    const currentUrl = (created.url || '').replace(/[?&](invitationId=[^&]*|[0-9a-f-]{36})/gi, '');
+    const hasQuery = currentUrl.includes('?');
+    const updatedUrl = `${currentUrl}${hasQuery ? '&' : '?'}invitationId=${uuid}`;
 
     return this.update(created.id, { url: updatedUrl } as Partial<Invitation>, userId);
+  }
+
+  async update(id: string, payload: Partial<Invitation>, userId?: string): Promise<Invitation> {
+    const normalized = payload.profiles !== undefined
+      ? { ...payload, profiles: normalizeProfiles(payload.profiles) }
+      : payload;
+    return super.update(id, normalized, userId);
   }
 }
 
