@@ -1,8 +1,9 @@
 import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
 
-export class SaleAttentionCharge extends BaseAuditableEntity {
+export class ExtraCharge extends BaseAuditableEntity {
   id!: string;
   saleId!: string;
-  attentionChargeId!: string;
+  description!: string;
   chargeAmount!: number;
+  expenseIncomeCode!: string;
 }

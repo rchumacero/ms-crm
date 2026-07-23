@@ -13,4 +13,3 @@ export * from './schedule.dto';
 export * from './picture.dto';
 export * from './shopping-cart.dto';
 export * from './shopping-cart-detail.dto';
-export * from './schedule-collaborator.dto';

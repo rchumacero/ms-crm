@@ -18,6 +18,18 @@ export class CreateCampaignProductDto extends AuditDto {
   @IsOptional()
   @IsString()
   configurationCode?: string | null;
+
+  @IsOptional()
+  @IsString()
+  planScheduleCode?: string | null;
+
+  @IsOptional()
+  @IsString()
+  warehouseCode?: string | null;
+
+  @IsOptional()
+  @IsString()
+  itemCode?: string | null;
 }
 
-export class UpdateCampaignProductDto extends CreateCampaignProductDto {}
+export class UpdateCampaignProductDto extends CreateCampaignProductDto { }

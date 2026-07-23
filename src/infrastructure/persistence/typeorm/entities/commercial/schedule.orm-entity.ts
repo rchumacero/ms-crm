@@ -7,31 +7,25 @@ export class ScheduleOrm extends BaseAuditColumns {
   @Generated('uuid')
   id!: string;
 
-  @Column({ name: 'commercial_product_id', type: 'uuid' })
-  commercialProductId!: string;
-
-  @Column({ name: 'organization_id', type: 'uuid' })
+  @Column({ name: 'organization_id', type: 'uuid', nullable: true })
   organizationId!: string;
 
   @Column({ name: 'collaborator_id', nullable: true, type: 'uuid' })
   collaboratorId?: string | null;
 
-  @Column({ name: 'day_code', type: 'varchar' })
-  dayCode!: string;
+  @Column({ name: 'commercial_product_id', nullable: true, type: 'uuid' })
+  commercialProductId?: string | null;
 
-  @Column({ name: 'from_time', type: 'varchar' })
-  fromTime!: string;
+  @Column({ name: 'from_date', type: 'timestamp' })
+  fromDate!: Date;
 
-  @Column({ name: 'to_time', type: 'varchar' })
-  toTime!: string;
+  @Column({ name: 'to_date', type: 'timestamp' })
+  toDate!: Date;
 
-  @Column({ name: 'status', type: 'varchar' })
+  @Column({ name: 'status', type: 'varchar', nullable: true })
   status!: string;
 
   @Column({ name: 'quantity', nullable: true, type: 'int' })
   quantity?: number | null;
-
-  @Column({ name: 'unit_measure_code', nullable: true, type: 'varchar' })
-  unitMeasureCode?: string | null;
 
 }

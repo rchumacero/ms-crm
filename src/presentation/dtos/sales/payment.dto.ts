@@ -1,17 +1,24 @@
-import { IsString, IsNumber, IsBoolean, IsDate, IsOptional } from 'class-validator';
+import { IsString, IsNumber, IsDate, IsUUID } from 'class-validator';
+import { Type } from 'class-transformer';
 import { AuditDto } from '../base.dto';
 
 export class CreatePaymentDto extends AuditDto {
-  @IsNumber()
-  saleId!: number;
+  @IsUUID()
+  saleId!: string;
+
   @IsDate()
+  @Type(() => Date)
   paymentDate!: Date;
+
   @IsNumber()
   order!: number;
+
   @IsNumber()
   priceAmount!: number;
+
   @IsNumber()
   interestAmount!: number;
+
   @IsString()
   status!: string;
 }

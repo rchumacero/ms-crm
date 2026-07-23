@@ -18,10 +18,33 @@ export class CreateCommercialProductDto extends AuditDto {
   totalCost?: number | null;
   @IsOptional()
   @IsString()
-  attentionGroupCode?: string | null;
+  channelCode?: string | null;
+
   @IsOptional()
   @IsString()
-  channelCode?: string | null;
+  scheduleTypeCode?: string | null;
+
+  @IsOptional()
+  @IsString()
+  timeBasedCode?: string | null;
+
+  @IsOptional()
+  @IsString()
+  planScheduleCode?: string | null;
+
+  @IsOptional()
+  @IsString()
+  requireConfirmationCode?: string | null;
+
+  @IsOptional()
+  @IsString()
+  warehouseCode?: string | null;
+
+  @IsOptional()
+  campaignProducts?: any[];
+
+  @IsOptional()
+  campaignProduct?: any;
 }
 
 export class UpdateCommercialProductDto extends CreateCommercialProductDto {}

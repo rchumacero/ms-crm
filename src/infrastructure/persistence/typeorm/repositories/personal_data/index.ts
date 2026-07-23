@@ -7,7 +7,6 @@ import {
   ExtraDataRepository,
   PersonFieldRepository,
   PersonSkillRepository,
-  MemberRepository,
   OrganizationRepository,
   PaymentMethodRepository,
   PersonDigitalContentRepository,
@@ -29,7 +28,6 @@ import { OrganizationOrm } from '../../entities/personal_data/organization.orm-e
 import { ExtraDataOrm } from '../../entities/personal_data/extra-data.orm-entity';
 import { PersonFieldOrm } from '../../entities/personal_data/person-field.orm-entity';
 import { PersonSkillOrm } from '../../entities/personal_data/person-skill.orm-entity';
-import { MemberOrm } from '../../entities/personal_data/member.orm-entity';
 import { VendorProfileOrm } from '../../entities/personal_data/vendor-profile.orm-entity';
 import { InvitationOrm } from '../../entities/personal_data/invitation.orm-entity';
 
@@ -55,7 +53,7 @@ class ContactRepositoryImpl extends GenericRepository<ContactOrm> implements Con
   async findByPersonId(personId: string, type?: string): Promise<ContactOrm[]> {
     const where: any = { personId };
     if (type) where.type = type;
-    return this.repo.find({ 
+    return this.repo.find({
       where,
       relations: ['personComp']
     });
@@ -64,7 +62,7 @@ class ContactRepositoryImpl extends GenericRepository<ContactOrm> implements Con
   async findByPersonCompId(personCompId: string, type?: string): Promise<ContactOrm[]> {
     const where: any = { personCompId };
     if (type) where.type = type;
-    return this.repo.find({ 
+    return this.repo.find({
       where,
       relations: ['person']
     });
@@ -100,13 +98,6 @@ class OrganizationRepositoryImpl extends GenericRepository<OrganizationOrm> impl
       where: { organizationId } as any,
       relations: ['person', 'parent']
     });
-  }
-}
-
-
-class MemberRepositoryImpl extends GenericRepository<MemberOrm> implements MemberRepository {
-  async findByPersonId(personId: string): Promise<MemberOrm[]> {
-    return this.repo.find({ where: { personId } as any });
   }
 }
 
@@ -168,15 +159,15 @@ class PersonRepositoryImpl extends GenericRepository<PersonOrm> implements Perso
   async findPaginated(page?: number, size?: number, filter?: string): Promise<{ data: PersonOrm[], total: number }> {
     const finalPage = page && page > 0 ? page : 1;
     const finalSize = size && size > 0 ? size : 20;
-    
+
     const skip = (finalPage - 1) * finalSize;
     const take = finalSize;
 
     const query = this.repo.createQueryBuilder('p')
-       .leftJoinAndSelect('p.digitalContents', 'pdc', 'pdc.type = :type AND pdc.priority = :priority AND pdc.deleted_at IS NULL', { type: 'IMG', priority: 1 })
-       .orderBy('p.id', 'DESC')
-       .skip(skip)
-       .take(take);
+      .leftJoinAndSelect('p.digitalContents', 'pdc', 'pdc.type = :type AND pdc.priority = :priority AND pdc.deleted_at IS NULL', { type: 'IMG', priority: 1 })
+      .orderBy('p.id', 'DESC')
+      .skip(skip)
+      .take(take);
 
     if (filter) {
       query.where(new Brackets(qb => {
@@ -195,7 +186,7 @@ class PersonRepositoryImpl extends GenericRepository<PersonOrm> implements Perso
   async findByCreator(creator: string, page?: number, size?: number): Promise<{ data: PersonOrm[], total: number }> {
     const finalPage = page && page > 0 ? page : 1;
     const finalSize = size && size > 0 ? size : 20;
-    
+
     const skip = (finalPage - 1) * finalSize;
     const take = finalSize;
 
@@ -224,7 +215,6 @@ export const buildRepositories = (ds: DataSource) => ({
   extraDataRepository: new ExtraDataRepositoryImpl(ds.getRepository(ExtraDataOrm)) as unknown as ExtraDataRepository,
   personFieldRepository: new PersonFieldRepositoryImpl(ds.getRepository(PersonFieldOrm)) as unknown as PersonFieldRepository,
   personSkillRepository: new PersonSkillRepositoryImpl(ds.getRepository(PersonSkillOrm)) as unknown as PersonSkillRepository,
-  memberRepository: new MemberRepositoryImpl(ds.getRepository(MemberOrm)) as unknown as MemberRepository,
   vendorProfileRepository: new VendorProfileRepositoryImpl(ds.getRepository(VendorProfileOrm)) as unknown as VendorProfileRepository,
   invitationRepository: new InvitationRepositoryImpl(ds.getRepository(InvitationOrm)) as unknown as InvitationRepository,
 });

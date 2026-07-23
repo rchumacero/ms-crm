@@ -25,4 +25,12 @@ export class CampaignProductOrm extends BaseAuditColumns {
   @Column({ name: 'configuration_code', nullable: true, type: 'varchar' })
   configurationCode?: string | null;
 
+  @Column({ name: 'plan_schedule_code', nullable: true, type: 'varchar' })
+  planScheduleCode?: string | null;
+
+  @Column({ name: 'warehouse_code', nullable: true, type: 'varchar' })
+  warehouseCode?: string | null;
+
+  @Column({ name: 'item_code', nullable: true, type: 'varchar', length: 50 })
+  itemCode?: string | null;
 }

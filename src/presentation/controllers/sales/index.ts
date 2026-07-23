@@ -1,18 +1,25 @@
-import { Controller, Inject } from '@nestjs/common';
+import { Controller, Inject, Post, Body, Headers } from '@nestjs/common';
 import { CrudController } from '../crud.controller';
 import {
   SaleService,
   SaleDetailService,
-  SaleAttentionChargeService,
+  ExtraChargeService,
   PaymentService
 } from '../../../app/services/sales';
+import { CreateSaleDto } from '../../dtos/sales';
 
 @Controller('sales')
 export class SaleController extends CrudController<any> {
   constructor(@Inject('SALE_SERVICE') service: SaleService) {
     super(service);
   }
+
+  @Post()
+  override async create(@Body() dto: CreateSaleDto, @Headers('x-user-id') userId?: string) {
+    return this.service.create(dto, userId);
+  }
 }
+
 
 @Controller('sale-details')
 export class SaleDetailController extends CrudController<any> {
@@ -21,9 +28,9 @@ export class SaleDetailController extends CrudController<any> {
   }
 }
 
-@Controller('sale-attention-charges')
-export class SaleAttentionChargeController extends CrudController<any> {
-  constructor(@Inject('SALEATTENTIONCHARGE_SERVICE') service: SaleAttentionChargeService) {
+@Controller('extra-charges')
+export class ExtraChargeController extends CrudController<any> {
+  constructor(@Inject('EXTRACHARGE_SERVICE') service: ExtraChargeService) {
     super(service);
   }
 }
@@ -34,4 +41,3 @@ export class PaymentController extends CrudController<any> {
     super(service);
   }
 }
-

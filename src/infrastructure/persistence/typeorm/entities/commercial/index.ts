@@ -11,6 +11,5 @@ export * from './pos-ticket.orm-entity';
 export * from './product-custom-variable.orm-entity';
 export * from './promo.orm-entity';
 export * from './schedule.orm-entity';
-export * from './schedule-collaborator.orm-entity';
 export * from './shopping-cart-detail.orm-entity';
 export * from './shopping-cart.orm-entity';

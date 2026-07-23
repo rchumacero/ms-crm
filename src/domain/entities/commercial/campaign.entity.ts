@@ -4,6 +4,7 @@ export class Campaign extends BaseAuditableEntity {
   id!: string;
   vendorId!: string;
   code!: string;
+  categoryCode?: string | null;
   name!: string;
   fromDate!: Date;
   toDate?: Date | null;

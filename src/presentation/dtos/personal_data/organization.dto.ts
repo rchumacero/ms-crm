@@ -32,7 +32,12 @@ export class CreateOrganizationDto extends AuditDto {
   @IsOptional()
   @IsInt()
   ticketCounter?: number | null; //Contador de tickets, deberia ser reiniciado cada dia
+
+  @IsOptional()
+  @IsString()
+  type?: string | null;
 }
+
 
 export class UpdateOrganizationDto extends CreateOrganizationDto {}
 

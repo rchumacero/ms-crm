@@ -4136,7 +4136,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"organizationId\": 1,\n    \"collaboratorId\": 1,\n    \"dayCode\": \"sample_dayCode\",\n    \"fromTime\": \"sample_fromTime\",\n    \"toTime\": \"sample_toTime\",\n    \"status\": \"sample_status\",\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\"\n}"
+                                    "raw": "{\n    \"organizationId\": 1,\n    \"collaboratorId\": 1,\n    \"fromDate\": \"2026-05-19T12:00:00.000Z\",\n    \"toDate\": \"2026-05-19T13:00:00.000Z\",\n    \"status\": \"sample_status\",\n    \"quantity\": 1\n}"
                                 },
                                 "url": {
                                     "raw": "{{baseUrl}}/schedules",
@@ -4162,7 +4162,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"organizationId\": 1,\n    \"collaboratorId\": 1,\n    \"dayCode\": \"sample_dayCode\",\n    \"fromTime\": \"sample_fromTime\",\n    \"toTime\": \"sample_toTime\",\n    \"status\": \"sample_status\",\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\"\n}"
+                                    "raw": "{\n    \"organizationId\": 1,\n    \"collaboratorId\": 1,\n    \"fromDate\": \"2026-05-19T12:00:00.000Z\",\n    \"toDate\": \"2026-05-19T13:00:00.000Z\",\n    \"status\": \"sample_status\",\n    \"quantity\": 1\n}"
                                 },
                                 "url": {
                                     "raw": "{{baseUrl}}/schedules/:id",
@@ -4195,135 +4195,6 @@
                                     ],
                                     "path": [
                                         "schedules",
-                                        ":id"
-                                    ],
-                                    "variable": [
-                                        {
-                                            "key": "id",
-                                            "value": "1"
-                                        }
-                                    ]
-                                }
-                            },
-                            "response": []
-                        }
-                    ]
-                },
-                {
-                    "name": "ScheduleCollaborators",
-                    "item": [
-                        {
-                            "name": "Get all ScheduleCollaborators",
-                            "request": {
-                                "method": "GET",
-                                "header": [],
-                                "url": {
-                                    "raw": "{{baseUrl}}/schedule-collaborators",
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "path": [
-                                        "schedule-collaborators"
-                                    ]
-                                }
-                            },
-                            "response": []
-                        },
-                        {
-                            "name": "Get ScheduleCollaborator",
-                            "request": {
-                                "method": "GET",
-                                "header": [],
-                                "url": {
-                                    "raw": "{{baseUrl}}/schedule-collaborators/:id",
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "path": [
-                                        "schedule-collaborators",
-                                        ":id"
-                                    ],
-                                    "variable": [
-                                        {
-                                            "key": "id",
-                                            "value": "1"
-                                        }
-                                    ]
-                                }
-                            },
-                            "response": []
-                        },
-                        {
-                            "name": "Create ScheduleCollaborator",
-                            "request": {
-                                "method": "POST",
-                                "header": [
-                                    {
-                                        "key": "Content-Type",
-                                        "value": "application/json"
-                                    }
-                                ],
-                                "body": {
-                                    "mode": "raw",
-                                    "raw": "{\n    \"organizationProductServiceId\": 1,\n    \"collaboratorId\": 1,\n    \"status\": \"sample_status\"\n}"
-                                },
-                                "url": {
-                                    "raw": "{{baseUrl}}/schedule-collaborators",
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "path": [
-                                        "schedule-collaborators"
-                                    ]
-                                }
-                            },
-                            "response": []
-                        },
-                        {
-                            "name": "Update ScheduleCollaborator",
-                            "request": {
-                                "method": "PUT",
-                                "header": [
-                                    {
-                                        "key": "Content-Type",
-                                        "value": "application/json"
-                                    }
-                                ],
-                                "body": {
-                                    "mode": "raw",
-                                    "raw": "{\n    \"organizationProductServiceId\": 1,\n    \"collaboratorId\": 1,\n    \"status\": \"sample_status\"\n}"
-                                },
-                                "url": {
-                                    "raw": "{{baseUrl}}/schedule-collaborators/:id",
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "path": [
-                                        "schedule-collaborators",
-                                        ":id"
-                                    ],
-                                    "variable": [
-                                        {
-                                            "key": "id",
-                                            "value": "1"
-                                        }
-                                    ]
-                                }
-                            },
-                            "response": []
-                        },
-                        {
-                            "name": "Delete ScheduleCollaborator",
-                            "request": {
-                                "method": "DELETE",
-                                "header": [],
-                                "url": {
-                                    "raw": "{{baseUrl}}/schedule-collaborators/:id",
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "path": [
-                                        "schedule-collaborators",
                                         ":id"
                                     ],
                                     "variable": [
@@ -5606,7 +5477,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\n    \"saleId\": 1,\n    \"paymentDate\": \"2024-01-01T00:00:00.000Z\",\n    \"order\": 1,\n    \"priceAmount\": 1,\n    \"interestAmount\": 1,\n    \"status\": \"sample_status\"\n}"
+                                    "raw": "{\n    \"saleId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n    \"paymentDate\": \"2024-01-01T00:00:00.000Z\",\n    \"order\": 1,\n    \"priceAmount\": 1.0,\n    \"interestAmount\": 0.0,\n    \"status\": \"sample_status\"\n}"
                                 },
                                 "url": {
                                     "raw": "{{baseUrl}}/payments",
@@ -5632,7 +5503,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\n    \"saleId\": 1,\n    \"paymentDate\": \"2024-01-01T00:00:00.000Z\",\n    \"order\": 1,\n    \"priceAmount\": 1,\n    \"interestAmount\": 1,\n    \"status\": \"sample_status\"\n}"
+                                    "raw": "{\n    \"saleId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n    \"paymentDate\": \"2024-01-01T00:00:00.000Z\",\n    \"order\": 1,\n    \"priceAmount\": 1.0,\n    \"interestAmount\": 0.0,\n    \"status\": \"sample_status\"\n}"
                                 },
                                 "url": {
                                     "raw": "{{baseUrl}}/payments/:id",
@@ -5735,7 +5606,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\n    \"personId\": 1,\n    \"customerId\": 1,\n    \"saleDate\": \"2024-01-01T00:00:00.000Z\",\n    \"customerName\": \"sample_customerName\",\n    \"customerDocumentNumber\": \"sample_customerDocumentNumber\",\n    \"status\": \"sample_status\",\n    \"paymentMethodCode\": \"sample_paymentMethodCode\"\n}"
+                                    "raw": "{\n    \"vendorId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n    \"customerId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n    \"saleDate\": \"2024-01-01T00:00:00.000Z\",\n    \"customerName\": \"sample_customerName\",\n    \"customerDocumentNumber\": \"sample_customerDocumentNumber\",\n    \"status\": \"sample_status\",\n    \"paymentMethodCode\": \"sample_paymentMethodCode\",\n    \"currencyCode\": \"sample_currencyCode\",\n    \"saleDetails\": [\n        {\n            \"shoppingCartDetailId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n            \"expenseIncomeCode\": \"sample_expenseIncomeCode\",\n            \"notes\": \"sample_notes\",\n            \"quantity\": 1.5,\n            \"unitMeasureCode\": \"sample_unitMeasureCode\",\n            \"costAmount\": 10.5,\n            \"revenueAmount\": 15.5,\n            \"discountAmount\": 1.0,\n            \"priceAmount\": 14.5,\n            \"status\": \"sample_status\"\n        }\n    ],\n    \"extraCharges\": [\n        {\n            \"description\": \"sample_description\",\n            \"chargeAmount\": 100.5,\n            \"expenseIncomeCode\": \"sample_expenseIncomeCode\"\n        }\n    ],\n    \"payments\": [\n        {\n            \"paymentDate\": \"2024-01-01T00:00:00.000Z\",\n            \"order\": 1,\n            \"priceAmount\": 1.0,\n            \"interestAmount\": 0.0,\n            \"status\": \"sample_status\"\n        }\n    ]\n}"
                                 },
                                 "url": {
                                     "raw": "{{baseUrl}}/sales",
@@ -5761,7 +5632,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\n    \"personId\": 1,\n    \"customerId\": 1,\n    \"saleDate\": \"2024-01-01T00:00:00.000Z\",\n    \"customerName\": \"sample_customerName\",\n    \"customerDocumentNumber\": \"sample_customerDocumentNumber\",\n    \"status\": \"sample_status\",\n    \"paymentMethodCode\": \"sample_paymentMethodCode\"\n}"
+                                    "raw": "{\n    \"vendorId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n    \"customerId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n    \"saleDate\": \"2024-01-01T00:00:00.000Z\",\n    \"customerName\": \"sample_customerName\",\n    \"customerDocumentNumber\": \"sample_customerDocumentNumber\",\n    \"status\": \"sample_status\",\n    \"paymentMethodCode\": \"sample_paymentMethodCode\",\n    \"currencyCode\": \"sample_currencyCode\"\n}"
                                 },
                                 "url": {
                                     "raw": "{{baseUrl}}/sales/:id",
@@ -5809,37 +5680,37 @@
                     ]
                 },
                 {
-                    "name": "SaleAttentionCharges",
+                    "name": "ExtraCharges",
                     "item": [
                         {
-                            "name": "Get all SaleAttentionCharges",
+                            "name": "Get all ExtraCharges",
                             "request": {
                                 "method": "GET",
                                 "header": [],
                                 "url": {
-                                    "raw": "{{baseUrl}}/sale-attention-charges",
+                                    "raw": "{{baseUrl}}/extra-charges",
                                     "host": [
                                         "{{baseUrl}}"
                                     ],
                                     "path": [
-                                        "sale-attention-charges"
+                                        "extra-charges"
                                     ]
                                 }
                             },
                             "response": []
                         },
                         {
-                            "name": "Get SaleAttentionCharge",
+                            "name": "Get ExtraCharge",
                             "request": {
                                 "method": "GET",
                                 "header": [],
                                 "url": {
-                                    "raw": "{{baseUrl}}/sale-attention-charges/:id",
+                                    "raw": "{{baseUrl}}/extra-charges/:id",
                                     "host": [
                                         "{{baseUrl}}"
                                     ],
                                     "path": [
-                                        "sale-attention-charges",
+                                        "extra-charges",
                                         ":id"
                                     ],
                                     "variable": [
@@ -5853,7 +5724,7 @@
                             "response": []
                         },
                         {
-                            "name": "Create SaleAttentionCharge",
+                            "name": "Create ExtraCharge",
                             "request": {
                                 "method": "POST",
                                 "header": [
@@ -5864,22 +5735,22 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\n    \"saleId\": 1,\n    \"attentionChargeId\": 1,\n    \"chargeAmount\": 1\n}"
+                                    "raw": "{\n    \"saleId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n    \"description\": \"sample_description\",\n    \"chargeAmount\": 100.5,\n    \"expenseIncomeCode\": \"sample_expenseIncomeCode\"\n}"
                                 },
                                 "url": {
-                                    "raw": "{{baseUrl}}/sale-attention-charges",
+                                    "raw": "{{baseUrl}}/extra-charges",
                                     "host": [
                                         "{{baseUrl}}"
                                     ],
                                     "path": [
-                                        "sale-attention-charges"
+                                        "extra-charges"
                                     ]
                                 }
                             },
                             "response": []
                         },
                         {
-                            "name": "Update SaleAttentionCharge",
+                            "name": "Update ExtraCharge",
                             "request": {
                                 "method": "PUT",
                                 "header": [
@@ -5890,15 +5761,15 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\n    \"saleId\": 1,\n    \"attentionChargeId\": 1,\n    \"chargeAmount\": 1\n}"
+                                    "raw": "{\n    \"saleId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n    \"description\": \"sample_description\",\n    \"chargeAmount\": 100.5,\n    \"expenseIncomeCode\": \"sample_expenseIncomeCode\"\n}"
                                 },
                                 "url": {
-                                    "raw": "{{baseUrl}}/sale-attention-charges/:id",
+                                    "raw": "{{baseUrl}}/extra-charges/:id",
                                     "host": [
                                         "{{baseUrl}}"
                                     ],
                                     "path": [
-                                        "sale-attention-charges",
+                                        "extra-charges",
                                         ":id"
                                     ],
                                     "variable": [
@@ -5912,17 +5783,17 @@
                             "response": []
                         },
                         {
-                            "name": "Delete SaleAttentionCharge",
+                            "name": "Delete ExtraCharge",
                             "request": {
                                 "method": "DELETE",
                                 "header": [],
                                 "url": {
-                                    "raw": "{{baseUrl}}/sale-attention-charges/:id",
+                                    "raw": "{{baseUrl}}/extra-charges/:id",
                                     "host": [
                                         "{{baseUrl}}"
                                     ],
                                     "path": [
-                                        "sale-attention-charges",
+                                        "extra-charges",
                                         ":id"
                                     ],
                                     "variable": [
@@ -5993,7 +5864,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\n    \"saleId\": 1,\n    \"shoppingCartDetailId\": 1,\n    \"description\": \"sample_description\",\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\",\n    \"costAmount\": 1,\n    \"revenueAmount\": 1,\n    \"discountAmount\": 1,\n    \"priceAmount\": 1,\n    \"status\": \"sample_status\"\n}"
+                                    "raw": "{\n    \"saleId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n    \"shoppingCartDetailId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n    \"expenseIncomeCode\": \"sample_expenseIncomeCode\",\n    \"notes\": \"sample_notes\",\n    \"quantity\": 1.5,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\",\n    \"costAmount\": 10.5,\n    \"revenueAmount\": 15.5,\n    \"discountAmount\": 1.0,\n    \"priceAmount\": 14.5,\n    \"status\": \"sample_status\"\n}"
                                 },
                                 "url": {
                                     "raw": "{{baseUrl}}/sale-details",
@@ -6019,7 +5890,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\n    \"saleId\": 1,\n    \"shoppingCartDetailId\": 1,\n    \"description\": \"sample_description\",\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\",\n    \"costAmount\": 1,\n    \"revenueAmount\": 1,\n    \"discountAmount\": 1,\n    \"priceAmount\": 1,\n    \"status\": \"sample_status\"\n}"
+                                    "raw": "{\n    \"saleId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n    \"shoppingCartDetailId\": \"f5bf0d71-6470-4d54-bfdd-87e9aa4b6b06\",\n    \"expenseIncomeCode\": \"sample_expenseIncomeCode\",\n    \"notes\": \"sample_notes\",\n    \"quantity\": 1.5,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\",\n    \"costAmount\": 10.5,\n    \"revenueAmount\": 15.5,\n    \"discountAmount\": 1.0,\n    \"priceAmount\": 14.5,\n    \"status\": \"sample_status\"\n}"
                                 },
                                 "url": {
                                     "raw": "{{baseUrl}}/sale-details/:id",

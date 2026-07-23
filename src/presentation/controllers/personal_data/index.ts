@@ -14,7 +14,6 @@ import {
   ExtraDataService,
   PersonFieldService,
   PersonSkillService,
-  MemberService,
   CatalogService,
   PersonService,
   VendorProfileService,
@@ -43,9 +42,9 @@ export class PersonController extends CrudController<any> {
 
   @Post()
   create(
-    @Body() dto: any, 
+    @Body() dto: any,
     @Query('invitationId') queryInvitationId?: string,
-    @Headers('x-user-id') userId?: string, 
+    @Headers('x-user-id') userId?: string,
     @Headers('x-vendor-id') vendorId?: string,
     @Headers('x-invitation-id') invitationId?: string,
   ) {
@@ -236,16 +235,6 @@ export class OrganizationController extends CrudController<any> {
     return (this.service as OrganizationService).findByOrganizationId(id);
   }
 }
-
-@Controller('members')
-export class MemberController extends CrudController<any> {
-  constructor(
-    @Inject('MEMBER_SERVICE') service: MemberService,
-  ) {
-    super(service);
-  }
-}
-
 
 @Controller('extra-data')
 export class ExtraDataController extends CrudController<any> {

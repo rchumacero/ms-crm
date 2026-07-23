@@ -24,16 +24,9 @@ import { WorkExperienceOrm } from './entities/personal_data/work-experience.orm-
 import { EconomicActivityOrm } from './entities/personal_data/economic-activity.orm-entity';
 import { PaymentMethodOrm } from './entities/personal_data/payment-method.orm-entity';
 import { OrganizationOrm } from './entities/personal_data/organization.orm-entity';
-// Missing product entities
-// import { ProductServiceOrm } from './entities/product-service.orm-entity';
-// import { OrganizationProductServiceOrm } from './entities/organization-product-service.orm-entity';
-// import { ProductServiceSpecialityOrm } from './entities/product-service-speciality.orm-entity';
-import { CollaboratorOrm } from './entities/personal_data/collaborator.orm-entity';
 import { ExtraDataOrm } from './entities/personal_data/extra-data.orm-entity';
 import { PersonFieldOrm } from './entities/personal_data/person-field.orm-entity';
 import { PersonSkillOrm } from './entities/personal_data/person-skill.orm-entity';
-import { MemberOrm } from './entities/personal_data/member.orm-entity';
-import { ScheduleOrm } from './entities/personal_data/schedule.orm-entity';
 
 // Postgres datasource
 export const appDataSource = new DataSource({

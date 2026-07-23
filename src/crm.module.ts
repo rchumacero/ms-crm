@@ -1,14 +1,14 @@
 import {
   SaleController,
   SaleDetailController,
-  SaleAttentionChargeController,
+  ExtraChargeController,
   PaymentController
 } from './presentation/controllers/sales';
 import { DashboardController } from './presentation/controllers/dashboard';
 import {
   SaleService,
   SaleDetailService,
-  SaleAttentionChargeService,
+  ExtraChargeService,
   PaymentService
 } from './app/services/sales';
 import { DashboardService } from './app/services/dashboard';
@@ -30,7 +30,6 @@ import {
   PictureController,
   ShoppingCartController,
   ShoppingCartDetailController,
-  ScheduleCollaboratorController,
   AttentionController,
   TaskController,
   ExpenseController,
@@ -54,7 +53,6 @@ import {
   PictureService,
   ShoppingCartService,
   ShoppingCartDetailService,
-  ScheduleCollaboratorService,
   AttentionService,
   TaskService,
   ExpenseService,
@@ -77,7 +75,6 @@ import {
   ExtraDataController,
   PersonFieldController,
   PersonSkillController,
-  MemberController,
   CatalogController,
   VendorProfileController,
   InvitationController,
@@ -96,11 +93,12 @@ import {
   ExtraDataService,
   PersonFieldService,
   PersonSkillService,
-  MemberService,
   CatalogService,
   VendorProfileService,
   InvitationService,
 } from './app/services/personal_data';
+import { StateTransitionService } from './app/services/shared/state-transition.service';
+import { StateTransitionController } from './presentation/controllers/shared/state-transition.controller';
 import { appDataSource } from './infrastructure/persistence/typeorm/typeorm.config';
 import { buildRepositories } from './infrastructure/persistence/typeorm/repositories/personal_data';
 
@@ -138,9 +136,9 @@ const dataSourceProvider: Provider = {
 
 const repositoriesProvider: Provider = {
   provide: 'REPOSITORIES',
-  useFactory: (ds: any) => ({ 
-    ...buildRepositories(ds), 
-    ...buildCommercialRepositories(ds), 
+  useFactory: (ds: any) => ({
+    ...buildRepositories(ds),
+    ...buildCommercialRepositories(ds),
     ...buildSalesRepositories(ds),
     dashboardRepository: new DashboardRepositoryImpl(ds)
   }),
@@ -226,13 +224,6 @@ const personSkillServiceProvider: Provider = {
   inject: ['REPOSITORIES'],
 };
 
-const memberServiceProvider: Provider = {
-  provide: 'MEMBER_SERVICE',
-  useFactory: (repos: ReturnType<typeof buildRepositories>) => new MemberService(repos.memberRepository),
-  inject: ['REPOSITORIES'],
-};
-
-
 const catalogServiceProvider: Provider = {
   provide: 'CATALOG_SERVICE',
   useFactory: (repos: ReturnType<typeof buildRepositories>) => new CatalogService((repos as any).productServiceRepository),
@@ -308,7 +299,7 @@ const attentionChargeServiceProvider: Provider = {
 
 const scheduleServiceProvider: Provider = {
   provide: 'SCHEDULE_SERVICE',
-  useFactory: (repos: any) => new ScheduleService(repos.scheduleRepository),
+  useFactory: (repos: any) => new ScheduleService(repos.scheduleRepository, repos.commercialProductRepository),
   inject: ['REPOSITORIES'],
 };
 
@@ -330,17 +321,18 @@ const shoppingCartDetailServiceProvider: Provider = {
   inject: ['REPOSITORIES'],
 };
 
-const scheduleCollaboratorServiceProvider: Provider = {
-  provide: 'SCHEDULECOLLABORATOR_SERVICE',
-  useFactory: (repos: any) => new ScheduleCollaboratorService(repos.scheduleCollaboratorRepository),
-  inject: ['REPOSITORIES'],
-};
-
 const saleServiceProvider: Provider = {
   provide: 'SALE_SERVICE',
-  useFactory: (repos: any) => new SaleService(repos.saleRepository),
-  inject: ['REPOSITORIES'],
+  useFactory: (repos: any, dataSource: any) => new SaleService(
+    repos.saleRepository,
+    repos.saleDetailRepository,
+    repos.extraChargeRepository,
+    repos.paymentRepository,
+    dataSource
+  ),
+  inject: ['REPOSITORIES', 'DATA_SOURCE'],
 };
+
 
 const saleDetailServiceProvider: Provider = {
   provide: 'SALEDETAIL_SERVICE',
@@ -348,9 +340,9 @@ const saleDetailServiceProvider: Provider = {
   inject: ['REPOSITORIES'],
 };
 
-const saleAttentionChargeServiceProvider: Provider = {
-  provide: 'SALEATTENTIONCHARGE_SERVICE',
-  useFactory: (repos: any) => new SaleAttentionChargeService(repos.saleAttentionChargeRepository),
+const extraChargeServiceProvider: Provider = {
+  provide: 'EXTRACHARGE_SERVICE',
+  useFactory: (repos: any) => new ExtraChargeService(repos.extraChargeRepository),
   inject: ['REPOSITORIES'],
 };
 
@@ -428,9 +420,8 @@ const taskDigitalContentServiceProvider: Provider = {
     ExtraDataController,
     PersonFieldController,
     PersonSkillController,
-    MemberController,
     CatalogController,
-      CampaignController,
+    CampaignController,
     CommercialProductController,
     ContractController,
     CustomerTicketController,
@@ -445,10 +436,9 @@ const taskDigitalContentServiceProvider: Provider = {
     PictureController,
     ShoppingCartController,
     ShoppingCartDetailController,
-    ScheduleCollaboratorController,
     SaleController,
     SaleDetailController,
-    SaleAttentionChargeController,
+    ExtraChargeController,
     PaymentController,
     DashboardController,
     VendorProfileController,
@@ -459,6 +449,7 @@ const taskDigitalContentServiceProvider: Provider = {
     FormDataController,
     ForwardController,
     TaskDigitalContentController,
+    StateTransitionController,
   ],
   providers: [
     dataSourceProvider,
@@ -475,7 +466,6 @@ const taskDigitalContentServiceProvider: Provider = {
     extraDataServiceProvider,
     personFieldServiceProvider,
     personSkillServiceProvider,
-    memberServiceProvider,
     catalogServiceProvider,
     campaignServiceProvider,
     commercialProductServiceProvider,
@@ -492,10 +482,9 @@ const taskDigitalContentServiceProvider: Provider = {
     pictureServiceProvider,
     shoppingCartServiceProvider,
     shoppingCartDetailServiceProvider,
-    scheduleCollaboratorServiceProvider,
     saleServiceProvider,
     saleDetailServiceProvider,
-    saleAttentionChargeServiceProvider,
+    extraChargeServiceProvider,
     paymentServiceProvider,
     dashboardServiceProvider,
     attentionServiceProvider,
@@ -506,6 +495,7 @@ const taskDigitalContentServiceProvider: Provider = {
     taskDigitalContentServiceProvider,
     profileServiceProvider,
     invitationServiceProvider,
+    StateTransitionService,
   ],
 })
 export class CrmModule { }

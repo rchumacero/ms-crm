@@ -8,4 +8,7 @@ export class CampaignProduct extends BaseAuditableEntity {
   quantity?: number | null;
   unitMeasureCode?: string | null;
   configurationCode?: string | null;
+  planScheduleCode?: string | null;
+  warehouseCode?: string | null;
+  itemCode?: string | null;
 }

@@ -14,6 +14,9 @@ export class CampaignOrm extends BaseAuditColumns {
   @Column({ name: 'code', type: 'varchar' })
   code!: string;
 
+  @Column({ name: 'category_code', nullable: true, type: 'varchar', length: 30 })
+  categoryCode?: string | null;
+
   @Column({ name: 'name', type: 'varchar' })
   name!: string;
 

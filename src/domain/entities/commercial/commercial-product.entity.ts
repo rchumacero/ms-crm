@@ -8,6 +8,11 @@ export class CommercialProduct extends BaseAuditableEntity {
   description?: string | null;
   priceType!: string;
   totalCost?: number | null;
-  attentionGroupCode?: string | null;
   channelCode?: string | null;
+  scheduleTypeCode?: string | null;
+  timeBasedCode?: string | null;
+  planScheduleCode?: string | null;
+  requireConfirmationCode?: string | null;
+  numberProducts?: number;
+  warehouseCode?: string | null;
 }

@@ -1,0 +1,59 @@
+{
+  "entity": "schedule",
+  "initialStates": [
+    "planified",
+    "reserved",
+    "confirmed"
+  ],
+  "finalStates": [
+    "finished",
+    "annulled"
+  ],
+  "allowAnnul": true,
+  "annulState": "annulled",
+  "states": [
+    {
+      "code": "planified",
+      "label": "Planificado"
+    },
+    {
+      "code": "reserved",
+      "label": "Reservado"
+    },
+    {
+      "code": "confirmed",
+      "label": "Confirmado"
+    },
+    {
+      "code": "in_attention",
+      "label": "En atencion"
+    },
+    {
+      "code": "finished",
+      "label": "Finalizado"
+    },
+    {
+      "code": "annulled",
+      "label": "Anulado"
+    }
+  ],
+  "transitions": {
+    "planified": [
+      "reserved",
+      "confirmed",
+      "annulled"
+    ],
+    "reserved": [
+      "confirmed",
+      "annulled"
+    ],
+    "confirmed": [
+      "in_attention",
+      "annulled"
+    ],
+    "in_attention": [
+      "finished",
+      "annulled"
+    ]
+  }
+}

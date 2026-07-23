@@ -43,9 +43,13 @@ export class OrganizationOrm extends BaseAuditColumns {
   @Column({ name: 'ticket_counter', nullable: true, type: 'int' })
   ticketCounter!: number | null;
 
+  @Column({ nullable: true, type: 'varchar' })
+  type!: string | null;
+
   // @OneToMany(() => OrganizationProductServiceOrm, (ops) => ops.organization)
   // organizationProductServices!: any[];
 }
+
 
 
 

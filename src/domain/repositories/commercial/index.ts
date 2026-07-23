@@ -14,7 +14,6 @@ import { Schedule } from '../../../domain/entities/commercial/schedule.entity';
 import { Picture } from '../../../domain/entities/commercial/picture.entity';
 import { ShoppingCart } from '../../../domain/entities/commercial/shopping-cart.entity';
 import { ShoppingCartDetail } from '../../../domain/entities/commercial/shopping-cart-detail.entity';
-import { ScheduleCollaborator } from '../../../domain/entities/commercial/schedule-collaborator.entity';
 import { Attention } from '../../../domain/entities/commercial/attention.entity';
 import { Task } from '../../../domain/entities/commercial/task.entity';
 import { Expense } from '../../../domain/entities/commercial/expense.entity';
@@ -26,26 +25,32 @@ export interface CampaignRepository extends CrudRepository<Campaign> {
   findByVendorId(vendorId: string): Promise<Campaign[]>;
   findGeneral(vendorId: string): Promise<Campaign[]>;
   findCustom(vendorId: string): Promise<Campaign[]>;
+  findAvailableCategories(vendorId: string, date?: Date): Promise<string[]>;
 }
 export interface CommercialProductRepository extends CrudRepository<CommercialProduct> {
   findByCampaignId(campaignId: string): Promise<CommercialProduct[]>;
+  findByCategoryCode(categoryCode: string, vendorId: string, date?: Date): Promise<CommercialProduct[]>;
 }
 export interface ContractRepository extends CrudRepository<Contract> {}
 export interface CustomerTicketRepository extends CrudRepository<CustomerTicket> {}
 export interface PosTicketRepository extends CrudRepository<PosTicket> {}
-export interface CollaboratorRepository extends CrudRepository<Collaborator> {}
+export interface CollaboratorRepository extends CrudRepository<Collaborator> {
+  findByCommercialProductId(commercialProductId: string): Promise<Collaborator[]>;
+}
 export interface PromoRepository extends CrudRepository<Promo> {}
-export interface CampaignProductRepository extends CrudRepository<CampaignProduct> {}
+export interface CampaignProductRepository extends CrudRepository<CampaignProduct> {
+  findByCommercialProductId(commercialProductId: string): Promise<CampaignProduct[]>;
+}
 export interface ProductCustomVariableRepository extends CrudRepository<ProductCustomVariable> {}
 export interface CommercialProductPriceRepository extends CrudRepository<CommercialProductPrice> {}
 export interface AttentionChargeRepository extends CrudRepository<AttentionCharge> {}
 export interface ScheduleRepository extends CrudRepository<Schedule> {
+  findByCollaboratorId(collaboratorId: string): Promise<Schedule[]>;
   findByCommercialProductId(commercialProductId: string): Promise<Schedule[]>;
 }
 export interface PictureRepository extends CrudRepository<Picture> {}
 export interface ShoppingCartRepository extends CrudRepository<ShoppingCart> {}
 export interface ShoppingCartDetailRepository extends CrudRepository<ShoppingCartDetail> {}
-export interface ScheduleCollaboratorRepository extends CrudRepository<ScheduleCollaborator> {}
 
 export interface AttentionRepository extends CrudRepository<Attention> {
   findByScheduleId(scheduleId: string): Promise<Attention[]>;

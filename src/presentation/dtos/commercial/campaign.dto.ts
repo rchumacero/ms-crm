@@ -6,6 +6,9 @@ export class CreateCampaignDto extends AuditDto {
   vendorId!: string;
   @IsString()
   code!: string;
+  @IsOptional()
+  @IsString()
+  categoryCode?: string | null;
   @IsString()
   name!: string;
   @IsDate()

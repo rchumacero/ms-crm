@@ -7,7 +7,6 @@ import { WorkExperience } from '../../entities/personal_data/work-experience.ent
 import { EconomicActivity } from '../../entities/personal_data/economic-activity.entity';
 import { PaymentMethod } from '../../entities/personal_data/payment-method.entity';
 import { Organization } from '../../entities/personal_data/organization.entity';
-import { Member } from '../../entities/personal_data/member.entity';
 import { ExtraData } from '../../entities/personal_data/extra-data.entity';
 import { PersonField } from '../../entities/personal_data/person-field.entity';
 import { PersonSkill } from '../../entities/personal_data/person-skill.entity';
@@ -62,10 +61,6 @@ export interface PaymentMethodRepository extends CrudRepository<PaymentMethod> {
 export interface OrganizationRepository extends CrudRepository<Organization> {
   findByPersonId(personId: string): Promise<Organization[]>;
   findByOrganizationId(organizationId: string): Promise<Organization[]>;
-}
-
-export interface MemberRepository extends CrudRepository<Member> {
-  findByPersonId(personId: string): Promise<Member[]>;
 }
 
 export interface ExtraDataRepository extends CrudRepository<ExtraData> {

@@ -6,9 +6,6 @@ export class CreateCollaboratorDto extends AuditDto {
   commercialProductId!: string;
   @IsUUID()
   employeeId!: string;
-  @IsOptional()
-  @IsString()
-  type?: string | null;
   @IsString()
   status!: string;
   @IsOptional()

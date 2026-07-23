@@ -10,4 +10,5 @@ export class Organization extends BaseAuditableEntity {
   maxAttentionSchedule!: number | null; //1 para citas medicas por ejemplo, y n para cajas
   ticketMethodCode!: string | null; //FIFO, SCH schedule, ...
   ticketCounter!: number | null; //Contador de tickets, deberia ser reiniciado cada dia
+  type!: string | null;
 }

@@ -8,7 +8,6 @@ import {
   ExtraDataRepository,
   PersonFieldRepository,
   PersonSkillRepository,
-  MemberRepository,
   OrganizationRepository,
   PaymentMethodRepository,
   PersonDigitalContentRepository,
@@ -25,7 +24,6 @@ import { WorkExperience } from '../../../domain/entities/personal_data/work-expe
 import { EconomicActivity } from '../../../domain/entities/personal_data/economic-activity.entity';
 import { PaymentMethod } from '../../../domain/entities/personal_data/payment-method.entity';
 import { Organization } from '../../../domain/entities/personal_data/organization.entity';
-import { Member } from '../../../domain/entities/personal_data/member.entity';
 import { ExtraData } from '../../../domain/entities/personal_data/extra-data.entity';
 import { PersonField } from '../../../domain/entities/personal_data/person-field.entity';
 import { PersonSkill } from '../../../domain/entities/personal_data/person-skill.entity';
@@ -64,7 +62,7 @@ class PersonService extends CrudService<Person> {
 
   async findAll(options?: { page?: number; size?: number; filter?: string }) {
     const persons = await this.personRepository.findAll(options);
-    
+
     if (Array.isArray(persons)) {
       return persons.map(mapPersonResponse);
     } else {
@@ -102,9 +100,6 @@ class PersonService extends CrudService<Person> {
 
   async create(payload: Person, userId?: string, vendorId?: string): Promise<Person> {
     const finalVendorId = vendorId || payload.vendorId || (payload as any).vendor_id;
-    console.log('ESTE ES create - payload:', JSON.stringify(payload));
-    console.log('ESTE ES create - vendorId arg:', vendorId);
-    console.log('ESTE ES create - finalVendorId:', finalVendorId);
 
     if (!finalVendorId && (payload as any).invitationId) {
       return this.createByInvitation((payload as any).invitationId, payload, userId);
@@ -131,8 +126,7 @@ class PersonService extends CrudService<Person> {
 
   async createByInvitation(invitationId: string, payload: Person, userId?: string): Promise<Person> {
     const invitation = await this.invitationRepository.findById(invitationId);
-    console.log('ESTE ES invitationId:', invitationId);
-    console.log('ESTE ES invitation data:', JSON.stringify(invitation));
+
     if (!invitation) {
       throw new Error(`Invitation with ID ${invitationId} not found`);
     }
@@ -274,16 +268,6 @@ class OrganizationService extends CrudService<Organization> {
   }
 }
 
-class MemberService extends CrudService<Member> {
-  constructor(private readonly memberRepository: MemberRepository) {
-    super(memberRepository);
-  }
-
-  findByPersonId(personId: string) {
-    return this.memberRepository.findByPersonId(personId);
-  }
-}
-
 class ExtraDataService extends CrudService<ExtraData> {
   constructor(private readonly extraDataRepository: ExtraDataRepository) {
     super(extraDataRepository);
@@ -378,7 +362,6 @@ export { OrganizationService };
 export { ExtraDataService };
 export { PersonFieldService };
 export { PersonSkillService };
-export { MemberService };
 export { CatalogService };
 export { VendorProfileService };
 export { InvitationService };

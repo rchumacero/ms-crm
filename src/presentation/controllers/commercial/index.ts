@@ -1,5 +1,7 @@
-import { Body, Controller, Get, Headers, HttpException, HttpStatus, Inject, Param, Post, Put, Patch, Delete } from '@nestjs/common';
+import { Body, Controller, Get, Headers, HttpException, HttpStatus, Inject, Param, Post, Put, Patch, Delete, Query } from '@nestjs/common';
+import { CreateScheduleDto, UpdateScheduleDto } from '../../dtos/commercial/schedule.dto';
 import { CrudController } from '../crud.controller';
+import { StateTransitionService } from '../../../app/services/shared/state-transition.service';
 import {
   CampaignService,
   CommercialProductService,
@@ -16,7 +18,6 @@ import {
   PictureService,
   ShoppingCartService,
   ShoppingCartDetailService,
-  ScheduleCollaboratorService,
   AttentionService,
   TaskService,
   ExpenseService,
@@ -48,6 +49,15 @@ export class CampaignController extends CrudController<any> {
     console.log("DEBUG [custom]: vendorId =", vendorId, typeof vendorId);
     this.validateVendorId(vendorId);
     return (this.service as CampaignService).findCustom(vendorId!);
+  }
+
+  @Get('available')
+  async findAvailableCategories(@Headers() headers: any, @Query('date') dateStr?: string) {
+    const vendorId = headers['x-vendor-id'];
+    this.validateVendorId(vendorId);
+    const date = dateStr ? new Date(dateStr) : undefined;
+    console.log("DEBUG  ******[available]: vendorId =", vendorId, date);
+    return (this.service as CampaignService).findAvailableCategories(vendorId!, date);
   }
 
   @Get()
@@ -115,14 +125,70 @@ export class CampaignController extends CrudController<any> {
 export class CommercialProductController extends CrudController<any> {
   constructor(
     @Inject('COMMERCIALPRODUCT_SERVICE') service: CommercialProductService,
+    @Inject('CAMPAIGNPRODUCT_SERVICE') private readonly campaignProductService: CampaignProductService,
+    @Inject('COLLABORATOR_SERVICE') private readonly collaboratorService: CollaboratorService,
     @Inject('SCHEDULE_SERVICE') private readonly scheduleService: ScheduleService,
   ) {
     super(service);
   }
 
+  @Get('category/:categoryCode')
+  async findByCategoryCode(
+    @Param('categoryCode') categoryCode: string,
+    @Headers() headers: any,
+    @Query('date') dateStr?: string
+  ) {
+    const vendorId = headers['x-vendor-id'];
+    if (!vendorId || typeof vendorId !== 'string' || vendorId.trim() === '') {
+      throw new HttpException('Missing or invalid X-Vendor-Id header', HttpStatus.BAD_REQUEST);
+    }
+    const date = dateStr ? new Date(dateStr) : undefined;
+    return (this.service as CommercialProductService).findByCategoryCode(categoryCode, vendorId, date);
+  }
+
+  @Get(':id')
+  override findOne(@Param('id') id: string) {
+    return super.findOne(id);
+  }
+
+  @Get(':id/campaign-products')
+  async findCampaignProductsByProductId(@Param('id') id: string) {
+    return this.campaignProductService.findByCommercialProductId(id);
+  }
+
+  @Get(':id/collaborators')
+  async findCollaboratorsByProductId(@Param('id') id: string) {
+    return this.collaboratorService.findByCommercialProductId(id);
+  }
+
   @Get(':id/schedules')
   async findSchedulesByProductId(@Param('id') id: string) {
     return this.scheduleService.findByCommercialProductId(id);
+  }
+
+  @Post()
+  override async create(@Body() dto: any, @Headers('x-user-id') userId?: string) {
+    const campaignProductsRaw = dto.campaignProducts || dto.campaignProduct;
+    const productData = { ...dto };
+    delete productData.campaignProducts;
+    delete productData.campaignProduct;
+
+    const commercialProduct = await this.service.create(productData, userId);
+
+    if (campaignProductsRaw) {
+      const items = Array.isArray(campaignProductsRaw) ? campaignProductsRaw : [campaignProductsRaw];
+      for (const cp of items) {
+        await this.campaignProductService.create(
+          {
+            ...cp,
+            commercialProductId: commercialProduct.id,
+          },
+          userId,
+        );
+      }
+    }
+
+    return commercialProduct;
   }
 }
 
@@ -149,8 +215,16 @@ export class PosTicketController extends CrudController<any> {
 
 @Controller('collaborators')
 export class CollaboratorController extends CrudController<any> {
-  constructor(@Inject('COLLABORATOR_SERVICE') service: CollaboratorService) {
+  constructor(
+    @Inject('COLLABORATOR_SERVICE') service: CollaboratorService,
+    @Inject('SCHEDULE_SERVICE') private readonly scheduleService: ScheduleService,
+  ) {
     super(service);
+  }
+
+  @Get(':id/schedules')
+  async findSchedulesByCollaboratorId(@Param('id') id: string) {
+    return this.scheduleService.findByCollaboratorId(id);
   }
 }
 
@@ -191,8 +265,79 @@ export class AttentionChargeController extends CrudController<any> {
 
 @Controller('schedules')
 export class ScheduleController extends CrudController<any> {
-  constructor(@Inject('SCHEDULE_SERVICE') service: ScheduleService) {
+  constructor(
+    @Inject('SCHEDULE_SERVICE') service: ScheduleService,
+    private readonly stateTransitionService: StateTransitionService,
+  ) {
     super(service);
+  }
+
+  @Post('next')
+  async transitionNext(@Body() body: { id: string; targetState?: string }, @Headers('x-user-id') userId?: string) {
+    try {
+      const result = await this.stateTransitionService.transition(
+        {
+          entity: 'schedule',
+          id: body.id,
+          action: 'forward',
+          targetState: body.targetState,
+        },
+        userId,
+      );
+      return { success: true, data: result };
+    } catch (error: any) {
+      throw new HttpException(error.message, HttpStatus.BAD_REQUEST);
+    }
+  }
+
+  @Post('cancel')
+  async transitionCancel(@Body() body: { id: string }, @Headers('x-user-id') userId?: string) {
+    try {
+      const result = await this.stateTransitionService.transition(
+        {
+          entity: 'schedule',
+          id: body.id,
+          action: 'annul',
+        },
+        userId,
+      );
+      return { success: true, data: result };
+    } catch (error: any) {
+      throw new HttpException(error.message, HttpStatus.BAD_REQUEST);
+    }
+  }
+
+  @Post()
+  override async create(@Body() dto: CreateScheduleDto, @Headers('x-user-id') userId?: string) {
+    if (dto.collaboratorId === '') {
+      dto.collaboratorId = null;
+    }
+    if (dto.commercialProductId === '') {
+      dto.commercialProductId = null;
+    }
+    return super.create(dto, userId);
+  }
+
+  @Patch(':id')
+  override async update(@Param('id') id: string, @Body() dto: UpdateScheduleDto, @Headers('x-user-id') userId?: string) {
+    if (dto.collaboratorId === '') {
+      dto.collaboratorId = null;
+    }
+    if (dto.commercialProductId === '') {
+      dto.commercialProductId = null;
+    }
+    return super.update(id, dto, userId);
+  }
+
+  @Put(':id')
+  override async updatePut(@Param('id') id: string, @Body() dto: UpdateScheduleDto, @Headers('x-user-id') userId?: string) {
+    if (dto.collaboratorId === '') {
+      dto.collaboratorId = null;
+    }
+    if (dto.commercialProductId === '') {
+      dto.commercialProductId = null;
+    }
+    return super.updatePut(id, dto, userId);
   }
 }
 
@@ -213,13 +358,6 @@ export class ShoppingCartController extends CrudController<any> {
 @Controller('shopping-cart-details')
 export class ShoppingCartDetailController extends CrudController<any> {
   constructor(@Inject('SHOPPINGCARTDETAIL_SERVICE') service: ShoppingCartDetailService) {
-    super(service);
-  }
-}
-
-@Controller('schedule-collaborators')
-export class ScheduleCollaboratorController extends CrudController<any> {
-  constructor(@Inject('SCHEDULECOLLABORATOR_SERVICE') service: ScheduleCollaboratorService) {
     super(service);
   }
 }

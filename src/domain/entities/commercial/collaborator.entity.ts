@@ -4,7 +4,6 @@ export class Collaborator extends BaseAuditableEntity {
   id!: string;
   commercialProductId!: string;
   employeeId!: string;
-  type?: string | null;
   status!: string;
   feeAmount?: number | null;
   currencyCode?: string | null;

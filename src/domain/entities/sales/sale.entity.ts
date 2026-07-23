@@ -2,11 +2,12 @@ import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.ent
 
 export class Sale extends BaseAuditableEntity {
   id!: string;
-  personId?: string | null;
+  vendorId!: string;
   customerId!: string;
   saleDate!: Date;
-  customerName?: string | null;
-  customerDocumentNumber?: string | null;
+  customerName!: string;
+  customerDocumentNumber!: string;
   status!: string;
   paymentMethodCode!: string;
+  currencyCode!: string;
 }

@@ -7,16 +7,13 @@ export class CollaboratorOrm extends BaseAuditColumns {
   @Generated('uuid')
   id!: string;
 
-  @Column({ name: 'commercial_product_id', type: 'uuid' })
+  @Column({ name: 'commercial_product_id', type: 'uuid', nullable: true })
   commercialProductId!: string;
 
-  @Column({ name: 'employee_id', type: 'uuid' })
+  @Column({ name: 'employee_id', type: 'uuid', nullable: true })
   employeeId!: string;
 
-  @Column({ name: 'type', nullable: true, type: 'varchar' })
-  type?: string | null;
-
-  @Column({ name: 'status', type: 'varchar' })
+  @Column({ name: 'status', type: 'varchar', nullable: true })
   status!: string;
 
   @Column({ name: 'fee_amount', nullable: true, type: 'decimal' })

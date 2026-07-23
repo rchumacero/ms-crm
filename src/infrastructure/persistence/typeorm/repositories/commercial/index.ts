@@ -16,7 +16,6 @@ import {
   PictureRepository,
   ShoppingCartRepository,
   ShoppingCartDetailRepository,
-  ScheduleCollaboratorRepository,
   AttentionRepository,
   TaskRepository,
   ExpenseRepository,
@@ -54,8 +53,6 @@ import { ShoppingCartOrm } from '../../entities/commercial/shopping-cart.orm-ent
 import { ShoppingCart } from '../../../../../domain/entities/commercial/shopping-cart.entity';
 import { ShoppingCartDetailOrm } from '../../entities/commercial/shopping-cart-detail.orm-entity';
 import { ShoppingCartDetail } from '../../../../../domain/entities/commercial/shopping-cart-detail.entity';
-import { ScheduleCollaboratorOrm } from '../../entities/commercial/schedule-collaborator.orm-entity';
-import { ScheduleCollaborator } from '../../../../../domain/entities/commercial/schedule-collaborator.entity';
 import { AttentionOrm } from '../../entities/commercial/attention.orm-entity';
 import { TaskOrm } from '../../entities/commercial/task.orm-entity';
 import { ExpenseOrm } from '../../entities/commercial/expense.orm-entity';
@@ -92,17 +89,79 @@ class CampaignRepositoryImpl extends GenericRepository<CampaignOrm> implements C
         : null
     })) as unknown as Campaign[];
   }
+
+  async findAvailableCategories(vendorId: string, date?: Date): Promise<string[]> {
+    const currentDate = date || new Date();
+    const results = await this.repo
+      .createQueryBuilder('campaign')
+      .select('DISTINCT campaign.categoryCode', 'categoryCode')
+      .where('campaign.vendorId = :vendorId', { vendorId })
+      .andWhere('campaign.status = :status', { status: 'launch' })
+      .andWhere('campaign.fromDate <= :currentDate', { currentDate })
+      .andWhere('(campaign.toDate IS NULL OR campaign.toDate >= :currentDate)', { currentDate })
+      .andWhere('campaign.categoryCode IS NOT NULL')
+      .getRawMany();
+
+    return results.map(r => r.categoryCode);
+  }
 }
 
 class CommercialProductRepositoryImpl extends GenericRepository<CommercialProductOrm> implements CommercialProductRepository {
-  override async findAll(): Promise<CommercialProduct[]> {
-    const r = await super.findAll();
-    return r as unknown as CommercialProduct[];
+  override async findAll(options?: { page?: number; size?: number; filter?: string }): Promise<CommercialProduct[] | { data: CommercialProduct[]; total: number }> {
+    const result = await super.findAll(options);
+    if (Array.isArray(result)) {
+      return this.addNumberProducts(result as unknown as CommercialProduct[]);
+    }
+    const data = await this.addNumberProducts(result.data as unknown as CommercialProduct[]);
+    return { data, total: result.total };
   }
 
   async findByCampaignId(campaignId: string): Promise<CommercialProduct[]> {
     const r = await this.repo.find({ where: { campaignId } as any });
-    return r as unknown as CommercialProduct[];
+    return this.addNumberProducts(r as unknown as CommercialProduct[]);
+  }
+
+  async findByCategoryCode(categoryCode: string, vendorId: string, date?: Date): Promise<CommercialProduct[]> {
+    const currentDate = date || new Date();
+    const r = await this.repo
+      .createQueryBuilder('cp')
+      .innerJoin(CampaignOrm, 'campaign', 'campaign.id = cp.campaignId')
+      .where('campaign.categoryCode = :categoryCode', { categoryCode })
+      .andWhere('campaign.vendorId = :vendorId', { vendorId })
+      .andWhere('campaign.status = :status', { status: 'launch' })
+      .andWhere('campaign.fromDate <= :currentDate', { currentDate })
+      .andWhere('(campaign.toDate IS NULL OR campaign.toDate >= :currentDate)', { currentDate })
+      .getMany();
+
+    return this.addNumberProducts(r as unknown as CommercialProduct[]);
+  }
+
+  override async findById(id: string): Promise<CommercialProduct | null> {
+    const found = await super.findById(id);
+    if (!found) return null;
+    const productsWithCount = await this.addNumberProducts([found as unknown as CommercialProduct]);
+    return productsWithCount[0];
+  }
+
+  private async addNumberProducts(products: CommercialProduct[]): Promise<CommercialProduct[]> {
+    if (products.length === 0) return products;
+
+    const ids = products.map((p) => p.id);
+    const counts = await this.repo.manager
+      .getRepository(CampaignProductOrm)
+      .createQueryBuilder('cp')
+      .select('cp.commercialProductId', 'commercialProductId')
+      .addSelect('COUNT(*)', 'count')
+      .where('cp.commercialProductId IN (:...ids)', { ids })
+      .groupBy('cp.commercialProductId')
+      .getRawMany();
+
+    const countMap = new Map(counts.map((c) => [c.commercialProductId, parseInt(c.count)]));
+
+    return products.map((p) => ({
+      ...p,
+      numberProducts: countMap.get(p.id) || 0,
+    }));
   }
 }
 
@@ -132,6 +191,11 @@ class CollaboratorRepositoryImpl extends GenericRepository<CollaboratorOrm> impl
     const r = await super.findAll();
     return r as unknown as Collaborator[];
   }
+
+  async findByCommercialProductId(commercialProductId: string): Promise<Collaborator[]> {
+    const r = await this.repo.find({ where: { commercialProductId } as any });
+    return r as unknown as Collaborator[];
+  }
 }
 
 class PromoRepositoryImpl extends GenericRepository<PromoOrm> implements PromoRepository {
@@ -144,6 +208,11 @@ class PromoRepositoryImpl extends GenericRepository<PromoOrm> implements PromoRe
 class CampaignProductRepositoryImpl extends GenericRepository<CampaignProductOrm> implements CampaignProductRepository {
   override async findAll(): Promise<CampaignProduct[]> {
     const r = await super.findAll();
+    return r as unknown as CampaignProduct[];
+  }
+
+  async findByCommercialProductId(commercialProductId: string): Promise<CampaignProduct[]> {
+    const r = await this.repo.find({ where: { commercialProductId } as any });
     return r as unknown as CampaignProduct[];
   }
 }
@@ -175,6 +244,11 @@ class ScheduleRepositoryImpl extends GenericRepository<ScheduleOrm> implements S
     return r as unknown as Schedule[];
   }
 
+  async findByCollaboratorId(collaboratorId: string): Promise<Schedule[]> {
+    const r = await this.repo.find({ where: { collaboratorId } as any });
+    return r as unknown as Schedule[];
+  }
+
   async findByCommercialProductId(commercialProductId: string): Promise<Schedule[]> {
     const r = await this.repo.find({ where: { commercialProductId } as any });
     return r as unknown as Schedule[];
@@ -199,13 +273,6 @@ class ShoppingCartDetailRepositoryImpl extends GenericRepository<ShoppingCartDet
   override async findAll(): Promise<ShoppingCartDetail[]> {
     const r = await super.findAll();
     return r as unknown as ShoppingCartDetail[];
-  }
-}
-
-class ScheduleCollaboratorRepositoryImpl extends GenericRepository<ScheduleCollaboratorOrm> implements ScheduleCollaboratorRepository {
-  override async findAll(): Promise<ScheduleCollaborator[]> {
-    const r = await super.findAll();
-    return r as unknown as ScheduleCollaborator[];
   }
 }
 
@@ -265,7 +332,6 @@ export const buildCommercialRepositories = (ds: DataSource) => ({
   pictureRepository: new PictureRepositoryImpl(ds.getRepository(PictureOrm)) as unknown as PictureRepository,
   shoppingCartRepository: new ShoppingCartRepositoryImpl(ds.getRepository(ShoppingCartOrm)) as unknown as ShoppingCartRepository,
   shoppingCartDetailRepository: new ShoppingCartDetailRepositoryImpl(ds.getRepository(ShoppingCartDetailOrm)) as unknown as ShoppingCartDetailRepository,
-  scheduleCollaboratorRepository: new ScheduleCollaboratorRepositoryImpl(ds.getRepository(ScheduleCollaboratorOrm)) as unknown as ScheduleCollaboratorRepository,
   attentionRepository: new AttentionRepositoryImpl(ds.getRepository(AttentionOrm)) as unknown as AttentionRepository,
   taskRepository: new TaskRepositoryImpl(ds.getRepository(TaskOrm)) as unknown as TaskRepository,
   expenseRepository: new ExpenseRepositoryImpl(ds.getRepository(ExpenseOrm)) as unknown as ExpenseRepository,

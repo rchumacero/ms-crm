@@ -1,28 +1,33 @@
 import { IsString, IsNumber, IsBoolean, IsDate, IsOptional, IsUUID } from 'class-validator';
+import { Type, Transform } from 'class-transformer';
 import { AuditDto } from '../base.dto';
 
 export class CreateScheduleDto extends AuditDto {
   @IsUUID()
-  commercialProductId!: string;
-  @IsUUID()
   organizationId!: string;
   @IsOptional()
-  @IsNumber()
-  collaboratorId?: number | null;
-  @IsString()
-  dayCode!: string;
-  @IsString()
-  fromTime!: string;
-  @IsString()
-  toTime!: string;
+  @Transform(({ value }) => value === '' ? null : value)
+  @IsUUID()
+  collaboratorId?: string | null;
+  @IsOptional()
+  @Transform(({ value }) => value === '' ? null : value)
+  @IsUUID()
+  commercialProductId?: string | null;
+  @IsDate()
+  @Type(() => Date)
+  fromDate!: Date;
+  @IsDate()
+  @Type(() => Date)
+  toDate!: Date;
   @IsString()
   status!: string;
   @IsOptional()
   @IsNumber()
   quantity?: number | null;
   @IsOptional()
-  @IsString()
-  unitMeasureCode?: string | null;
+  @IsDate()
+  @Type(() => Date)
+  until?: Date | null;
 }
 
 export class UpdateScheduleDto extends CreateScheduleDto {}

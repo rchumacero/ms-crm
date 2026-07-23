@@ -10,10 +10,10 @@ export class PaymentOrm extends BaseAuditColumns {
   @Column({ name: 'sale_id', type: 'uuid' })
   saleId!: string;
 
-  @Column({ name: 'payment_date', type: 'timestamp' })
+  @Column({ name: 'payment_date', type: 'date' })
   paymentDate!: Date;
 
-   @Column({ name: 'order', type: 'int' })
+  @Column({ name: 'order', type: 'int' })
   order!: number;
 
   @Column({ name: 'price_amount', type: 'decimal' })
@@ -22,7 +22,6 @@ export class PaymentOrm extends BaseAuditColumns {
   @Column({ name: 'interest_amount', type: 'decimal' })
   interestAmount!: number;
 
-  @Column({ name: 'status', type: 'varchar' })
+  @Column({ name: 'status', type: 'varchar', length: 30 })
   status!: string;
-
 }

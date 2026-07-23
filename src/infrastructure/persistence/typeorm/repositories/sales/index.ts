@@ -3,15 +3,15 @@ import { GenericRepository } from '../generic.repository';
 import {
   SaleRepository,
   SaleDetailRepository,
-  SaleAttentionChargeRepository,
+  ExtraChargeRepository,
   PaymentRepository
 } from '../../../../../domain/repositories/sales';
 import { SaleOrm } from '../../entities/sales/sale.orm-entity';
 import { Sale } from '../../../../../domain/entities/sales/sale.entity';
 import { SaleDetailOrm } from '../../entities/sales/sale-detail.orm-entity';
 import { SaleDetail } from '../../../../../domain/entities/sales/sale-detail.entity';
-import { SaleAttentionChargeOrm } from '../../entities/sales/sale-attention-charge.orm-entity';
-import { SaleAttentionCharge } from '../../../../../domain/entities/sales/sale-attention-charge.entity';
+import { ExtraChargeOrm } from '../../entities/sales/extra-charge.orm-entity';
+import { ExtraCharge } from '../../../../../domain/entities/sales/extra-charge.entity';
 import { PaymentOrm } from '../../entities/sales/payment.orm-entity';
 import { Payment } from '../../../../../domain/entities/sales/payment.entity';
 
@@ -29,10 +29,10 @@ class SaleDetailRepositoryImpl extends GenericRepository<SaleDetailOrm> implemen
   }
 }
 
-class SaleAttentionChargeRepositoryImpl extends GenericRepository<SaleAttentionChargeOrm> implements SaleAttentionChargeRepository {
-  override async findAll(): Promise<SaleAttentionCharge[]> {
+class ExtraChargeRepositoryImpl extends GenericRepository<ExtraChargeOrm> implements ExtraChargeRepository {
+  override async findAll(): Promise<ExtraCharge[]> {
     const r = await super.findAll();
-    return r as unknown as SaleAttentionCharge[];
+    return r as unknown as ExtraCharge[];
   }
 }
 
@@ -46,6 +46,6 @@ class PaymentRepositoryImpl extends GenericRepository<PaymentOrm> implements Pay
 export const buildSalesRepositories = (ds: DataSource) => ({
   saleRepository: new SaleRepositoryImpl(ds.getRepository(SaleOrm)) as unknown as SaleRepository,
   saleDetailRepository: new SaleDetailRepositoryImpl(ds.getRepository(SaleDetailOrm)) as unknown as SaleDetailRepository,
-  saleAttentionChargeRepository: new SaleAttentionChargeRepositoryImpl(ds.getRepository(SaleAttentionChargeOrm)) as unknown as SaleAttentionChargeRepository,
+  extraChargeRepository: new ExtraChargeRepositoryImpl(ds.getRepository(ExtraChargeOrm)) as unknown as ExtraChargeRepository,
   paymentRepository: new PaymentRepositoryImpl(ds.getRepository(PaymentOrm)) as unknown as PaymentRepository,
 });

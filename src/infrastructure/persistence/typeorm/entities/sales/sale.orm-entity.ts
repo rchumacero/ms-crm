@@ -7,25 +7,27 @@ export class SaleOrm extends BaseAuditColumns {
   @Generated('uuid')
   id!: string;
 
-  @Column({ name: 'person_id', nullable: true, type: 'uuid' })
-  personId?: string | null;
+  @Column({ name: 'vendor_id', type: 'uuid' })
+  vendorId!: string;
 
   @Column({ name: 'customer_id', type: 'uuid' })
   customerId!: string;
 
-  @Column({ name: 'sale_date', type: 'timestamp' })
+  @Column({ name: 'sale_date', type: 'date' })
   saleDate!: Date;
 
-  @Column({ name: 'customer_name', nullable: true, type: 'varchar' })
-  customerName?: string | null;
+  @Column({ name: 'customer_name', type: 'varchar', length: 100 })
+  customerName!: string;
 
-  @Column({ name: 'customer_document_number', nullable: true, type: 'varchar' })
-  customerDocumentNumber?: string | null;
+  @Column({ name: 'customer_document_number', type: 'varchar', length: 50 })
+  customerDocumentNumber!: string;
 
-  @Column({ name: 'status', type: 'varchar' })
+  @Column({ name: 'status', type: 'varchar', length: 30 })
   status!: string;
 
-  @Column({ name: 'payment_method_code', type: 'varchar' })
+  @Column({ name: 'payment_method_code', type: 'varchar', length: 30 })
   paymentMethodCode!: string;
 
+  @Column({ name: 'currency_code', type: 'varchar', length: 30 })
+  currencyCode!: string;
 }

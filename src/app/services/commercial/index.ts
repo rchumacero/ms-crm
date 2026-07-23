@@ -15,7 +15,6 @@ import {
   PictureRepository,
   ShoppingCartRepository,
   ShoppingCartDetailRepository,
-  ScheduleCollaboratorRepository,
   AttentionRepository,
   TaskRepository,
   ExpenseRepository,
@@ -46,6 +45,57 @@ export class CampaignService extends CrudService<any> {
   findCustom(vendorId: string) {
     return (this.repository as CampaignRepository).findCustom(vendorId);
   }
+
+  async findAvailableCategories(vendorId: string, date?: Date) {
+    const categoryCodes = await (this.repository as CampaignRepository).findAvailableCategories(vendorId, date);
+    if (!categoryCodes || categoryCodes.length === 0) {
+      return [];
+    }
+
+    const parameterUrl = process.env.MS_PARAMETER_URL || 'http://localhost:3101';
+    const batchUrl = `${parameterUrl}/api/value/transpose/filter/batch`;
+    const categoryMap = new Map<string, string>();
+
+    try {
+      const response = await fetch(batchUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify([{ fullCode: 'CRM/GEN/CAT' }]),
+      });
+
+      if (response.ok) {
+        const resJson = await response.json();
+        let parametersData: any[] = [];
+        if (Array.isArray(resJson)) {
+          const catParam = resJson.find((p: any) => p.fullCode === 'CRM/GEN/CAT');
+          if (catParam && catParam.data) {
+            parametersData = catParam.data;
+          }
+        } else if (resJson && typeof resJson === 'object') {
+          parametersData = resJson['CRM/GEN/CAT'] || [];
+        }
+
+        if (Array.isArray(parametersData)) {
+          parametersData.forEach((item: any) => {
+            if (item && item.code) {
+              categoryMap.set(item.code, item.name || item.description || item.code);
+            }
+          });
+        }
+      } else {
+        console.error(`Error calling ms-parameters batch endpoint: ${response.status}`);
+      }
+    } catch (error) {
+      console.error('Failed to fetch category descriptions from ms-parameters:', error);
+    }
+
+    return categoryCodes.map((code) => ({
+      code,
+      description: categoryMap.get(code) || code,
+    }));
+  }
 }
 export class CommercialProductService extends CrudService<any> {
   constructor(repository: CommercialProductRepository) {
@@ -54,6 +104,10 @@ export class CommercialProductService extends CrudService<any> {
 
   findByCampaignId(campaignId: string) {
     return (this.repository as CommercialProductRepository).findByCampaignId(campaignId);
+  }
+
+  findByCategoryCode(categoryCode: string, vendorId: string, date?: Date) {
+    return (this.repository as CommercialProductRepository).findByCategoryCode(categoryCode, vendorId, date);
   }
 }
 export class ContractService extends CrudService<any> {
@@ -75,6 +129,10 @@ export class CollaboratorService extends CrudService<any> {
   constructor(repository: CollaboratorRepository) {
     super(repository);
   }
+
+  findByCommercialProductId(commercialProductId: string) {
+    return (this.repository as CollaboratorRepository).findByCommercialProductId(commercialProductId);
+  }
 }
 export class PromoService extends CrudService<any> {
   constructor(repository: PromoRepository) {
@@ -84,6 +142,10 @@ export class PromoService extends CrudService<any> {
 export class CampaignProductService extends CrudService<any> {
   constructor(repository: CampaignProductRepository) {
     super(repository);
+  }
+
+  findByCommercialProductId(commercialProductId: string) {
+    return (this.repository as CampaignProductRepository).findByCommercialProductId(commercialProductId);
   }
 }
 export class ProductCustomVariableService extends CrudService<any> {
@@ -102,8 +164,91 @@ export class AttentionChargeService extends CrudService<any> {
   }
 }
 export class ScheduleService extends CrudService<any> {
-  constructor(repository: ScheduleRepository) {
+  constructor(
+    repository: ScheduleRepository,
+    private readonly commercialProductRepository: CommercialProductRepository,
+  ) {
     super(repository);
+  }
+
+  override async create(payload: any, userId?: string) {
+    if (payload.commercialProductId) {
+      try {
+        const commercialProduct = await this.commercialProductRepository.findById(payload.commercialProductId);
+        if (commercialProduct) {
+          const businessRulesUrl = process.env.MS_BUSINESS_RULES_URL || 'http://164.68.96.88:3108';
+          const evaluateUrl = `${businessRulesUrl}/api/business-rules/evaluate/SCHEDULE_CREATE`;
+          
+          const planInput = (commercialProduct.planScheduleCode || 'no').toLowerCase();
+          const timeBasedInput = (commercialProduct.timeBasedCode || 'no').toLowerCase();
+
+          const response = await fetch(evaluateUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              inputs: {
+                plan: planInput,
+                time_based: timeBasedInput,
+              },
+            }),
+          });
+
+          if (response.ok) {
+            const data: any = await response.json();
+            const statusResult = data?.outputs?.status || data?.outputs?.result || (typeof data?.outputs === 'string' ? data.outputs : null);
+            if (statusResult) {
+              payload.status = statusResult.toLowerCase();
+            }
+          } else {
+            console.error(`Error calling MS-BUSINESS_RULES evaluation: ${response.status}`);
+          }
+        }
+      } catch (error) {
+        console.error('Failed to evaluate status from business rules:', error);
+      }
+    }
+
+    const untilDate = payload.until ? new Date(payload.until) : null;
+    const initialPayload = { ...payload };
+    delete initialPayload.until;
+
+    const initialRecord = await this.repository.create(initialPayload, userId);
+    const createdRecords = [initialRecord];
+
+    if (untilDate) {
+      const from = new Date(payload.fromDate);
+      const to = new Date(payload.toDate);
+
+      const currentFrom = new Date(from);
+      const currentTo = new Date(to);
+
+      while (true) {
+        currentFrom.setDate(currentFrom.getDate() + 7);
+        currentTo.setDate(currentTo.getDate() + 7);
+
+        if (currentFrom > untilDate) {
+          break;
+        }
+
+        const repeatedPayload = {
+          ...initialPayload,
+          fromDate: new Date(currentFrom),
+          toDate: new Date(currentTo),
+        };
+        delete repeatedPayload.id;
+
+        const repeatedRecord = await this.repository.create(repeatedPayload, userId);
+        createdRecords.push(repeatedRecord);
+      }
+    }
+
+    return createdRecords.length === 1 ? createdRecords[0] : createdRecords;
+  }
+
+  findByCollaboratorId(collaboratorId: string) {
+    return (this.repository as ScheduleRepository).findByCollaboratorId(collaboratorId);
   }
 
   findByCommercialProductId(commercialProductId: string) {
@@ -125,12 +270,6 @@ export class ShoppingCartDetailService extends CrudService<any> {
     super(repository);
   }
 }
-export class ScheduleCollaboratorService extends CrudService<any> {
-  constructor(repository: ScheduleCollaboratorRepository) {
-    super(repository);
-  }
-}
-
 export class AttentionService extends CrudService<Attention> {
   constructor(private readonly attentionRepository: AttentionRepository) {
     super(attentionRepository);
