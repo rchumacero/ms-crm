@@ -28,8 +28,12 @@ services:
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3003,http://localhost:3000}
 
     networks:
-      - proxy-net
+      - nt_microservices
+      - nt_databases
+    restart: unless-stopped
 
 networks:
-  proxy-net:
+  nt_microservices:
+    external: true
+  nt_databases:
     external: true
