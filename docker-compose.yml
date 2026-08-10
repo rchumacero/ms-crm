@@ -1,37 +1,35 @@
 version: '3.8'
 
 services:
-  db:
-    image: postgres:17-alpine
-    container_name: kp-crm-db
-    restart: always
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres_password
-      POSTGRES_DB: dbqk
-    ports:
-      - "1100:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+  ms-crm:
+    # Imagen oficial proveniente de GitHub Container Registry
+    image: ghcr.io/${GITHUB_REPOSITORY}:${IMAGE_TAG:-latest}
 
-  api:
-    build: .
-    container_name: kp-crm-api
+    # Toma 'cont-kp-ms-crm-prod' o 'cont-kp-ms-crm-test' generado en el .env por Actions
+    container_name: ${CONTAINER_NAME:-cont-kp-ms-crm-prod}
+
     restart: always
+
     ports:
-      - "8002:8002"
+      - "${APP_EXTERNAL_PORT:-8002}:${APP_INTERNAL_PORT:-8002}"
+
     environment:
-      DB_HOST: db
-      DB_PORT: 5432
-      DB_USERNAME: postgres
-      DB_PASSWORD: postgres_password
-      DB_NAME: dbqk
+      # Conexión a Base de Datos (tomada desde Secrets vía .env)
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+
+      # Configuración de la aplicación NestJS
       NODE_ENV: production
-      APP_INTERNAL_PORT: 8002
-      API_PREFIX: api/v1
-      ALLOWED_ORIGINS: http://localhost:3003,http://localhost:3000
-    depends_on:
-      - db
+      PORT: ${APP_INTERNAL_PORT:-8002}
+      API_PREFIX: ${API_PREFIX:-api/v1}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3003,http://localhost:3000}
 
-volumes:
-  postgres_data:
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true
