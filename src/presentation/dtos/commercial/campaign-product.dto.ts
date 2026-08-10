@@ -1,11 +1,16 @@
-import { IsString, IsNumber, IsBoolean, IsDate, IsOptional, IsUUID } from 'class-validator';
-import { AuditDto } from '../base.dto';
+import {
+  IsString,
+  IsNumber,
+  IsBoolean,
+  IsDate,
+  IsOptional,
+  IsUUID,
+} from "class-validator";
+import { AuditDto } from "../base.dto";
 
 export class CreateCampaignProductDto extends AuditDto {
   @IsUUID()
   commercialProductId!: string;
-  @IsString()
-  productCode!: string;
   @IsOptional()
   @IsNumber()
   cost?: number | null;
@@ -15,10 +20,6 @@ export class CreateCampaignProductDto extends AuditDto {
   @IsOptional()
   @IsString()
   unitMeasureCode?: string | null;
-  @IsOptional()
-  @IsString()
-  configurationCode?: string | null;
-
   @IsOptional()
   @IsString()
   planScheduleCode?: string | null;
@@ -32,4 +33,4 @@ export class CreateCampaignProductDto extends AuditDto {
   itemCode?: string | null;
 }
 
-export class UpdateCampaignProductDto extends CreateCampaignProductDto { }
+export class UpdateCampaignProductDto extends CreateCampaignProductDto {}

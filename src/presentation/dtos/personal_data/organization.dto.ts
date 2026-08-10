@@ -1,6 +1,6 @@
-import { IsInt, IsOptional, IsString, IsUUID } from 'class-validator';
-import { Transform } from 'class-transformer';
-import { AuditDto } from '../base.dto';
+import { IsInt, IsNumber, IsOptional, IsString, IsUUID } from "class-validator";
+import { Transform } from "class-transformer";
+import { AuditDto } from "../base.dto";
 
 export class CreateOrganizationDto extends AuditDto {
   @IsUUID()
@@ -17,7 +17,7 @@ export class CreateOrganizationDto extends AuditDto {
   address?: string | null; // JSON: avenue, street, number, position coordinates
 
   @IsOptional()
-  @Transform(({ value }) => value === '' ? null : value)
+  @Transform(({ value }) => (value === "" ? null : value))
   @IsUUID()
   organizationId?: string | null; // self-referencing for hierarchical structures
 
@@ -36,15 +36,14 @@ export class CreateOrganizationDto extends AuditDto {
   @IsOptional()
   @IsString()
   type?: string | null;
+
+  @IsOptional()
+  @IsNumber()
+  latitude?: number | null;
+
+  @IsOptional()
+  @IsNumber()
+  longitude?: number | null;
 }
 
-
 export class UpdateOrganizationDto extends CreateOrganizationDto {}
-
-
-
-
-
-
-
-

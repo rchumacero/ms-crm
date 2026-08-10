@@ -1,5 +1,12 @@
-import { IsOptional, IsString, IsUUID, IsUrl, IsDateString, IsArray } from 'class-validator';
-import { AuditDto } from '../base.dto';
+import {
+  IsOptional,
+  IsString,
+  IsUUID,
+  IsUrl,
+  IsDateString,
+  IsArray,
+} from "class-validator";
+import { AuditDto } from "../base.dto";
 
 export class CreateInvitationDto extends AuditDto {
   @IsUUID()

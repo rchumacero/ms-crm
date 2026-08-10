@@ -1,4 +1,4 @@
-import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
+import { BaseAuditableEntity } from "../../../shared/entities/base-auditable.entity";
 
 export class Schedule extends BaseAuditableEntity {
   id!: string;
@@ -9,4 +9,6 @@ export class Schedule extends BaseAuditableEntity {
   toDate!: Date;
   status!: string;
   quantity?: number | null;
+  type?: string | null;
+  notes?: string | null;
 }

@@ -1,15 +1,15 @@
-import { config } from 'dotenv';
-import { resolve } from 'path';
-import { existsSync } from 'fs';
+import { config } from "dotenv";
+import { resolve } from "path";
+import { existsSync } from "fs";
 
 // Determinar el entorno (development, production, o por defecto)
-const env = process.env.NODE_ENV || 'development';
-const shouldOverrideEnv = env === 'development';
+const env = process.env.NODE_ENV || "development";
+const shouldOverrideEnv = env === "development";
 
 // Cargar variables de entorno según el entorno
 // Intenta cargar .env.{env} primero, luego .env como fallback
 const envFile = resolve(process.cwd(), `.env.${env}`);
-const defaultEnvFile = resolve(process.cwd(), '.env');
+const defaultEnvFile = resolve(process.cwd(), ".env");
 
 // Cargar archivo de entorno específico si existe
 if (existsSync(envFile)) {
@@ -23,11 +23,8 @@ if (existsSync(envFile)) {
   console.warn(`⚠ No .env file found. Using system environment variables.`);
 }
 
-if (env === 'development') {
+if (env === "development") {
   console.log(
     `ℹ Effective env: NODE_ENV=${process.env.NODE_ENV} PORT=${process.env.PORT} API_PREFIX=${process.env.API_PREFIX} PGHOST=${process.env.PGHOST} PGPORT=${process.env.PGPORT}`,
   );
 }
-
-
-

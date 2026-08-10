@@ -1,5 +1,5 @@
-import { IsInt, IsOptional, IsString, IsNumber, IsUUID } from 'class-validator';
-import { AuditDto } from '../base.dto';
+import { IsInt, IsOptional, IsString, IsNumber, IsUUID } from "class-validator";
+import { AuditDto } from "../base.dto";
 
 export class CreatePaymentMethodDto extends AuditDto {
   @IsUUID()
@@ -21,11 +21,3 @@ export class CreatePaymentMethodDto extends AuditDto {
 }
 
 export class UpdatePaymentMethodDto extends CreatePaymentMethodDto {}
-
-
-
-
-
-
-
-

@@ -1,10 +1,19 @@
-import { IsString, IsDate, IsUUID, IsArray, ValidateNested, ArrayMinSize, IsOptional, IsNumber } from 'class-validator';
-import { Type, Transform } from 'class-transformer';
-import { AuditDto } from '../base.dto';
+import {
+  IsString,
+  IsDate,
+  IsUUID,
+  IsArray,
+  ValidateNested,
+  ArrayMinSize,
+  IsOptional,
+  IsNumber,
+} from "class-validator";
+import { Type, Transform } from "class-transformer";
+import { AuditDto } from "../base.dto";
 
 export class CreateSaleDetailInputDto {
   @IsOptional()
-  @Transform(({ value }) => value === '' ? null : value)
+  @Transform(({ value }) => (value === "" ? null : value))
   @IsUUID()
   shoppingCartDetailId?: string | null;
 
@@ -99,6 +108,10 @@ export class CreateSaleDto extends AuditDto {
   @IsString()
   currencyCode!: string;
 
+  @IsOptional()
+  @IsString()
+  typePayment?: string | null;
+
   @IsArray()
   @ArrayMinSize(1)
   @ValidateNested({ each: true })
@@ -119,4 +132,3 @@ export class CreateSaleDto extends AuditDto {
 }
 
 export class UpdateSaleDto extends CreateSaleDto {}
-

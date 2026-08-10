@@ -1,5 +1,11 @@
-import { IsInt, IsOptional, IsString, IsDateString, IsUUID } from 'class-validator';
-import { AuditDto } from '../base.dto';
+import {
+  IsInt,
+  IsOptional,
+  IsString,
+  IsDateString,
+  IsUUID,
+} from "class-validator";
+import { AuditDto } from "../base.dto";
 
 export class CreateWorkExperienceDto extends AuditDto {
   @IsUUID()
@@ -26,11 +32,3 @@ export class CreateWorkExperienceDto extends AuditDto {
 }
 
 export class UpdateWorkExperienceDto extends CreateWorkExperienceDto {}
-
-
-
-
-
-
-
-

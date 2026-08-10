@@ -1,4 +1,4 @@
-import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
+import { BaseAuditableEntity } from "../../../shared/entities/base-auditable.entity";
 
 export class PersonDigitalContent extends BaseAuditableEntity {
   id!: string;
@@ -7,11 +7,3 @@ export class PersonDigitalContent extends BaseAuditableEntity {
   priority!: number | null;
   type!: string; // small_logo, logo, big_logo, icon, image
 }
-
-
-
-
-
-
-
-

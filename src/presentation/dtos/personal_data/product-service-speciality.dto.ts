@@ -1,5 +1,5 @@
-import { IsInt, IsString } from 'class-validator';
-import { AuditDto } from '../base.dto';
+import { IsInt, IsString } from "class-validator";
+import { AuditDto } from "../base.dto";
 
 export class CreateProductServiceSpecialityDto extends AuditDto {
   @IsInt()
@@ -10,11 +10,3 @@ export class CreateProductServiceSpecialityDto extends AuditDto {
 }
 
 export class UpdateProductServiceSpecialityDto extends CreateProductServiceSpecialityDto {}
-
-
-
-
-
-
-
-

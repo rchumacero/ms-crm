@@ -1,5 +1,5 @@
-import { IsOptional, IsString, IsInt, IsUUID } from 'class-validator';
-import { AuditDto } from '../base.dto';
+import { IsOptional, IsString, IsInt, IsUUID } from "class-validator";
+import { AuditDto } from "../base.dto";
 
 export class CreateTaskDigitalContentDto extends AuditDto {
   @IsUUID()

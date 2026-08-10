@@ -1,5 +1,12 @@
-import { IsEnum, IsInt, IsOptional, IsString, IsDateString, IsUUID } from 'class-validator';
-import { AuditDto } from '../base.dto';
+import {
+  IsEnum,
+  IsInt,
+  IsOptional,
+  IsString,
+  IsDateString,
+  IsUUID,
+} from "class-validator";
+import { AuditDto } from "../base.dto";
 
 export class CreatePersonDto extends AuditDto {
   @IsOptional()
@@ -38,8 +45,8 @@ export class CreatePersonDto extends AuditDto {
   @IsString()
   gender?: string | null;
 
-  @IsEnum(['person', 'company'])
-  type!: 'person' | 'company';
+  @IsEnum(["person", "company"])
+  type!: "person" | "company";
 
   @IsOptional()
   @IsString()
@@ -55,11 +62,3 @@ export class UpdatePersonDto extends CreatePersonDto {}
 export class PersonResponseDto extends CreatePersonDto {
   completeName?: string | null;
 }
-
-
-
-
-
-
-
-

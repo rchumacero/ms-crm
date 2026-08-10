@@ -1,28 +1,27 @@
-import { Column, Entity, Generated, PrimaryColumn } from 'typeorm';
-import { BaseAuditColumns } from '../base-audit.columns';
+import { Column, Entity, Generated, PrimaryColumn } from "typeorm";
+import { BaseAuditColumns } from "../base-audit.columns";
 
-@Entity({ name: 'tproduct_custom_variable' })
+@Entity({ name: "tcrm_product_custom_variable" })
 export class ProductCustomVariableOrm extends BaseAuditColumns {
-  @PrimaryColumn({ type: 'uuid' })
-  @Generated('uuid')
+  @PrimaryColumn({ type: "uuid" })
+  @Generated("uuid")
   id!: string;
 
-  @Column({ name: 'campaign_product_id', type: 'uuid' })
+  @Column({ name: "campaign_product_id", type: "uuid" })
   campaignProductId!: string;
 
-  @Column({ name: 'name', type: 'varchar' })
+  @Column({ name: "name", type: "varchar" })
   name!: string;
 
-  @Column({ name: 'value', type: 'varchar' })
+  @Column({ name: "value", type: "varchar" })
   value!: string;
 
-   @Column({ name: 'order', nullable: true, type: 'int' })
+  @Column({ name: "order", nullable: true, type: "int" })
   order?: number | null;
 
-  @Column({ name: 'type', type: 'varchar' })
+  @Column({ name: "type", type: "varchar" })
   type!: string;
 
-  @Column({ name: 'parameter_code', nullable: true, type: 'varchar' })
+  @Column({ name: "parameter_code", nullable: true, type: "varchar" })
   parameterCode?: string | null;
-
 }

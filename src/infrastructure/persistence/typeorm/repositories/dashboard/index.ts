@@ -1,6 +1,6 @@
-import { DataSource, Repository } from 'typeorm';
-import { PersonOrm } from '../../entities/personal_data/person.orm-entity';
-import { DashboardRepository } from '../../../../../domain/repositories/dashboard';
+import { DataSource, Repository } from "typeorm";
+import { PersonOrm } from "../../entities/personal_data/person.orm-entity";
+import { DashboardRepository } from "../../../../../domain/repositories/dashboard";
 
 export class DashboardRepositoryImpl implements DashboardRepository {
   private readonly personRepo: Repository<PersonOrm>;
@@ -12,7 +12,7 @@ export class DashboardRepositoryImpl implements DashboardRepository {
   async getSummaryByType(vendorId: string): Promise<any[]> {
     const query = `
       SELECT type, COUNT(*)::int as count 
-      FROM tperson 
+      FROM tcrm_person 
       WHERE vendor_id = $1 
       GROUP BY type
     `;
@@ -32,7 +32,7 @@ export class DashboardRepositoryImpl implements DashboardRepository {
         COUNT(*) as count
       FROM (
         SELECT EXTRACT(YEAR FROM AGE(birthdate)) as age 
-        FROM tperson 
+        FROM tcrm_person 
         WHERE vendor_id = $1 AND type = 'nat' AND birthdate IS NOT NULL
       ) as sub
       GROUP BY range
@@ -53,7 +53,7 @@ export class DashboardRepositoryImpl implements DashboardRepository {
         COUNT(*) as count
       FROM (
         SELECT EXTRACT(YEAR FROM AGE(birthdate)) as age 
-        FROM tperson 
+        FROM tcrm_person 
         WHERE vendor_id = $1 AND type = 'leg' AND birthdate IS NOT NULL
       ) as sub
       GROUP BY range

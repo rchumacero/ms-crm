@@ -1,22 +1,21 @@
-import { Column, Entity, Generated, PrimaryColumn } from 'typeorm';
-import { BaseAuditColumns } from '../base-audit.columns';
+import { Column, Entity, Generated, PrimaryColumn } from "typeorm";
+import { BaseAuditColumns } from "../base-audit.columns";
 
-@Entity({ name: 'tpos_ticket' })
+@Entity({ name: "tcrm_pos_ticket" })
 export class PosTicketOrm extends BaseAuditColumns {
-  @PrimaryColumn({ type: 'uuid' })
-  @Generated('uuid')
+  @PrimaryColumn({ type: "uuid" })
+  @Generated("uuid")
   id!: string;
 
-  @Column({ name: 'organization_id', type: 'uuid' })
+  @Column({ name: "organization_id", type: "uuid" })
   organizationId!: string;
 
-  @Column({ name: 'customer_ticket_id', type: 'uuid' })
+  @Column({ name: "customer_ticket_id", type: "uuid" })
   customerTicketId!: string;
 
-  @Column({ name: 'status', type: 'varchar' })
+  @Column({ name: "status", type: "varchar" })
   status!: string;
 
-  @Column({ name: 'attention_date', type: 'timestamp' })
+  @Column({ name: "attention_date", type: "timestamp" })
   attentionDate!: Date;
-
 }

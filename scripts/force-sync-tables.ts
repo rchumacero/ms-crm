@@ -50,17 +50,17 @@ async function forceSyncTables() {
       SELECT table_name 
       FROM information_schema.tables 
       WHERE table_schema = 'public' 
-      AND table_name LIKE 't%'
+      AND table_name LIKE 'tcrm_%'
       ORDER BY table_name;
     `);
     
-    console.log('\n📊 Tables with "t" prefix found:');
+    console.log('\n📊 Tables with "tcrm_" prefix found:');
     if (tables.length > 0) {
       tables.forEach((table: any) => {
         console.log(`  ✓ ${table.table_name}`);
       });
     } else {
-      console.log('  ⚠ No tables found with "t" prefix');
+      console.log('  ⚠ No tables found with "tcrm_" prefix');
     }
     
     await queryRunner.release();

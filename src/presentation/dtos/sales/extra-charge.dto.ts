@@ -1,5 +1,5 @@
-import { IsString, IsNumber, IsUUID } from 'class-validator';
-import { AuditDto } from '../base.dto';
+import { IsString, IsNumber, IsUUID } from "class-validator";
+import { AuditDto } from "../base.dto";
 
 export class CreateExtraChargeDto extends AuditDto {
   @IsUUID()

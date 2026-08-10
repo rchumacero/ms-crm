@@ -1,21 +1,25 @@
-import { StateAction, StateMachineConfig } from './state-machine.interfaces';
+import { StateAction, StateMachineConfig } from "./state-machine.interfaces";
 
 export class StateMachine {
   constructor(private readonly config: StateMachineConfig) {}
 
-  getNextState(currentState: string, action: StateAction, targetState?: string): string {
-    if (this.isFinalState(currentState) && action !== 'annul') {
+  getNextState(
+    currentState: string,
+    action: StateAction,
+    targetState?: string,
+  ): string {
+    if (this.isFinalState(currentState) && action !== "annul") {
       throw new Error(`Cannot transition from final state: ${currentState}`);
     }
 
     switch (action) {
-      case 'forward':
+      case "forward":
         return this.calculateForward(currentState);
-      case 'back':
+      case "back":
         return this.calculateBack(currentState);
-      case 'jump':
+      case "jump":
         return this.calculateJump(currentState, targetState);
-      case 'annul':
+      case "annul":
         return this.calculateAnnul(currentState);
       default:
         throw new Error(`Unknown action: ${action}`);
@@ -24,14 +28,21 @@ export class StateMachine {
 
   private calculateForward(current: string): string {
     // If specific transitions are defined, use the first one as default "forward"
-    if (this.config.transitions[current] && this.config.transitions[current].length > 0) {
+    if (
+      this.config.transitions[current] &&
+      this.config.transitions[current].length > 0
+    ) {
       // Filter out ANNULLED from default forward if possible
-      const nextStates = this.config.transitions[current].filter(s => s !== this.config.annulState);
+      const nextStates = this.config.transitions[current].filter(
+        (s) => s !== this.config.annulState,
+      );
       if (nextStates.length > 0) return nextStates[0];
     }
 
     // Fallback to linear sequence in 'states' array
-    const currentIndex = this.config.states.findIndex(s => s.code === current);
+    const currentIndex = this.config.states.findIndex(
+      (s) => s.code === current,
+    );
     if (currentIndex === -1 || currentIndex === this.config.states.length - 1) {
       throw new Error(`No forward state possible from ${current}`);
     }
@@ -39,7 +50,9 @@ export class StateMachine {
   }
 
   private calculateBack(current: string): string {
-    const currentIndex = this.config.states.findIndex(s => s.code === current);
+    const currentIndex = this.config.states.findIndex(
+      (s) => s.code === current,
+    );
     if (currentIndex <= 0) {
       throw new Error(`No back state possible from ${current}`);
     }
@@ -47,14 +60,20 @@ export class StateMachine {
   }
 
   private calculateJump(current: string, target?: string): string {
-    if (!target) throw new Error('Target state is required for jump action');
+    if (!target) throw new Error("Target state is required for jump action");
 
-    const targetExists = this.config.states.some(s => s.code === target);
-    if (!targetExists) throw new Error(`Target state ${target} does not exist for entity ${this.config.entity}`);
+    const targetExists = this.config.states.some((s) => s.code === target);
+    if (!targetExists)
+      throw new Error(
+        `Target state ${target} does not exist for entity ${this.config.entity}`,
+      );
 
     // Check if transition is explicitly allowed
     const allowedTransitions = this.config.transitions[current] || [];
-    if (!allowedTransitions.includes(target) && !this.isLinearNext(current, target)) {
+    if (
+      !allowedTransitions.includes(target) &&
+      !this.isLinearNext(current, target)
+    ) {
       throw new Error(`Transition from ${current} to ${target} is not allowed`);
     }
 
@@ -63,7 +82,9 @@ export class StateMachine {
 
   private calculateAnnul(current: string): string {
     if (!this.config.allowAnnul) {
-      throw new Error(`Annulling is not allowed for entity ${this.config.entity}`);
+      throw new Error(
+        `Annulling is not allowed for entity ${this.config.entity}`,
+      );
     }
     return this.config.annulState;
   }
@@ -73,8 +94,10 @@ export class StateMachine {
   }
 
   private isLinearNext(current: string, target: string): boolean {
-    const currentIndex = this.config.states.findIndex(s => s.code === current);
-    const targetIndex = this.config.states.findIndex(s => s.code === target);
+    const currentIndex = this.config.states.findIndex(
+      (s) => s.code === current,
+    );
+    const targetIndex = this.config.states.findIndex((s) => s.code === target);
     return targetIndex === currentIndex + 1;
   }
 }

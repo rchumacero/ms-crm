@@ -1,4 +1,4 @@
-import { IsOptional, IsString, IsDateString } from 'class-validator';
+import { IsOptional, IsString, IsDateString } from "class-validator";
 
 export class AuditDto {
   @IsOptional()
@@ -25,11 +25,3 @@ export class AuditDto {
   @IsDateString()
   deletedAt?: string | null;
 }
-
-
-
-
-
-
-
-

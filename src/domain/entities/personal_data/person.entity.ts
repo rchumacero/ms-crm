@@ -1,4 +1,4 @@
-import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
+import { BaseAuditableEntity } from "../../../shared/entities/base-auditable.entity";
 
 export class Person extends BaseAuditableEntity {
   id!: string;
@@ -11,15 +11,7 @@ export class Person extends BaseAuditableEntity {
   surname3!: string | null;
   birthdate!: Date | null;
   gender!: string | null;
-  type!: 'person' | 'company';
+  type!: "person" | "company";
   cityOrigin!: string | null;
   vendorId?: string | null;
 }
-
-
-
-
-
-
-
-

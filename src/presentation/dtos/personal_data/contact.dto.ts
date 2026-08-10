@@ -1,5 +1,5 @@
-import { IsInt, IsOptional, IsString, IsUUID } from 'class-validator';
-import { AuditDto } from '../base.dto';
+import { IsInt, IsOptional, IsString, IsUUID } from "class-validator";
+import { AuditDto } from "../base.dto";
 
 export class CreateContactDto extends AuditDto {
   @IsUUID()
@@ -17,11 +17,3 @@ export class CreateContactDto extends AuditDto {
 }
 
 export class UpdateContactDto extends CreateContactDto {}
-
-
-
-
-
-
-
-

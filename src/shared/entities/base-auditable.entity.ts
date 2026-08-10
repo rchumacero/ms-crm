@@ -6,11 +6,3 @@ export abstract class BaseAuditableEntity {
   deletedBy!: string | null;
   deletedAt!: Date | null;
 }
-
-
-
-
-
-
-
-

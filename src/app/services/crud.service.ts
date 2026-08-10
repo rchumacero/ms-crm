@@ -1,4 +1,4 @@
-import { CrudRepository } from '../../domain/repositories/personal_data';
+import { CrudRepository } from "../../domain/repositories/personal_data";
 
 export class CrudService<T> {
   constructor(protected readonly repository: CrudRepository<T>) {}

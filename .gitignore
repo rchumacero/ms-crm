@@ -38,6 +38,8 @@ lerna-debug.log*
 .env
 .env.local
 .env.*.local
+.env.*
+
 # Allow .env.example files to be tracked
 !.env.example
 !.env.development.example

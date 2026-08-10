@@ -1,26 +1,33 @@
-import { Column, Entity, Generated, PrimaryColumn, ManyToOne, JoinColumn } from 'typeorm';
-import { BaseAuditColumns } from '../base-audit.columns';
-import { TaskOrm } from './task.orm-entity';
+import {
+  Column,
+  Entity,
+  Generated,
+  PrimaryColumn,
+  ManyToOne,
+  JoinColumn,
+} from "typeorm";
+import { BaseAuditColumns } from "../base-audit.columns";
+import { TaskOrm } from "./task.orm-entity";
 
-@Entity({ name: 'ttask_digital_content' })
+@Entity({ name: "tcrm_task_digital_content" })
 export class TaskDigitalContentOrm extends BaseAuditColumns {
-  @PrimaryColumn({ type: 'uuid' })
-  @Generated('uuid')
+  @PrimaryColumn({ type: "uuid" })
+  @Generated("uuid")
   id!: string;
 
-  @Column({ name: 'task_id', type: 'uuid' })
+  @Column({ name: "task_id", type: "uuid" })
   taskId!: string;
 
   @ManyToOne(() => TaskOrm)
-  @JoinColumn({ name: 'task_id' })
+  @JoinColumn({ name: "task_id" })
   task!: TaskOrm;
 
-  @Column({ name: 'digital_content_code', nullable: true, type: 'varchar' })
+  @Column({ name: "digital_content_code", nullable: true, type: "varchar" })
   digitalContentCode!: string | null;
 
-  @Column({ nullable: true, type: 'integer' })
+  @Column({ nullable: true, type: "integer" })
   priority!: number | null;
 
-  @Column({ nullable: true, type: 'varchar' })
+  @Column({ nullable: true, type: "varchar" })
   type!: string | null;
 }

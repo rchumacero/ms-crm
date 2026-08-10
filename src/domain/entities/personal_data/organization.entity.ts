@@ -1,4 +1,4 @@
-import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
+import { BaseAuditableEntity } from "../../../shared/entities/base-auditable.entity";
 
 export class Organization extends BaseAuditableEntity {
   id!: string;
@@ -11,4 +11,6 @@ export class Organization extends BaseAuditableEntity {
   ticketMethodCode!: string | null; //FIFO, SCH schedule, ...
   ticketCounter!: number | null; //Contador de tickets, deberia ser reiniciado cada dia
   type!: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
 }

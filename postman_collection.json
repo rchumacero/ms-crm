@@ -11,6 +11,135 @@
             "name": "Personal Data",
             "item": [
                 {
+                    "name": "Addresses",
+                    "item": [
+                        {
+                            "name": "Get all Addresses",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{baseUrl}}/addresses",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "addresses"
+                                    ]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Get Address",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{baseUrl}}/addresses/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "addresses",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Create Address",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"personId\": \"acf92a4e-c4a1-4a21-a51b-cca2b8723fa2\",\n    \"name\": \"Home\",\n    \"description\": \"My home address\",\n    \"latitude\": -16.50000000,\n    \"longitude\": -68.15000000,\n    \"priority\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/addresses",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "addresses"
+                                    ]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Update Address",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"name\": \"Home Updated\",\n    \"description\": \"My updated home address\",\n    \"latitude\": -16.50000000,\n    \"longitude\": -68.15000000,\n    \"priority\": 1\n}"
+                                },
+                                "url": {
+                                    "raw": "{{baseUrl}}/addresses/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "addresses",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Delete Address",
+                            "request": {
+                                "method": "DELETE",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{baseUrl}}/addresses/:id",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "addresses",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            },
+                            "response": []
+                        }
+                    ]
+                },
+                {
                     "name": "CommunicationChannels",
                     "item": [
                         {
@@ -1559,6 +1688,31 @@
                             "response": []
                         },
                         {
+                            "name": "Get Person Addresses",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{baseUrl}}/persons/:id/addresses",
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "path": [
+                                        "persons",
+                                        ":id",
+                                        "addresses"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "3"
+                                        }
+                                    ]
+                                }
+                            },
+                            "response": []
+                        },
+                        {
                             "name": "Create Person",
                             "request": {
                                 "method": "POST",
@@ -2846,7 +3000,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"productCode\": \"sample_productCode\",\n    \"cost\": 1,\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\",\n    \"configurationCode\": \"sample_configurationCode\"\n}"
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"cost\": 1,\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\"\n}"
                                 },
                                 "url": {
                                     "raw": "{{baseUrl}}/campaign-products",
@@ -2872,7 +3026,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"productCode\": \"sample_productCode\",\n    \"cost\": 1,\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\",\n    \"configurationCode\": \"sample_configurationCode\"\n}"
+                                    "raw": "{\n    \"commercialProductId\": 1,\n    \"cost\": 1,\n    \"quantity\": 1,\n    \"unitMeasureCode\": \"sample_unitMeasureCode\"\n}"
                                 },
                                 "url": {
                                     "raw": "{{baseUrl}}/campaign-products/:id",

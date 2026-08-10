@@ -1,4 +1,4 @@
-import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
+import { BaseAuditableEntity } from "../../../shared/entities/base-auditable.entity";
 
 export class WorkExperience extends BaseAuditableEntity {
   id!: string;
@@ -9,11 +9,3 @@ export class WorkExperience extends BaseAuditableEntity {
   fromDate!: Date | null;
   toDate!: Date | null;
 }
-
-
-
-
-
-
-
-

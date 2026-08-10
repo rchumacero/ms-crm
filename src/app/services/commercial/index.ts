@@ -1,4 +1,4 @@
-import { CrudService } from '../crud.service';
+import { CrudService } from "../crud.service";
 import {
   CampaignRepository,
   CommercialProductRepository,
@@ -21,13 +21,13 @@ import {
   FormDataRepository,
   ForwardRepository,
   TaskDigitalContentRepository,
-} from '../../../domain/repositories/commercial';
-import { Attention } from '../../../domain/entities/commercial/attention.entity';
-import { Task } from '../../../domain/entities/commercial/task.entity';
-import { Expense } from '../../../domain/entities/commercial/expense.entity';
-import { FormData } from '../../../domain/entities/commercial/form-data.entity';
-import { Forward } from '../../../domain/entities/commercial/forward.entity';
-import { TaskDigitalContent } from '../../../domain/entities/commercial/task-digital-content.entity';
+} from "../../../domain/repositories/commercial";
+import { Attention } from "../../../domain/entities/commercial/attention.entity";
+import { Task } from "../../../domain/entities/commercial/task.entity";
+import { Expense } from "../../../domain/entities/commercial/expense.entity";
+import { FormData } from "../../../domain/entities/commercial/form-data.entity";
+import { Forward } from "../../../domain/entities/commercial/forward.entity";
+import { TaskDigitalContent } from "../../../domain/entities/commercial/task-digital-content.entity";
 
 export class CampaignService extends CrudService<any> {
   constructor(repository: CampaignRepository) {
@@ -47,48 +47,61 @@ export class CampaignService extends CrudService<any> {
   }
 
   async findAvailableCategories(vendorId: string, date?: Date) {
-    const categoryCodes = await (this.repository as CampaignRepository).findAvailableCategories(vendorId, date);
+    const categoryCodes = await (
+      this.repository as CampaignRepository
+    ).findAvailableCategories(vendorId, date);
     if (!categoryCodes || categoryCodes.length === 0) {
       return [];
     }
 
-    const parameterUrl = process.env.MS_PARAMETER_URL || 'http://localhost:3101';
+    const parameterUrl =
+      process.env.MS_PARAMETER_URL || "http://localhost:3101";
     const batchUrl = `${parameterUrl}/api/value/transpose/filter/batch`;
     const categoryMap = new Map<string, string>();
 
     try {
       const response = await fetch(batchUrl, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify([{ fullCode: 'CRM/GEN/CAT' }]),
+        body: JSON.stringify([{ fullCode: "CRM/GEN/CAT" }]),
       });
 
       if (response.ok) {
         const resJson = await response.json();
         let parametersData: any[] = [];
         if (Array.isArray(resJson)) {
-          const catParam = resJson.find((p: any) => p.fullCode === 'CRM/GEN/CAT');
+          const catParam = resJson.find(
+            (p: any) => p.fullCode === "CRM/GEN/CAT",
+          );
           if (catParam && catParam.data) {
             parametersData = catParam.data;
           }
-        } else if (resJson && typeof resJson === 'object') {
-          parametersData = resJson['CRM/GEN/CAT'] || [];
+        } else if (resJson && typeof resJson === "object") {
+          parametersData = resJson["CRM/GEN/CAT"] || [];
         }
 
         if (Array.isArray(parametersData)) {
           parametersData.forEach((item: any) => {
             if (item && item.code) {
-              categoryMap.set(item.code, item.name || item.description || item.code);
+              categoryMap.set(
+                item.code,
+                item.name || item.description || item.code,
+              );
             }
           });
         }
       } else {
-        console.error(`Error calling ms-parameters batch endpoint: ${response.status}`);
+        console.error(
+          `Error calling ms-parameters batch endpoint: ${response.status}`,
+        );
       }
     } catch (error) {
-      console.error('Failed to fetch category descriptions from ms-parameters:', error);
+      console.error(
+        "Failed to fetch category descriptions from ms-parameters:",
+        error,
+      );
     }
 
     return categoryCodes.map((code) => ({
@@ -103,11 +116,17 @@ export class CommercialProductService extends CrudService<any> {
   }
 
   findByCampaignId(campaignId: string) {
-    return (this.repository as CommercialProductRepository).findByCampaignId(campaignId);
+    return (this.repository as CommercialProductRepository).findByCampaignId(
+      campaignId,
+    );
   }
 
   findByCategoryCode(categoryCode: string, vendorId: string, date?: Date) {
-    return (this.repository as CommercialProductRepository).findByCategoryCode(categoryCode, vendorId, date);
+    return (this.repository as CommercialProductRepository).findByCategoryCode(
+      categoryCode,
+      vendorId,
+      date,
+    );
   }
 }
 export class ContractService extends CrudService<any> {
@@ -131,7 +150,9 @@ export class CollaboratorService extends CrudService<any> {
   }
 
   findByCommercialProductId(commercialProductId: string) {
-    return (this.repository as CollaboratorRepository).findByCommercialProductId(commercialProductId);
+    return (
+      this.repository as CollaboratorRepository
+    ).findByCommercialProductId(commercialProductId);
   }
 }
 export class PromoService extends CrudService<any> {
@@ -145,7 +166,9 @@ export class CampaignProductService extends CrudService<any> {
   }
 
   findByCommercialProductId(commercialProductId: string) {
-    return (this.repository as CampaignProductRepository).findByCommercialProductId(commercialProductId);
+    return (
+      this.repository as CampaignProductRepository
+    ).findByCommercialProductId(commercialProductId);
   }
 }
 export class ProductCustomVariableService extends CrudService<any> {
@@ -174,18 +197,26 @@ export class ScheduleService extends CrudService<any> {
   override async create(payload: any, userId?: string) {
     if (payload.commercialProductId) {
       try {
-        const commercialProduct = await this.commercialProductRepository.findById(payload.commercialProductId);
+        const commercialProduct =
+          await this.commercialProductRepository.findById(
+            payload.commercialProductId,
+          );
         if (commercialProduct) {
-          const businessRulesUrl = process.env.MS_BUSINESS_RULES_URL || 'http://164.68.96.88:3108';
+          const businessRulesUrl =
+            process.env.MS_BUSINESS_RULES_URL || "http://164.68.96.88:3108";
           const evaluateUrl = `${businessRulesUrl}/api/business-rules/evaluate/SCHEDULE_CREATE`;
-          
-          const planInput = (commercialProduct.planScheduleCode || 'no').toLowerCase();
-          const timeBasedInput = (commercialProduct.timeBasedCode || 'no').toLowerCase();
+
+          const planInput = (
+            commercialProduct.planScheduleCode || "no"
+          ).toLowerCase();
+          const timeBasedInput = (
+            commercialProduct.timeBasedCode || "no"
+          ).toLowerCase();
 
           const response = await fetch(evaluateUrl, {
-            method: 'POST',
+            method: "POST",
             headers: {
-              'Content-Type': 'application/json',
+              "Content-Type": "application/json",
             },
             body: JSON.stringify({
               inputs: {
@@ -197,16 +228,21 @@ export class ScheduleService extends CrudService<any> {
 
           if (response.ok) {
             const data: any = await response.json();
-            const statusResult = data?.outputs?.status || data?.outputs?.result || (typeof data?.outputs === 'string' ? data.outputs : null);
+            const statusResult =
+              data?.outputs?.status ||
+              data?.outputs?.result ||
+              (typeof data?.outputs === "string" ? data.outputs : null);
             if (statusResult) {
               payload.status = statusResult.toLowerCase();
             }
           } else {
-            console.error(`Error calling MS-BUSINESS_RULES evaluation: ${response.status}`);
+            console.error(
+              `Error calling MS-BUSINESS_RULES evaluation: ${response.status}`,
+            );
           }
         }
       } catch (error) {
-        console.error('Failed to evaluate status from business rules:', error);
+        console.error("Failed to evaluate status from business rules:", error);
       }
     }
 
@@ -239,7 +275,10 @@ export class ScheduleService extends CrudService<any> {
         };
         delete repeatedPayload.id;
 
-        const repeatedRecord = await this.repository.create(repeatedPayload, userId);
+        const repeatedRecord = await this.repository.create(
+          repeatedPayload,
+          userId,
+        );
         createdRecords.push(repeatedRecord);
       }
     }
@@ -248,11 +287,15 @@ export class ScheduleService extends CrudService<any> {
   }
 
   findByCollaboratorId(collaboratorId: string) {
-    return (this.repository as ScheduleRepository).findByCollaboratorId(collaboratorId);
+    return (this.repository as ScheduleRepository).findByCollaboratorId(
+      collaboratorId,
+    );
   }
 
   findByCommercialProductId(commercialProductId: string) {
-    return (this.repository as ScheduleRepository).findByCommercialProductId(commercialProductId);
+    return (this.repository as ScheduleRepository).findByCommercialProductId(
+      commercialProductId,
+    );
   }
 }
 export class PictureService extends CrudService<any> {
@@ -325,7 +368,9 @@ export class ForwardService extends CrudService<Forward> {
 }
 
 export class TaskDigitalContentService extends CrudService<TaskDigitalContent> {
-  constructor(private readonly taskDigitalContentRepository: TaskDigitalContentRepository) {
+  constructor(
+    private readonly taskDigitalContentRepository: TaskDigitalContentRepository,
+  ) {
     super(taskDigitalContentRepository);
   }
 

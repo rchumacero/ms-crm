@@ -1,5 +1,12 @@
-import { IsString, IsNumber, IsBoolean, IsDate, IsOptional, IsUUID } from 'class-validator';
-import { AuditDto } from '../base.dto';
+import {
+  IsString,
+  IsNumber,
+  IsBoolean,
+  IsDate,
+  IsOptional,
+  IsUUID,
+} from "class-validator";
+import { AuditDto } from "../base.dto";
 
 export class CreateShoppingCartDetailDto extends AuditDto {
   @IsUUID()

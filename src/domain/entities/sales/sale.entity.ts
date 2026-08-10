@@ -1,4 +1,4 @@
-import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
+import { BaseAuditableEntity } from "../../../shared/entities/base-auditable.entity";
 
 export class Sale extends BaseAuditableEntity {
   id!: string;
@@ -10,4 +10,5 @@ export class Sale extends BaseAuditableEntity {
   status!: string;
   paymentMethodCode!: string;
   currencyCode!: string;
+  typePayment?: string | null;
 }

@@ -13,7 +13,7 @@ export interface StateMachineConfig {
   transitions: Record<string, string[]>;
 }
 
-export type StateAction = 'forward' | 'back' | 'jump' | 'annul';
+export type StateAction = "forward" | "back" | "jump" | "annul";
 
 export interface TransitionRequest {
   entity: string;

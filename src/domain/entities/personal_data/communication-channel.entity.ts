@@ -1,4 +1,4 @@
-import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
+import { BaseAuditableEntity } from "../../../shared/entities/base-auditable.entity";
 
 export class CommunicationChannel extends BaseAuditableEntity {
   id!: string;
@@ -8,10 +8,3 @@ export class CommunicationChannel extends BaseAuditableEntity {
   priority!: number | null;
   kind!: string | null;
 }
-
-
-
-
-
-
-

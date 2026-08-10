@@ -1,34 +1,33 @@
-import { Column, Entity, Generated, JoinColumn, ManyToOne, PrimaryColumn } from 'typeorm';
-import { BaseAuditColumns } from '../base-audit.columns';
-import { PersonOrm } from './person.orm-entity';
+import {
+  Column,
+  Entity,
+  Generated,
+  JoinColumn,
+  ManyToOne,
+  PrimaryColumn,
+} from "typeorm";
+import { BaseAuditColumns } from "../base-audit.columns";
+import { PersonOrm } from "./person.orm-entity";
 
-@Entity({ name: 'tperson_digital_content' })
+@Entity({ name: "tcrm_person_digital_content" })
 export class PersonDigitalContentOrm extends BaseAuditColumns {
-  @PrimaryColumn({ type: 'uuid' })
-  @Generated('uuid')
+  @PrimaryColumn({ type: "uuid" })
+  @Generated("uuid")
   id!: string;
 
-  @Column({ name: 'person_id', type: 'uuid' })
+  @Column({ name: "person_id", type: "uuid" })
   personId!: string;
 
   @ManyToOne(() => PersonOrm, (p) => p.digitalContents)
-  @JoinColumn({ name: 'person_id' })
+  @JoinColumn({ name: "person_id" })
   person!: PersonOrm;
 
-  @Column({ name: 'digital_content_code', type: 'varchar' })
+  @Column({ name: "digital_content_code", type: "varchar" })
   digitalContentCode!: string;
 
-  @Column({ nullable: true, type: 'int' })
+  @Column({ nullable: true, type: "int" })
   priority!: number | null;
 
-  @Column({ type: 'varchar' })
+  @Column({ type: "varchar" })
   type!: string; // small_logo, logo, big_logo, icon, image
 }
-
-
-
-
-
-
-
-

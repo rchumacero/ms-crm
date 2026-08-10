@@ -1,5 +1,5 @@
-import { IsOptional, IsString, IsUUID, IsObject } from 'class-validator';
-import { AuditDto } from '../base.dto';
+import { IsOptional, IsString, IsUUID, IsObject } from "class-validator";
+import { AuditDto } from "../base.dto";
 
 export class CreateFormDataDto extends AuditDto {
   @IsUUID()

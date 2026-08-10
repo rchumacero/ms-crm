@@ -45,7 +45,7 @@ async function dropAndRecreateTables() {
     console.log('✓ New tables created successfully');
     
     console.log('\n=== Database Reset Complete ===\n');
-    console.log('All tables have been recreated with the new naming convention (t* prefix)');
+    console.log('All tables have been recreated with the new naming convention (tcrm_ prefix)');
     
   } catch (error) {
     console.error('\n✗ Error:', error);

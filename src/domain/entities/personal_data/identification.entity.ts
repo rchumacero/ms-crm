@@ -1,4 +1,4 @@
-import { BaseAuditableEntity } from '../../../shared/entities/base-auditable.entity';
+import { BaseAuditableEntity } from "../../../shared/entities/base-auditable.entity";
 
 export class Identification extends BaseAuditableEntity {
   id!: string;
@@ -9,11 +9,3 @@ export class Identification extends BaseAuditableEntity {
   sufix!: string | null;
   priority!: number | null;
 }
-
-
-
-
-
-
-
-

@@ -3,20 +3,20 @@ import {
   NestInterceptor,
   ExecutionContext,
   CallHandler,
-} from '@nestjs/common';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
-import * as moment from 'moment-timezone';
+} from "@nestjs/common";
+import { Observable } from "rxjs";
+import { map } from "rxjs/operators";
+import * as moment from "moment-timezone";
 
 @Injectable()
 export class TimezoneInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
     const request = context.switchToHttp().getRequest();
-    const timezone = request.headers['time-zone'];
+    const timezone = request.headers["time-zone"];
 
     return next.handle().pipe(
       map((data) => {
-        if (!timezone || typeof timezone !== 'string') {
+        if (!timezone || typeof timezone !== "string") {
           return data;
         }
         return this.transformDates(data, timezone);
@@ -34,7 +34,7 @@ export class TimezoneInterceptor implements NestInterceptor {
       return data.map((item) => this.transformDates(item, timezone));
     }
 
-    if (data !== null && typeof data === 'object') {
+    if (data !== null && typeof data === "object") {
       const transformedObject: any = {};
       for (const key in data) {
         if (data.hasOwnProperty(key)) {
