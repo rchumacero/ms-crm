@@ -10,15 +10,15 @@ services:
     restart: unless-stopped
     environment:
       # Database Configuration
-      PGHOST: postgres
-      PGPORT: 5432
-      PGUSER: kp_crm_user
-      PGPASSWORD: kp_crm_password_2024
-      PGDATABASE: kp_crm_db
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: kp_crm_user
+      DB_PASSWORD: kp_crm_password_2024
+      DB_NAME: kp_crm_db
 
       # Application Configuration
       NODE_ENV: production
-      PORT: 3000
+      APP_INTERNAL_PORT: 3000
       API_PREFIX: api/v1
 
       # CORS Configuration

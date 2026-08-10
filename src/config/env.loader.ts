@@ -25,6 +25,6 @@ if (existsSync(envFile)) {
 
 if (env === "development") {
   console.log(
-    `ℹ Effective env: NODE_ENV=${process.env.NODE_ENV} PORT=${process.env.PORT} API_PREFIX=${process.env.API_PREFIX} PGHOST=${process.env.PGHOST} PGPORT=${process.env.PGPORT}`,
+    `ℹ Effective env: NODE_ENV=${process.env.NODE_ENV} APP_INTERNAL_PORT=${process.env.APP_INTERNAL_PORT} API_PREFIX=${process.env.API_PREFIX} DB_HOST=${process.env.DB_HOST} DB_PORT=${process.env.DB_PORT}`,
   );
 }

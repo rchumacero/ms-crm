@@ -46,7 +46,7 @@ EXPOSE 3000
 
 # Variables de entorno por defecto
 ENV NODE_ENV=production
-ENV PORT=3000
+ENV APP_INTERNAL_PORT=3000
 
 # Comando de inicio
 CMD ["node", "dist/main.js"]

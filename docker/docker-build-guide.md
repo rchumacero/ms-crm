@@ -39,14 +39,14 @@ cp .env.example .env
 Edita `.env` con tus valores reales:
 ```env
 # Database Configuration
-PGHOST=tu-host-postgres
-PGPORT=5432
-PGUSER=tu-usuario
-PGPASSWORD=tu-password
-PGDATABASE=tu-base-datos
+DB_HOST=tu-host-postgres
+DB_PORT=5432
+DB_USERNAME=tu-usuario
+DB_PASSWORD=tu-password
+DB_NAME=tu-base-datos
 
 # Server Configuration
-PORT=3000
+APP_INTERNAL_PORT=3000
 API_PREFIX=api
 
 # CORS Configuration
@@ -93,12 +93,12 @@ docker run -d \
 ```bash
 docker run -d \
   --name kp-ms-crm-container \
-  -e PGHOST=tu-host-postgres \
-  -e PGPORT=5432 \
-  -e PGUSER=tu-usuario \
-  -e PGPASSWORD=tu-password \
-  -e PGDATABASE=tu-base-datos \
-  -e PORT=3000 \
+  -e DB_HOST=tu-host-postgres \
+  -e DB_PORT=5432 \
+  -e DB_USERNAME=tu-usuario \
+  -e DB_PASSWORD=tu-password \
+  -e DB_NAME=tu-base-datos \
+  -e APP_INTERNAL_PORT=3000 \
   -e API_PREFIX=api \
   -p 3000:3000 \
   kp-ms-crm:latest

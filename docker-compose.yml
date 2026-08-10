@@ -21,13 +21,13 @@ services:
     ports:
       - "8002:8002"
     environment:
-      PGHOST: db
-      PGPORT: 5432
-      PGUSER: postgres
-      PGPASSWORD: postgres_password
-      PGDATABASE: dbqk
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres_password
+      DB_NAME: dbqk
       NODE_ENV: production
-      PORT: 8002
+      APP_INTERNAL_PORT: 8002
       API_PREFIX: api/v1
       ALLOWED_ORIGINS: http://localhost:3003,http://localhost:3000
     depends_on:

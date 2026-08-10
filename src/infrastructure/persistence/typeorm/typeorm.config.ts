@@ -31,11 +31,11 @@ import { PersonSkillOrm } from "./entities/personal_data/person-skill.orm-entity
 // Postgres datasource
 export const appDataSource = new DataSource({
   type: "postgres",
-  host: process.env.PGHOST || "164.68.96.88",
-  port: Number(process.env.PGPORT || 2101),
-  username: process.env.PGUSER || "postgres",
-  password: process.env.PGPASSWORD || "postgres",
-  database: process.env.PGDATABASE || "postgres",
+  host: process.env.DB_HOST || "164.68.96.88",
+  port: Number(process.env.DB_PORT || 2101),
+  username: process.env.DB_USERNAME || "postgres",
+  password: process.env.DB_PASSWORD || "postgres",
+  database: process.env.DB_NAME || "postgres",
   entities: [__dirname + "/entities/*/*.orm-entity{.ts,.js}"],
   synchronize: true,
   logging:

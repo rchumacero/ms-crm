@@ -63,7 +63,7 @@ npm start          # Production mode (same as npm run prod)
 npm run build      # Build the application
 ```
 
-App runs on `http://localhost:3000` by default (configurable via `PORT` in `.env` files).
+App runs on `http://localhost:3000` by default (configurable via `APP_INTERNAL_PORT` in `.env` files).
 
 ### Database Management
 
@@ -142,12 +142,12 @@ Or with inline environment variables:
 ```bash
 docker run -d \
   --name kp-ms-crm-container \
-  -e PGHOST=postgres \
-  -e PGPORT=5432 \
-  -e PGUSER=kp_crm_user \
-  -e PGPASSWORD=your-password \
-  -e PGDATABASE=kp_crm_db \
-  -e PORT=3000 \
+  -e DB_HOST=postgres \
+  -e DB_PORT=5432 \
+  -e DB_USERNAME=kp_crm_user \
+  -e DB_PASSWORD=your-password \
+  -e DB_NAME=kp_crm_db \
+  -e APP_INTERNAL_PORT=3000 \
   -p 3000:3000 \
   kp-ms-crm:latest
 ```

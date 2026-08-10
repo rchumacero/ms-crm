@@ -13,7 +13,7 @@ async function bootstrap() {
   });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   const apiPrefix = process.env.API_PREFIX || "api";
-  const port = Number(process.env.PORT || 3000);
+  const port = Number(process.env.APP_INTERNAL_PORT || 3000);
   app.setGlobalPrefix(apiPrefix);
   await app.listen(port);
 }

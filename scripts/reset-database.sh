@@ -31,17 +31,17 @@ else
 fi
 
 # Variables de conexión
-PGHOST=${PGHOST:-localhost}
-PGPORT=${PGPORT:-5432}
-PGUSER=${PGUSER:-kp_crm_user}
-PGDATABASE=${PGDATABASE:-kp_crm_db}
+DB_HOST=${DB_HOST:-localhost}
+DB_PORT=${DB_PORT:-5432}
+DB_USERNAME=${DB_USERNAME:-kp_crm_user}
+DB_NAME=${DB_NAME:-kp_crm_db}
 
 echo ""
 echo -e "${BLUE}Database Configuration:${NC}"
-echo "  Host: $PGHOST"
-echo "  Port: $PGPORT"
-echo "  User: $PGUSER"
-echo "  Database: $PGDATABASE"
+echo "  Host: $DB_HOST"
+echo "  Port: $DB_PORT"
+echo "  User: $DB_USERNAME"
+echo "  Database: $DB_NAME"
 echo ""
 
 # Confirmar acción
@@ -56,7 +56,7 @@ echo ""
 echo -e "${YELLOW}Dropping old tables...${NC}"
 
 # Ejecutar script SQL
-PGPASSWORD=$PGPASSWORD psql -h $PGHOST -p $PGPORT -U $PGUSER -d $PGDATABASE -f scripts/drop-old-tables.sql
+PGPASSWORD=$DB_PASSWORD psql -h $DB_HOST -p $DB_PORT -U $DB_USERNAME -d $DB_NAME -f scripts/drop-old-tables.sql
 
 if [ $? -eq 0 ]; then
   echo -e "${GREEN}✓ Old tables dropped successfully${NC}"
