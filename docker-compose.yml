@@ -8,8 +8,6 @@ services:
     # Toma 'cont-kp-ms-crm-prod' o 'cont-kp-ms-crm-test' generado en el .env por Actions
     container_name: ${CONTAINER_NAME:-cont-kp-ms-crm-prod}
 
-    restart: always
-
     ports:
       - "${APP_EXTERNAL_PORT:-8002}:${APP_INTERNAL_PORT:-8002}"
 
