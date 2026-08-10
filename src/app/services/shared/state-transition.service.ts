@@ -21,7 +21,7 @@ export class StateTransitionService implements OnModuleInit {
   }
 
   private loadConfigs() {
-    const configPath = join(process.cwd(), "src/shared/state-machine/configs");
+    const configPath = join(__dirname, "../../../shared/state-machine/configs");
     const files = readdirSync(configPath).filter((f) => f.endsWith(".json"));
 
     for (const file of files) {
