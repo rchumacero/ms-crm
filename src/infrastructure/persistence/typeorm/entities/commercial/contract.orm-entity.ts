@@ -1,7 +1,7 @@
 import { Column, Entity, Generated, PrimaryColumn } from "typeorm";
 import { BaseAuditColumns } from "../base-audit.columns";
 
-@Entity({ name: "tcrm_contract" })
+@Entity({ name: "tcontract" })
 export class ContractOrm extends BaseAuditColumns {
   @PrimaryColumn({ type: "uuid" })
   @Generated("uuid")

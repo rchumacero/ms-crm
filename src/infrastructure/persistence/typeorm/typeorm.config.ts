@@ -36,8 +36,11 @@ export const appDataSource = new DataSource({
   username: process.env.DB_USERNAME || "postgres",
   password: process.env.DB_PASSWORD || "postgres",
   database: process.env.DB_NAME || "postgres",
+  schema: "crm",
+  migrationsTableName: "migrations_crm",
   entities: [__dirname + "/entities/*/*.orm-entity{.ts,.js}"],
-  synchronize: true,
+  migrations: [__dirname + "/migrations/**/*{.ts,.js}"],
+  synchronize: false,
   logging:
     process.env.NODE_ENV === "development"
       ? ["error", "warn", "schema", "migration"]

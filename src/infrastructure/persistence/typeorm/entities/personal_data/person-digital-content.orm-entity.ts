@@ -9,7 +9,7 @@ import {
 import { BaseAuditColumns } from "../base-audit.columns";
 import { PersonOrm } from "./person.orm-entity";
 
-@Entity({ name: "tcrm_person_digital_content" })
+@Entity({ name: "tperson_digital_content" })
 export class PersonDigitalContentOrm extends BaseAuditColumns {
   @PrimaryColumn({ type: "uuid" })
   @Generated("uuid")

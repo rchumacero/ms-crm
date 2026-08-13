@@ -1,7 +1,7 @@
 import { Column, Entity, Generated, PrimaryColumn } from "typeorm";
 import { BaseAuditColumns } from "../base-audit.columns";
 
-@Entity({ name: "tcrm_pos_ticket" })
+@Entity({ name: "tpos_ticket" })
 export class PosTicketOrm extends BaseAuditColumns {
   @PrimaryColumn({ type: "uuid" })
   @Generated("uuid")

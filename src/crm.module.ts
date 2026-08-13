@@ -112,6 +112,9 @@ const dataSourceProvider: Provider = {
       try {
         await appDataSource.initialize();
 
+        // Ensure the 'crm' schema exists
+        await appDataSource.query("CREATE SCHEMA IF NOT EXISTS crm;");
+
         // Verify connection by running a test query
         try {
           await appDataSource.query("SELECT 1");
@@ -123,9 +126,13 @@ const dataSourceProvider: Provider = {
           throw verifyError;
         }
 
-        // Force synchronization to ensure tables are created
-        if (options.synchronize) {
-          await appDataSource.synchronize(false); // false = don't drop existing tables
+        // Run pending migrations
+        console.log("ℹ Running database migrations for schema 'crm'...");
+        const executedMigrations = await appDataSource.runMigrations();
+        if (executedMigrations.length > 0) {
+          console.log(`✓ Applied ${executedMigrations.length} migrations successfully.`);
+        } else {
+          console.log("✓ No pending migrations to apply.");
         }
       } catch (error: any) {
         console.error(

@@ -9,7 +9,7 @@ import {
 import { BaseAuditColumns } from "../base-audit.columns";
 import { AttentionOrm } from "./attention.orm-entity";
 
-@Entity({ name: "tcrm_expense" })
+@Entity({ name: "texpense" })
 export class ExpenseOrm extends BaseAuditColumns {
   @PrimaryColumn({ type: "uuid" })
   @Generated("uuid")

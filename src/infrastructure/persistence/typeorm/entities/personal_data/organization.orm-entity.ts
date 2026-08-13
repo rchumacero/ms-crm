@@ -11,7 +11,7 @@ import { BaseAuditColumns } from "../base-audit.columns";
 import { PersonOrm } from "./person.orm-entity";
 // import { OrganizationProductServiceOrm } from './organization-product-service.orm-entity';
 
-@Entity({ name: "tcrm_organization" })
+@Entity({ name: "torganization" })
 export class OrganizationOrm extends BaseAuditColumns {
   @PrimaryColumn({ type: "uuid" })
   @Generated("uuid")

@@ -10,7 +10,7 @@ import { PaymentMethodOrm } from "./payment-method.orm-entity";
 import { OrganizationOrm } from "./organization.orm-entity";
 import { AddressOrm } from "./address.orm-entity";
 
-@Entity({ name: "tcrm_person" })
+@Entity({ name: "tperson" })
 export class PersonOrm extends BaseAuditColumns {
   @PrimaryColumn({ type: "uuid" })
   @Generated("uuid")

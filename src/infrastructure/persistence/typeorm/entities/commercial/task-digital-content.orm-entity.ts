@@ -9,7 +9,7 @@ import {
 import { BaseAuditColumns } from "../base-audit.columns";
 import { TaskOrm } from "./task.orm-entity";
 
-@Entity({ name: "tcrm_task_digital_content" })
+@Entity({ name: "ttask_digital_content" })
 export class TaskDigitalContentOrm extends BaseAuditColumns {
   @PrimaryColumn({ type: "uuid" })
   @Generated("uuid")

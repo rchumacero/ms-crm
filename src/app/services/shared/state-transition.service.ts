@@ -1,6 +1,6 @@
 import { Injectable, Inject, OnModuleInit } from "@nestjs/common";
 import { ModuleRef } from "@nestjs/core";
-import { readFileSync, readdirSync } from "fs";
+import { readFileSync, readdirSync, existsSync } from "fs";
 import { join } from "path";
 import { StateMachine } from "../../../shared/state-machine/state-machine.util";
 import {
@@ -21,7 +21,13 @@ export class StateTransitionService implements OnModuleInit {
   }
 
   private loadConfigs() {
-    const configPath = join(__dirname, "../../../shared/state-machine/configs");
+    let configPath = join(__dirname, "../../../shared/state-machine/configs");
+    if (!existsSync(configPath)) {
+      configPath = join(process.cwd(), "src/shared/state-machine/configs");
+    }
+    if (!existsSync(configPath)) {
+      configPath = join(process.cwd(), "BACKEND/kp-ms-crm/src/shared/state-machine/configs");
+    }
     const files = readdirSync(configPath).filter((f) => f.endsWith(".json"));
 
     for (const file of files) {

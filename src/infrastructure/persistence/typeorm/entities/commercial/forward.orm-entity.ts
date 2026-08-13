@@ -9,7 +9,7 @@ import {
 import { BaseAuditColumns } from "../base-audit.columns";
 import { TaskOrm } from "./task.orm-entity";
 
-@Entity({ name: "tcrm_forward" })
+@Entity({ name: "tforward" })
 export class ForwardOrm extends BaseAuditColumns {
   @PrimaryColumn({ type: "uuid" })
   @Generated("uuid")

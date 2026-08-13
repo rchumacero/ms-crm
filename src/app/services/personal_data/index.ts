@@ -114,36 +114,41 @@ class PersonService extends CrudService<Person> {
     userId?: string,
     vendorId?: string,
   ): Promise<Person> {
-    const finalVendorId =
-      vendorId || payload.vendorId || (payload as any).vendor_id;
+    try {
+      const finalVendorId =
+        vendorId || payload.vendorId || (payload as any).vendor_id;
 
-    if (!finalVendorId && (payload as any).invitationId) {
-      return this.createByInvitation(
-        (payload as any).invitationId,
-        payload,
+      if (!finalVendorId && (payload as any).invitationId) {
+        return this.createByInvitation(
+          (payload as any).invitationId,
+          payload,
+          userId,
+        );
+      }
+
+      if (finalVendorId && finalVendorId.toString().trim() !== "") {
+        return this.personRepository.create(
+          { ...payload, vendorId: finalVendorId },
+          userId,
+        );
+      }
+
+      const created = await this.personRepository.create(
+        { ...payload, vendorId: null },
         userId,
       );
-    }
 
-    if (finalVendorId && finalVendorId.toString().trim() !== "") {
-      return this.personRepository.create(
-        { ...payload, vendorId: finalVendorId },
+      const updated = await this.personRepository.update(
+        created.id,
+        { vendorId: created.id } as Partial<Person>,
         userId,
       );
+
+      return updated;
+    } catch (error) {
+      console.error("[CRM SERVICE ERROR] Failed to create person:", error);
+      throw error;
     }
-
-    const created = await this.personRepository.create(
-      { ...payload, vendorId: null },
-      userId,
-    );
-
-    const updated = await this.personRepository.update(
-      created.id,
-      { vendorId: created.id } as Partial<Person>,
-      userId,
-    );
-
-    return updated;
   }
 
   async createByInvitation(

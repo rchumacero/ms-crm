@@ -12,7 +12,7 @@ export class DashboardRepositoryImpl implements DashboardRepository {
   async getSummaryByType(vendorId: string): Promise<any[]> {
     const query = `
       SELECT type, COUNT(*)::int as count 
-      FROM tcrm_person 
+      FROM crm.tperson 
       WHERE vendor_id = $1 
       GROUP BY type
     `;
@@ -32,7 +32,7 @@ export class DashboardRepositoryImpl implements DashboardRepository {
         COUNT(*) as count
       FROM (
         SELECT EXTRACT(YEAR FROM AGE(birthdate)) as age 
-        FROM tcrm_person 
+        FROM crm.tperson 
         WHERE vendor_id = $1 AND type = 'nat' AND birthdate IS NOT NULL
       ) as sub
       GROUP BY range
@@ -53,7 +53,7 @@ export class DashboardRepositoryImpl implements DashboardRepository {
         COUNT(*) as count
       FROM (
         SELECT EXTRACT(YEAR FROM AGE(birthdate)) as age 
-        FROM tcrm_person 
+        FROM crm.tperson 
         WHERE vendor_id = $1 AND type = 'leg' AND birthdate IS NOT NULL
       ) as sub
       GROUP BY range

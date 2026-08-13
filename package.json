@@ -10,6 +10,9 @@
     "db:reset": "./scripts/reset-database.sh",
     "db:recreate": "npx ts-node scripts/drop-and-recreate-tables.ts",
     "db:sync": "npx ts-node scripts/force-sync-tables.ts",
+    "migration:run": "npx typeorm-ts-node-commonjs migration:run -d src/infrastructure/persistence/typeorm/typeorm.config.ts",
+    "migration:revert": "npx typeorm-ts-node-commonjs migration:revert -d src/infrastructure/persistence/typeorm/typeorm.config.ts",
+    "migration:generate": "npx typeorm-ts-node-commonjs migration:generate -d src/infrastructure/persistence/typeorm/typeorm.config.ts src/infrastructure/persistence/typeorm/migrations/Migration",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "lint": "eslint \"{src,test}/**/*.ts\" --fix"
   },
