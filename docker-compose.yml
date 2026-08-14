@@ -21,7 +21,7 @@ services:
 
       # Configuración de la aplicación NestJS
       NODE_ENV: production
-      PORT: ${APP_INTERNAL_PORT:-8002}
+      APP_INTERNAL_PORT: ${APP_INTERNAL_PORT:-8002}
       API_PREFIX: ${API_PREFIX:-api/v1}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3003,http://localhost:3000}
 
