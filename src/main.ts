@@ -16,6 +16,7 @@ async function bootstrap() {
   const port = Number(process.env.APP_INTERNAL_PORT || 3000);
   app.setGlobalPrefix(apiPrefix);
   await app.listen(port);
+  console.log(`🚀 CRM Backend is running on: http://localhost:${port}/${apiPrefix}`);
 }
 
 bootstrap();
