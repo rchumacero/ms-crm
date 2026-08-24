@@ -109,6 +109,70 @@ export class CampaignService extends CrudService<any> {
       description: categoryMap.get(code) || code,
     }));
   }
+
+  async findAllAvailableCategories(date?: Date) {
+    const categoryCodes = await (
+      this.repository as CampaignRepository
+    ).findAllAvailableCategories(date);
+    if (!categoryCodes || categoryCodes.length === 0) {
+      return [];
+    }
+
+    const parameterUrl =
+      process.env.MS_PARAMETER_URL || "http://localhost:3101";
+    const batchUrl = `${parameterUrl}/api/value/transpose/filter/batch`;
+    const categoryMap = new Map<string, string>();
+
+    try {
+      const response = await fetch(batchUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify([{ fullCode: "CRM/GEN/CAT" }]),
+      });
+
+      if (response.ok) {
+        const resJson = await response.json();
+        let parametersData: any[] = [];
+        if (Array.isArray(resJson)) {
+          const catParam = resJson.find(
+            (p: any) => p.fullCode === "CRM/GEN/CAT",
+          );
+          if (catParam && catParam.data) {
+            parametersData = catParam.data;
+          }
+        } else if (resJson && typeof resJson === "object") {
+          parametersData = resJson["CRM/GEN/CAT"] || [];
+        }
+
+        if (Array.isArray(parametersData)) {
+          parametersData.forEach((item: any) => {
+            if (item && item.code) {
+              categoryMap.set(
+                item.code,
+                item.name || item.description || item.code,
+              );
+            }
+          });
+        }
+      } else {
+        console.error(
+          `Error calling ms-parameters batch endpoint: ${response.status}`,
+        );
+      }
+    } catch (error) {
+      console.error(
+        "Failed to fetch category descriptions from ms-parameters:",
+        error,
+      );
+    }
+
+    return categoryCodes.map((code) => ({
+      code,
+      description: categoryMap.get(code) || code,
+    }));
+  }
 }
 export class CommercialProductService extends CrudService<any> {
   constructor(repository: CommercialProductRepository) {
@@ -127,6 +191,10 @@ export class CommercialProductService extends CrudService<any> {
       vendorId,
       date,
     );
+  }
+
+  findLaunchedProducts(categoryCode?: string) {
+    return (this.repository as CommercialProductRepository).findLaunchedProducts(categoryCode);
   }
 }
 export class ContractService extends CrudService<any> {

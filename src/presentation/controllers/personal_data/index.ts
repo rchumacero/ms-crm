@@ -10,6 +10,7 @@ import {
   Headers,
 } from "@nestjs/common";
 import { isUUID } from "class-validator";
+import { Public } from "../../../infrastructure/decorators/public.decorator";
 import { CrudController } from "../crud.controller";
 import {
   CrudService,
@@ -93,6 +94,7 @@ export class PersonController extends CrudController<any> {
     return (this.service as PersonService).create(dto, userId, vendorId);
   }
 
+  @Public()
   @Post("invitation/:invitationId")
   createByInvitation(
     @Param("invitationId") invitationId: string,

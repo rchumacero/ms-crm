@@ -26,6 +26,7 @@ export interface CampaignRepository extends CrudRepository<Campaign> {
   findGeneral(vendorId: string): Promise<Campaign[]>;
   findCustom(vendorId: string): Promise<Campaign[]>;
   findAvailableCategories(vendorId: string, date?: Date): Promise<string[]>;
+  findAllAvailableCategories(date?: Date): Promise<string[]>;
 }
 export interface CommercialProductRepository
   extends CrudRepository<CommercialProduct> {
@@ -35,6 +36,7 @@ export interface CommercialProductRepository
     vendorId: string,
     date?: Date,
   ): Promise<CommercialProduct[]>;
+  findLaunchedProducts(categoryCode?: string): Promise<any[]>;
 }
 export interface ContractRepository extends CrudRepository<Contract> {}
 export interface CustomerTicketRepository

@@ -115,6 +115,23 @@ class CampaignRepositoryImpl
 
     return results.map((r) => r.categoryCode);
   }
+
+  async findAllAvailableCategories(date?: Date): Promise<string[]> {
+    const currentDate = date || new Date();
+    const results = await this.repo
+      .createQueryBuilder("campaign")
+      .select("DISTINCT campaign.categoryCode", "categoryCode")
+      .where("campaign.status = :status", { status: "launch" })
+      .andWhere("campaign.fromDate <= :currentDate", { currentDate })
+      .andWhere(
+        "(campaign.toDate IS NULL OR campaign.toDate >= :currentDate)",
+        { currentDate },
+      )
+      .andWhere("campaign.categoryCode IS NOT NULL")
+      .getRawMany();
+
+    return results.map((r) => r.categoryCode);
+  }
 }
 
 class CommercialProductRepositoryImpl
@@ -172,6 +189,31 @@ class CommercialProductRepositoryImpl
       found as unknown as CommercialProduct,
     ]);
     return productsWithCount[0];
+  }
+
+  async findLaunchedProducts(categoryCode?: string): Promise<any[]> {
+    const query = this.repo
+      .createQueryBuilder("cp")
+      .select("cp.id", "id")
+      .addSelect("cp.code", "code")
+      .addSelect("cp.name", "name")
+      .addSelect("cp.description", "description")
+      .addSelect("cp.totalCost", "total_cost")
+      .addSelect("ca.name", "campaign_name")
+      .addSelect("ca.currencyCode", "currency_code")
+      .addSelect("ca.fromDate", "from_date")
+      .addSelect("ca.toDate", "to_date")
+      .addSelect("pi.order", "order")
+      .addSelect("pi.digitalContentCode", "digital_content_code")
+      .innerJoin(CampaignOrm, "ca", "ca.id = cp.campaignId")
+      .leftJoin(PictureOrm, "pi", "pi.commercialProductId = cp.id")
+      .where("ca.status = :status", { status: "launch" });
+
+    if (categoryCode) {
+      query.andWhere("ca.categoryCode = :categoryCode", { categoryCode });
+    }
+
+    return query.getRawMany();
   }
 
   private async addNumberProducts(

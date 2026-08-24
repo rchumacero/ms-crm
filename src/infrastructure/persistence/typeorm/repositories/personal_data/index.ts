@@ -212,7 +212,22 @@ class PersonRepositoryImpl
   }
 
   async findByVendorId(vendorId: string): Promise<PersonOrm[]> {
-    return this.repo.find({ where: { vendorId } as any });
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(vendorId);
+    if (!isUuid) {
+      return [];
+    }
+    const results = await this.repo.find({
+      where: [
+        { vendorId },
+        { id: vendorId }
+      ] as any
+    });
+    const seen = new Set();
+    return results.filter(p => {
+      if (seen.has(p.id)) return false;
+      seen.add(p.id);
+      return true;
+    });
   }
 
   async findPaginated(

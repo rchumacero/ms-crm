@@ -115,6 +115,12 @@ class PersonService extends CrudService<Person> {
     vendorId?: string,
   ): Promise<Person> {
     try {
+      if (!payload.id) {
+        payload.id = randomUUID();
+      }
+      if (!payload.type) {
+        payload.type = "person";
+      }
       const finalVendorId =
         vendorId || payload.vendorId || (payload as any).vendor_id;
 
@@ -168,14 +174,31 @@ class PersonService extends CrudService<Person> {
       throw new Error("Invitation data is invalid: missing personId");
     }
 
-    const person = await this.create(payload, userId, invPersonId);
+    payload.code = invitation.to || payload.code;
+    const creator = (invitation as any).createdBy || userId;
 
-    // Call external service to create user profiles via Gateway
+    const person = await this.create(payload, creator, invPersonId);
+
+    // Call external service to create user profiles via Gateway or directly
     const gatewayUrl = process.env.GATEWAY_URL || "http://localhost:8787";
-    const profileUrl = `${gatewayUrl}/access/api/v1/user-profiles/create-by-array`;
+    let profileUrl = `${gatewayUrl}/access/api/v1/user-profiles/create-by-array`;
+    if (gatewayUrl === "http://localhost:8787") {
+      profileUrl = "http://localhost:8001/api/v1/user-profiles/create-by-array";
+    } else if (gatewayUrl.includes(":8001")) {
+      profileUrl = `${gatewayUrl}/api/v1/user-profiles/create-by-array`;
+    }
+
+    // Ensure profiles is sent as a string array (List<String> in Java DTO)
+    const profilesList = Array.isArray(invitation.profiles)
+      ? invitation.profiles
+      : typeof invitation.profiles === "string"
+        ? (invitation.profiles as string).split(",")
+        : invitation.profiles
+          ? [invitation.profiles]
+          : [];
 
     try {
-      console.log("Calling access service via Gateway:", profileUrl);
+      console.log("Calling access service:", profileUrl);
       const response = await fetch(profileUrl, {
         method: "POST",
         headers: {
@@ -183,7 +206,7 @@ class PersonService extends CrudService<Person> {
         },
         body: JSON.stringify({
           userCode: invitation.to,
-          profiles: invitation.profiles,
+          profiles: profilesList,
           validFrom:
             invitation.fromDate instanceof Date
               ? invitation.fromDate.toISOString().split("T")[0]
@@ -201,10 +224,10 @@ class PersonService extends CrudService<Person> {
           `Error calling access service: ${response.status} ${errorText}`,
         );
       } else {
-        console.log("User profiles created successfully via Gateway");
+        console.log("User profiles created successfully");
       }
     } catch (error) {
-      console.error("Failed to call access service via Gateway:", error);
+      console.error("Failed to call access service:", error);
     }
 
     return person;
@@ -385,6 +408,9 @@ class InvitationService extends CrudService<Invitation> {
   }
 
   async create(payload: Invitation, userId?: string): Promise<Invitation> {
+    if (!payload.id) {
+      payload.id = randomUUID();
+    }
     const created = await super.create(payload, userId);
     // Use the record's own ID as the UUID for the URL
     const uuid = created.id;

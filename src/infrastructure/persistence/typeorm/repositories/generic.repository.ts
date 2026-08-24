@@ -1,5 +1,6 @@
 import { Repository } from "typeorm";
 import { CrudRepository } from "../../../../domain/repositories/personal_data";
+import { randomUUID } from "crypto";
 
 export class GenericRepository<T> implements CrudRepository<T> {
   protected readonly repo: Repository<T>;
@@ -32,6 +33,10 @@ export class GenericRepository<T> implements CrudRepository<T> {
   async create(entity: T, userId?: string): Promise<T> {
     const columns = this.repo.metadata.columns.map((c) => c.propertyName);
     const auditData: any = { ...entity };
+
+    if (columns.includes("id") && !auditData.id) {
+      auditData.id = randomUUID();
+    }
 
     const actor = userId || "system";
     if (columns.includes("createdBy")) auditData.createdBy = actor;

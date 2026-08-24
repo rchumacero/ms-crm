@@ -1,8 +1,9 @@
 import { MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
-import { APP_INTERCEPTOR } from "@nestjs/core";
+import { APP_GUARD, APP_INTERCEPTOR } from "@nestjs/core";
 import { CrmModule } from "./crm.module";
 import { TimezoneMiddleware } from "./infrastructure/middlewares/timezone.middleware";
 import { TimezoneInterceptor } from "./infrastructure/interceptors/timezone.interceptor";
+import { AuthGuard } from "./infrastructure/guards/auth.guard";
 
 @Module({
   imports: [CrmModule],
@@ -10,6 +11,10 @@ import { TimezoneInterceptor } from "./infrastructure/interceptors/timezone.inte
     {
       provide: APP_INTERCEPTOR,
       useClass: TimezoneInterceptor,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: AuthGuard,
     },
   ],
 })

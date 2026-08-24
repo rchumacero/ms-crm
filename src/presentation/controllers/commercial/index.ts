@@ -18,6 +18,7 @@ import {
   UpdateScheduleDto,
 } from "../../dtos/commercial/schedule.dto";
 import { CrudController } from "../crud.controller";
+import { Public } from "../../../infrastructure/decorators/public.decorator";
 import { StateTransitionService } from "../../../app/services/shared/state-transition.service";
 import {
   CampaignService,
@@ -67,6 +68,35 @@ export class CampaignController extends CrudController<any> {
     console.log("DEBUG [custom]: vendorId =", vendorId, typeof vendorId);
     this.validateVendorId(vendorId);
     return (this.service as CampaignService).findCustom(vendorId!);
+  }
+
+  @Public()
+  @Get("categories/all")
+  async findAllActiveCategories(@Query("date") dateStr?: string) {
+    const date = dateStr ? new Date(dateStr) : undefined;
+    console.log("DEBUG  ******[categories/all]: date =", date);
+    return (this.service as CampaignService).findAllAvailableCategories(date);
+  }
+
+  @Public()
+  @Get("products/launched")
+  async findLaunchedProducts(@Query("category") categoryCode?: string) {
+    return this.commercialProductService.findLaunchedProducts(categoryCode);
+  }
+
+  @Get("categories/active")
+  async findActiveCategories(
+    @Headers() headers: any,
+    @Query("date") dateStr?: string,
+  ) {
+    const vendorId = headers["x-vendor-id"];
+    this.validateVendorId(vendorId);
+    const date = dateStr ? new Date(dateStr) : undefined;
+    console.log("DEBUG  ******[categories/active]: vendorId =", vendorId, date);
+    return (this.service as CampaignService).findAvailableCategories(
+      vendorId!,
+      date,
+    );
   }
 
   @Get("available")

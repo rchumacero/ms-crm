@@ -1,9 +1,9 @@
 import {
   Column,
   Entity,
-  Generated,
   ManyToOne,
   PrimaryColumn,
+  Generated,
   JoinColumn,
 } from "typeorm";
 import { BaseAuditColumns } from "../base-audit.columns";
